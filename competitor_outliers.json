@@ -1,17 +1,17 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-11-28T22:39:52Z",
+  "updated_utc": "2026-11-28T22:57:24Z",
   "outliers": [
     {
       "channel": "Johnny Harris",
       "video_id": "20CgG5pUv9Q",
       "title": "Why Egypt Guards This River With an Army",
-      "views": 2979035,
-      "median": 99023,
-      "multiplier": 30.08
+      "views": 2979339,
+      "median": 99027,
+      "multiplier": 30.09
     }
   ],
   "top_outlier_patterns": [
-    "(30.08x) Why Egypt Guards This River With an Army"
+    "(30.09x) Why Egypt Guards This River With an Army"
   ]
 }
