@@ -1,0 +1,70 @@
+name: EMPIRE V30 — Trend Hijacker, Competitor Outlier Spy & Weekly CEO Valuation
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Radar operation mode'
+        required: true
+        default: 'daily_radar'
+        type: choice
+        options:
+          - daily_radar
+          - dispatch_rescue
+          - weekly_executive
+      dry_run:
+        description: 'Dry run only (skip repo writes / Telegram send)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: empire-v30-radar-${{ github.event.inputs.mode || 'daily_radar' }}
+  cancel-in-progress: false
+
+jobs:
+  run-empire-radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -q requests
+
+      - name: Run EMPIRE V30 Radar & Executive Engine
+        env:
+          GH_MONITOR_PAT: ${{ secrets.GH_MONITOR_PAT }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run || 'false' }}" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
+          python3 empire_radar.py --mode "${{ github.event.inputs.mode || 'daily_radar' }}" $EXTRA
+
+      - name: Commit updated radar intelligence cache
+        if: ${{ (github.event.inputs.dry_run || 'false') != 'true' && (github.event.inputs.mode || 'daily_radar') == 'daily_radar' }}
+        run: |
+          git config user.name "EMPIRE V30 Radar"
+          git config user.email "radar@empire-v30.local"
+          git add empire_radar_latest.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(radar): refresh daily trend & competitor outlier briefing cache [skip ci]"
+            git pull --rebase origin main || git pull --rebase origin master || true
+            git push
+          fi
