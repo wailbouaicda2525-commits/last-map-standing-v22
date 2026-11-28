@@ -410,6 +410,27 @@ def main() -> None:
             lines.append(f"• {al}")
 
     lines += ["", "🌍 <i>4 يوتيوب (8 لغات) · 4 فيسبوك (بلا كاروسيل) · 2 تيك توك · 2 Pinterest</i>"]
+    # EMPIRE V30 RADAR BLOCK (Live Trend Hijacker + Competitor Outlier Spy)
+    try:
+        import html as _rhtml
+        _rp = Path("empire_radar_latest.json")
+        if _rp.exists():
+            _rd = json.loads(_rp.read_text(encoding="utf-8"))
+            _hl = ((_rd.get("trends") or {}).get("headline_ar") or "").strip()
+            _outs = ((_rd.get("outliers") or {}).get("top_outliers") or [])
+            if _hl or _outs:
+                lines += ["", "━━━━━━━━━━━━━━━━━━━━", "🎯 <b>رادار الإمبراطورية V30 (ترند + منافسين):</b>"]
+                if _hl:
+                    lines.append(f"• 🔥 <b>ترند اليوم:</b> {_rhtml.escape(_hl[:110])}")
+                if _outs:
+                    _o0 = _outs[0]
+                    lines.append(
+                        f"• 🕵️ <b>فيديو منفجر ({_o0.get('multiplier')}×):</b> "
+                        f"{_rhtml.escape(str(_o0.get('channel','')))}: {_rhtml.escape(str(_o0.get('title',''))[:50])} "
+                        f"(👁 {int(_o0.get('views') or 0):,})"
+                    )
+    except Exception:
+        pass
     msg = "\n".join(lines)
 
     new_fb_map = {k: int((fb_stats.get(k) or {}).get("followers") or 0) for k, _ in fb_order if k in fb_stats}
