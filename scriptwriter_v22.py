@@ -30,7 +30,7 @@ def _call_groq(prompt, model, max_tokens=3200):
         "model": model,
         "messages": [
             {"role": "system", "content": "You are an elite YouTube documentary scriptwriter in the style of Wendover Productions and RealLifeLore. Output ONLY clean spoken narration text — zero stage directions, zero markdown, zero brackets, zero timestamps."},
-            {"role": "user", "content": prompt},
+            {"role": "user", "content": prompt + _empire_v30_boost()},
         ],
         "temperature": 0.72,
         "max_tokens": max_tokens,
@@ -438,3 +438,11 @@ def generate_longform_acts(sim, target_minutes=None):
             act_copy["text"] = llm_txt
         acts.append(act_copy)
     return acts
+
+
+def _empire_v30_boost() -> str:
+    try:
+        from empire_brain_core import get_brain_prompt_boost
+        return get_brain_prompt_boost()
+    except Exception:
+        return ""
