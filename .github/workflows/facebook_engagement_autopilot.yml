@@ -1,4 +1,4 @@
-name: Last Map Standing — Facebook Photo Carousels & Debate Posts (2x/day US Peak)
+name: Last Map Standing — Facebook A vs B Cards, Before/After, What-If & Debates (3x/day)
 
 on:
   # schedule: disabled (triggered on-time via cron-job.org workflow_dispatch)
@@ -12,10 +12,13 @@ on:
       post_type:
         description: 'Choose Facebook post format to run now'
         required: false
-        default: 'fb_carousel'
+        default: 'fb_versus_ab'
         type: choice
         options:
-          - fb_carousel
+          - fb_versus_ab
+          - fb_before_after_whatif
+          - fb_before_after
+          - fb_what_if
           - fb_text
       scenario_id:
         description: 'Optional specific scenario_id (leave blank for auto-next)'
@@ -54,7 +57,7 @@ jobs:
             if [ "${{ github.event.schedule }}" = "41 22 * * *" ]; then
               MODE="fb_text"
             else
-              MODE="fb_carousel"
+              MODE="fb_versus_ab"
             fi
           fi
           EXTRA=""

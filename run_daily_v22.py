@@ -465,7 +465,7 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
 
 def main():
     parser = argparse.ArgumentParser(description="Last Map Standing V22 Autopilot (YouTube + Facebook + TikTok)")
-    parser.add_argument("--mode", choices=["short", "longform", "fb_carousel", "fb_text", "tiktok"], default="short")
+    parser.add_argument("--mode", choices=["short", "longform", "fb_versus_ab", "fb_before_after_whatif", "fb_before_after", "fb_what_if", "fb_carousel", "fb_text", "tiktok"], default="short")
     parser.add_argument("--scenario-id", default=None)
     parser.add_argument("--count", type=int, default=1, help="Number of Drafts to generate in one batch (TikTok mode: 1-5, default 3 in CI)")
     parser.add_argument("--dry-run", action="store_true")
@@ -544,6 +544,9 @@ def main():
         run_short(cfg, sim, out_dir, dry_run=args.dry_run, privacy=args.privacy)
     elif args.mode == "longform":
         run_longform(cfg, sim, out_dir, dry_run=args.dry_run, demo_fast=args.demo_fast, privacy=args.privacy)
+    elif args.mode in ("fb_versus_ab", "fb_before_after_whatif", "fb_before_after", "fb_what_if"):
+        from fb_viral_single_cards import run_viral_single_card
+        run_viral_single_card("last_map_standing", args.mode.replace("fb_", ""), out_dir=out_dir, dry_run=args.dry_run)
     elif args.mode == "fb_carousel":
         run_fb_carousel(cfg, sim, out_dir, dry_run=args.dry_run)
     else:
