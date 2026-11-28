@@ -55,6 +55,12 @@ def upload_video_to_youtube(mp4_path, title, description, tags, privacy="public"
     from googleapiclient.http import MediaFileUpload
 
     yt = get_youtube_service()
+    _is_sh_pre = ("#shorts" in (title or "").lower()) or ("#shorts" in (description or "").lower()) or ("short" in str(mp4_path).lower())
+    try:
+        from empire_brain_core import enhance_description_with_funnel
+        description = enhance_description_with_funnel(yt, description, is_short=_is_sh_pre, brand_key="last_map_standing")
+    except Exception as _fn_exc:
+        print(f"[YT FUNNEL] skipped safely: {_fn_exc}", flush=True)
     body = {
         "snippet": {
             "title": title[:98],
