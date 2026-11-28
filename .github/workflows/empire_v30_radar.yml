@@ -1,6 +1,10 @@
 name: EMPIRE V30 — Trend Hijacker, Competitor Outlier Spy & Weekly CEO Valuation
 
 on:
+  schedule:
+    - cron: '30 6 * * *'   # Daily 06:30 UTC (07:30 DZ): Trend Hijacker + Competitor Outlier Spy -> pushes to all 4 repos
+    - cron: '30 11 * * *'  # Daily 11:30 UTC (12:30 DZ): 48h Dead-Video Auto-Rescue across all 4 repos
+    - cron: '0 21 * * 0'   # Sunday 21:00 UTC (22:00 DZ): Weekly Winning DNA + Asset Valuation Telegram CEO Briefing
   workflow_dispatch:
     inputs:
       mode:
@@ -21,7 +25,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: empire-v30-radar-${{ github.event.inputs.mode || 'daily_radar' }}
+  group: empire-v30-radar-${{ github.event.inputs.mode || github.event.schedule || 'daily_radar' }}
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +45,8 @@ jobs:
         run: |
           pip install -q requests
 
-      - name: Run EMPIRE V30 Radar & Executive Engine
+      - name: Determine operation mode & run EMPIRE V30 Radar Engine
+        id: radar
         env:
           GH_MONITOR_PAT: ${{ secrets.GH_MONITOR_PAT }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -51,14 +56,24 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          MODE="${{ github.event.inputs.mode || '' }}"
+          if [ -z "$MODE" ]; then
+            case "${{ github.event.schedule }}" in
+              "30 11 * * *") MODE="dispatch_rescue" ;;
+              "0 21 * * 0")  MODE="weekly_executive" ;;
+              *)             MODE="daily_radar" ;;
+            esac
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           EXTRA=""
           if [ "${{ github.event.inputs.dry_run || 'false' }}" = "true" ]; then
             EXTRA="--dry-run"
           fi
-          python3 empire_radar.py --mode "${{ github.event.inputs.mode || 'daily_radar' }}" $EXTRA
+          echo "=== RUNNING EMPIRE V30 RADAR MODE: $MODE ==="
+          python3 empire_radar.py --mode "$MODE" $EXTRA
 
       - name: Commit updated radar intelligence cache
-        if: ${{ (github.event.inputs.dry_run || 'false') != 'true' && (github.event.inputs.mode || 'daily_radar') == 'daily_radar' }}
+        if: ${{ (github.event.inputs.dry_run || 'false') != 'true' && steps.radar.outputs.mode == 'daily_radar' }}
         run: |
           git config user.name "EMPIRE V30 Radar"
           git config user.email "radar@empire-v30.local"
