@@ -1,0 +1,42 @@
+name: Empire Morning Telegram Report (08:00 DZ)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  morning-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install requests
+        run: |
+          pip install --quiet requests
+      - name: Run Empire Morning Monitor & Send Telegram Briefing
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_MONITOR_PAT: ${{ secrets.GH_MONITOR_PAT }}
+          CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 empire_morning_monitor.py
+      - name: Persist daily baseline snapshot for +24h growth deltas
+        run: |
+          if [ -f empire_monitor_state.json ]; then
+            git config user.name "empire-monitor-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add empire_monitor_state.json
+            git diff --staged --quiet || (git commit -m "chore(monitor): save daily empire metrics snapshot" && git push)
+          fi
