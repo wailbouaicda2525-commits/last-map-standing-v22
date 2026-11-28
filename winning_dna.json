@@ -1,0 +1,39 @@
+{
+  "channel": "Last Map Standing",
+  "brand_key": "last_map_standing",
+  "updated_utc": "2026-11-28T22:42:23Z",
+  "videos_analyzed": 4,
+  "top_winner": {
+    "id": "02jSMmw7sL0",
+    "title": "Every Cargo Ship Stops Forever — Watch Global Trade Collapse #Shorts",
+    "views": 372,
+    "views_per_day": 1410.2
+  },
+  "top_winner_summary": "فيديو \"Every Cargo Ship Stops Forever — Watch Global Trade Collapse #Shorts\" نجح لأنه يدمج سيناريو كارثي مفاجئ مع سؤال يثير الفضول.",
+  "winning_hooks": [
+    "What if X happens tomorrow?",
+    "Watch what happens when Y disappears!",
+    "Only 1 survives: here's why..."
+  ],
+  "winning_title_patterns": [
+    "If [scenario] Happens Tomorrow — Who Survives?",
+    "What If [event] Stops Forever? #Shorts",
+    "Watch [event] Collapse in 60 Seconds!"
+  ],
+  "winning_topics": [
+    "Global supply chain disruptions",
+    "Nationwide power outage scenarios",
+    "Fossil fuel disappearance impacts",
+    "Survival under extreme resource loss"
+  ],
+  "avoid_patterns": [
+    "Generic 'Top 10' lists without a crisis hook",
+    "Titles lacking a clear 'what if' scenario"
+  ],
+  "next_week_angles": [
+    "If All Internet Connectivity Vanishes Tomorrow — Who Stays Connected?",
+    "If All Food Production Stops Overnight — Which Countries Survive?",
+    "If All Air Travel Is Banned Forever — Global Economy Impact"
+  ],
+  "prompt_injection": "Focus on a vivid 'what‑if' catastrophe scenario, start with a hook that poses a stark question, and keep the narrative tight within 60 seconds for Shorts. Emphasize concrete consequences and a single survivor or winner to drive curiosity."
+}
