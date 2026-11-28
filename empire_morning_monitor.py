@@ -128,7 +128,7 @@ def check_github_24h(gh_pat: str) -> Tuple[Dict[str, Tuple[int, int]], List[str]
                 concl = run.get("conclusion") or ""
                 if wf_key not in latest_by_wf:
                     latest_by_wf[wf_key] = concl
-                    if concl == "failure":
+                    if concl == "failure" and dt.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00")) >= cutoff:
                         wf_name = (run.get("name") or wf_key)[:36]
                         alerts.append(f"{label}: فشل غير مُصلح في <code>{html.escape(wf_name)}</code>")
                 created = dt.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
