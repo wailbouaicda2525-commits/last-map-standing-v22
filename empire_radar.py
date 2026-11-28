@@ -237,13 +237,14 @@ def run_trend_hijacker(gh_pat: str, dry_run: bool = False) -> Dict[str, Any]:
         "2. history_unsealed (Ancient empires / hidden historical parallel / forgotten origin)\n"
         "3. last_map_standing (Geopolitical border map / territory battle / country what-if)\n"
         "4. watch_block_ville (Hilarious satirical 3D cartoon episode parodying a modern/AI/world trend)\n\n"
+        "STRICT LANGUAGE RULE: ALL channel 'angles' MUST be written in sharp, native US ENGLISH (NEVER Arabic!). Put Arabic ONLY in the final 'top_global_headline_ar' field.\n"
         "Return ONLY valid JSON:\n"
         "{\n"
-        '  "top_global_headline_ar": "1 short Arabic sentence summarizing the #1 hottest trend today",\n'
-        '  "behind_the_curtain": {"angles": ["angle 1", "angle 2", "angle 3"]},\n'
-        '  "history_unsealed": {"angles": ["angle 1", "angle 2", "angle 3"]},\n'
-        '  "last_map_standing": {"angles": ["angle 1", "angle 2", "angle 3"]},\n'
-        '  "watch_block_ville": {"angles": ["angle 1", "angle 2", "angle 3"]}\n'
+        '  "behind_the_curtain": {"angles": ["US English viral angle 1", "US English viral angle 2", "US English viral angle 3"]},\n'
+        '  "history_unsealed": {"angles": ["US English viral angle 1", "US English viral angle 2", "US English viral angle 3"]},\n'
+        '  "last_map_standing": {"angles": ["US English viral angle 1", "US English viral angle 2", "US English viral angle 3"]},\n'
+        '  "watch_block_ville": {"angles": ["US English viral angle 1", "US English viral angle 2", "US English viral angle 3"]},\n'
+        '  "top_global_headline_ar": "1 short Arabic sentence summarizing the #1 hottest trend today"\n'
         "}\n"
     )
     ai = _groq_json(prompt, max_tokens=1800) or {}
