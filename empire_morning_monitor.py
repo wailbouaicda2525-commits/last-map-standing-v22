@@ -120,19 +120,24 @@ def check_github_24h(gh_pat: str) -> Tuple[Dict[str, Tuple[int, int]], List[str]
             r.raise_for_status()
             runs = r.json().get("workflow_runs") or []
             ok_c, fail_c = 0, 0
+            latest_by_wf: Dict[str, str] = {}
             for run in runs:
+                if run.get("status") != "completed":
+                    continue
+                wf_key = run.get("path") or run.get("name") or "wf"
+                concl = run.get("conclusion") or ""
+                if wf_key not in latest_by_wf:
+                    latest_by_wf[wf_key] = concl
+                    if concl == "failure":
+                        wf_name = (run.get("name") or wf_key)[:36]
+                        alerts.append(f"{label}: فشل غير مُصلح في <code>{html.escape(wf_name)}</code>")
                 created = dt.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
                 if created < cutoff:
                     continue
-                if run.get("status") != "completed":
-                    continue
-                concl = run.get("conclusion")
                 if concl == "success":
                     ok_c += 1
-                elif concl == "failure":
+                elif concl == "failure" and latest_by_wf.get(wf_key) == "failure":
                     fail_c += 1
-                    wf_name = (run.get("name") or "Workflow")[:36]
-                    alerts.append(f"{label}: فشل <code>{html.escape(wf_name)}</code>")
             summary[repo] = (ok_c, fail_c)
         except Exception as exc:
             summary[repo] = (0, 0)
