@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-11-28T22:40:00Z",
+  "updated_utc": "2026-11-28T22:57:32Z",
   "trends": {
-    "updated_utc": "2026-11-28T22:39:47Z",
-    "headline_ar": "جو ميلتون يثير الجدل على السوشيال ميديا",
+    "updated_utc": "2026-11-28T22:57:20Z",
+    "headline_ar": "إطلاق لعبة GTA VI يثير ضجة عالمية هائلة.",
     "by_brand": {
-      "top_global_headline_ar": "جو ميلتون يثير الجدل على السوشيال ميديا",
       "behind_the_curtain": {
         "angles": [
-          "كشف ملفات سرية من الحرب الباردة تُظهر عمليات تجسس مشابهة لخطط جو ميلتون الموسيقية.",
-          "تحليل كيف استُخدمت مواقع .xxx كأدوات تجسس رقمية خلال صراعات الجاسوسية الحديثة.",
-          "ربط مقتل جون مادن في 2026 بعمليات مخابرات سرية مشابهة لتقنيات التلاعب الإعلامي التي استخدمها جو ميلتون."
+          "Cold War spies once hacked a prototype gaming console that inspired today’s GTA VI hype, declassified files reveal the hidden code war.",
+          "Newly released Soviet intel shows how the USSR planned a secret lunar base—now NASA’s JPL race echoes those forgotten ambitions.",
+          "A declassified 1970s CIA operation to sabotage Middle‑East oil pipelines resurfaces, linking today’s Israeli political turmoil to Cold War covert tactics."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "كيف تُعيد قصة رامايانا (الجزء الأول) إحياء صراعات الإمبراطوريات القديمة وتنعكس في أعلى الأفلام الهندية اليوم.",
-          "ربط أساطير الموت في 2026 مع طقوس الفناء في النصوص القديمة مثل الملحمة.",
-          "استخدام صور أنسل آدامز الفوتوغرافية لتسليط الضوء على كيف وثّق الفراعنة مشاهد طبيعية مماثلة."
+          "The Ramayana’s forgotten war strategies mirror modern corporate battles in the gaming industry’s GTA VI launch.",
+          "Archaeologists uncover a lost Indian film studio from the 1950s that pre‑dated today’s highest‑grossing Indian blockbusters.",
+          "An ancient Sumerian tablet describes a ‘green flash’ in the sky, eerily similar to today’s Michigan meteor sighting."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "ما إذا كان نتنياهو سيُعيد رسم حدود فلسطين في حال تشكيل حكومة وحدة وطنية.",
-          "تأثير الانتخابات التايوانية على خريطة النفوذ الصيني في جنوب شرق آسيا.",
-          "سيناريو 'فلسطين-فالكونيا' إذا أُقرت المحكمة الدولية حق إيقاف حفر النفط في جزر الفلكلند."
+          "What if the Falklands oil fields became a sovereign micro‑state? A map‑maker explores the geopolitical fallout.",
+          "A speculative map shows a united Taiwan‑China under a joint government after the recent election shift.",
+          "Re‑drawing Europe’s borders after a massive drone strike surge in Ukraine: a what‑if scenario of a new Eastern bloc."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "حلقة كرتونية ساخرة تُظهر شخصيات GTA VI يهربون من مطاردة فضائية بعد سقوط نيزك ضخم كما في خبر NASA.",
-          "فيديو 3D يضحك على ميتافوريك للعبة 'The Hunger Games: Sunrise on the Reaping' مع سخرية من القوانين الجديدة للرياضة.",
-          "كوميديا تتنقل بين مواقف ماسون رودولف وأرن رودجرز في مباراة كرة قدم تُعقد على سطح القمر."
+          "A 3‑D cartoon of a gamer who accidentally triggers a Cold War‑style spy war while testing GTA VI’s new city.",
+          "Satirical aliens crash‑land at NASA’s JPL, demanding credit for the asteroid crater—chaos ensues in a cartoon lab.",
+          "A goofy robot tries to mine BepiColombo’s “failed” Mercury landing site, turning the mishap into a comedy gold rush."
         ]
-      }
+      },
+      "top_global_headline_ar": "إطلاق لعبة GTA VI يثير ضجة عالمية هائلة."
     }
   },
   "outliers": {
-    "updated_utc": "2026-11-28T22:39:52Z",
+    "updated_utc": "2026-11-28T22:57:24Z",
     "total_outliers": 13,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "20CgG5pUv9Q",
         "title": "Why Egypt Guards This River With an Army",
-        "views": 2979035,
-        "median": 99023,
-        "multiplier": 30.08
+        "views": 2979339,
+        "median": 99027,
+        "multiplier": 30.09
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "0CSCZbTyZp8",
         "title": "Learning Spanish 😎 Orig: @MeloLingo  (Animation Meme) Anim: Thatry_Guy #shorts",
-        "views": 5255113,
-        "median": 462834,
-        "multiplier": 11.35
+        "views": 5268061,
+        "median": 463913,
+        "multiplier": 11.36
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "FeR3a1CXpPY",
         "title": "If Youre Homeless… 🤔 (Animation Meme) Anim: Don_Wakamole #shorts",
-        "views": 4868874,
-        "median": 462834,
-        "multiplier": 10.52
+        "views": 4871451,
+        "median": 463913,
+        "multiplier": 10.5
       },
       {
         "channel": "The Infographics Show",
         "video_id": "JnP0pahxRt8",
         "title": "Karma Just Hit HP Printers. Hard.",
-        "views": 1302920,
-        "median": 168361,
-        "multiplier": 7.74
+        "views": 1303290,
+        "median": 168500,
+        "multiplier": 7.73
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mdRzyiweZY0",
         "title": "Did You Know… 😂 (Animation Meme) Anim: RedFlowerCrown #shorts",
-        "views": 3396193,
-        "median": 462834,
-        "multiplier": 7.34
+        "views": 3400138,
+        "median": 463913,
+        "multiplier": 7.33
       }
     ]
   }
