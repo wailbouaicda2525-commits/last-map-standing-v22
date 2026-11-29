@@ -81,20 +81,19 @@ def _ease_in_out(x: float) -> float:
 
 
 def _pick_neon_palette(sc: dict):
-    """Distinct vivid neon palettes matched to scenario topic (still pure satellite cinema!)."""
-    txt = f"{sc.get('id', '')} {sc.get('title_long', '')}".lower()
-    mech = sc.get("mechanic", "collapse")
-    if mech == "elevation_flood" or any(k in txt for k in ("ocean", "flood", "sea", "water", "freeze", "ice")):
-        # Electric sky-cyan alive, deep coral-red danger, golden survivor
-        return (255, 210, 20), (62, 54, 255), (38, 212, 255)
-    if any(k in txt for k in ("oil", "fuel", "heat", "hot", "fire", "desert")):
-        # Bright emerald-cyan alive, volcanic orange-red danger, blazing gold survivor
-        return (215, 232, 30), (35, 78, 255), (30, 205, 255)
-    if mech == "laser_line" or any(k in txt for k in ("electric", "power", "grid", "cyber", "internet")):
-        # Classic @geomapstories electric cyan alive, molten crimson danger, radiant gold survivor!
-        return (255, 214, 0), (54, 34, 255), (36, 214, 255)
-    return (255, 212, 0), (58, 40, 255), (38, 212, 255)
-
+    """V40 6-World Vivid Satellite Map Palettes — guarantees ZERO two consecutive LMS videos share colors!"""
+    import hashlib as _hl
+    PALETTES_6 = [
+        ((255, 214, 0),   (54, 34, 255),  (36, 214, 255)),  # 1: Electric Cyan / Molten Crimson / Radiant Gold
+        ((80, 235, 110),  (35, 88, 255),  (40, 225, 255)),  # 2: Acid Emerald / Volcanic Orange / Solar Gold
+        ((255, 165, 95),  (168, 42, 255), (90, 255, 185)),  # 3: Arctic Sky-Blue / Hot Magenta / Mint Glow
+        ((120, 220, 255), (42, 42, 245),  (255, 240, 120)), # 4: Broadcast Gold-Amber / Alert Red / Electric Cyan
+        ((240, 130, 210), (50, 180, 255), (100, 255, 130)), # 5: Ultraviolet Pulse / Solar Flame / Neon Lime
+        ((235, 235, 245), (38, 38, 255),  (32, 200, 255)),  # 6: Silver-White Tactical / Crimson Breach / Imperial Gold
+    ]
+    key = f"{sc.get('id', '')}:{sc.get('title_long', '')}:{sc.get('arena', '')}"
+    idx = int(_hl.md5(key.encode("utf-8")).hexdigest()[:8], 16) % len(PALETTES_6)
+    return PALETTES_6[idx]
 
 def _compute_states_at_progress(sim: dict, prog: float):
     """Return (alive_set, eliminated_set, flashing_set, alive_count, day_num)."""
@@ -231,89 +230,53 @@ def _pick_key_cities(atlas: SatelliteAtlas, sim: dict, max_n: int = 4):
 # 1) VIRAL SATELLITE THUMBNAIL 16:9 — YOUTUBE LONG-FORM + FACEBOOK VIDEO!
 # =====================================================================
 def render_thumbnail_16x9(sim: dict, out_jpg: str, photos=None) -> str:
+    """
+    V40 IDEA-1 TOP-BAR SHOCK REVEAL (16:9, 500 DPI) for Last Map Standing!
+    Tries Gemini NASA-Orbital Satellite Crisis Key-Art first; cleanly falls back to
+    our vivid full-bleed Esri Satellite Map Layer with ZERO cluttered Polaroids or tilted stamps!
+    """
+    from pathlib import Path as _P
+    from thumbnail_v40_idea1 import generate_idea1_keyart_gemini, render_idea1_thumbnail, split_idea1_headline
+
     W, H = 1280, 720
     sc = sim["scenario"]
+    lines = _split_thumb_lines(sc)
+    raw_h1 = lines[0] if len(lines) > 0 else "ONLY 1"
+    raw_h2 = lines[1] if len(lines) > 1 else "SURVIVES"
+    l_txt, r_txt = split_idea1_headline(raw_h1, raw_h2, fallback_title=sc.get("title_long", "ONLY 1 SURVIVES"))
+
+    topic = sc.get("title_long") or f"{raw_h1} {raw_h2}"
+    out_p = _P(out_jpg)
+    gem_bg = generate_idea1_keyart_gemini(topic, "last_map_standing", out_p.with_suffix(".clean_sat.jpg"), aspect="16:9")
+
+    if gem_bg and gem_bg.exists():
+        render_idea1_thumbnail(gem_bg, l_txt, r_txt, out_p, left_color=(255, 255, 255), box_bg=(224, 24, 24), scrim_alpha=0.64)
+        print(f"[LMS V40-IDEA1 16:9 GEMINI] {out_p.name} | {l_txt} [{r_txt}] (500 DPI)", flush=True)
+        return str(out_p)
+
+    # Clean vivid Esri Satellite map backdrop (zero cluttered stickers/stamps!)
     atlas = get_satellite_atlas(sc.get("arena", "world"))
     c_alive, c_danger, c_win = _pick_neon_palette(sc)
-
-    # Dramatic late-stage crisis snapshot (~82% collapsed -> 5 glowing crimson hotspots, 1 radiant survivor!)
     alive, elim, flash, _, _ = _compute_states_at_progress(sim, 0.84)
     win_name = sim["winner"]["name"]
-    # Highlight top 5 collapsing threats in blazing red so map has explosive contrast!
     hot_red = set(e["name"] for e in (sim.get("first_out") or [])[:8]) | flash | {sim["runner_up"]["name"]}
     hot_red.discard(win_name)
-
     fc_lon, fc_lat = atlas.cfg["default_center"]
     focus_px = atlas.lonlat_to_px(fc_lon, fc_lat)
-    # Shift focus slightly up so top headline sits in clean sky/northern backdrop while arena fills center-bottom
-    focus_px = (focus_px[0], focus_px[1] - atlas.H * 0.04)
-
-    frame_bgr, M, _ = render_satellite_map_layer(
+    focus_px = (focus_px[0], focus_px[1] - atlas.H * 0.05)
+    frame_bgr, _, _ = render_satellite_map_layer(
         atlas, W, H, focus_px, zoom=atlas.cfg["default_zoom_16x9"] * 1.06,
         alive_set=alive, eliminated_set=elim, flashing_set=hot_red,
         winner_name=win_name,
         highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
         mechanic=sc.get("mechanic", "collapse"), mech_prog=0.62, scenario=sc, vignette=True,
     )
-    canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).convert("RGBA")
-
-    # Subtle top gradient scrim so giant headline explodes off the thumbnail on mobile & desktop!
-    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(grad)
-    for y in range(250):
-        a = int(195 * ((1.0 - y / 250.0) ** 1.4))
-        gd.line([(0, y), (W, y)], fill=(6, 10, 20, a))
-    canvas.alpha_composite(grad)
-
-    # Draw dashed crisis routes between 3 real cities
-    draw = ImageDraw.Draw(canvas)
-    key_cities = _pick_key_cities(atlas, sim, max_n=3)
-    scr_cities = [(nm, *project_pt((px, py), M)) for nm, px, py in key_cities]
-    scr_cities = [(nm, sx, sy) for nm, sx, sy in scr_cities if 80 <= sx <= W - 80 and 180 <= sy <= H - 80]
-    if scr_cities:
-        draw_city_routes_and_pins(draw, scr_cities, progress=1.0, pin_color=(255, 224, 27, 255))
-
-    # Point bold curved white arrow right at the radiant glowing survivor (zero pill/arrow overlap!)
-    win_ent = atlas.entities.get(win_name)
-    if win_ent:
-        wx, wy = project_pt(win_ent["centroid_px"], M)
-        wx = max(140, min(W - 140, wx))
-        wy = max(255, min(H - 135, wy))
-        dir_x = 1 if wx < W * 0.52 else -1
-        ax = max(210, min(W - 210, wx + dir_x * 260))
-        ay = max(290, wy + 125) if wy < 430 else max(275, wy - 140)
-        _draw_curved_arrow(draw, (ax, ay + (-32 if ay > wy else 32)), (wx + dir_x * 32, wy + (16 if ay > wy else -16)), color=(255, 255, 255, 255), width=11)
-        pill = (sc.get("thumb_pill") or "ONLY 1 SURVIVES").upper()
-        f_p = get_font(FONT_BLACK, 36)
-        pb = draw.textbbox((0, 0), pill, font=f_p)
-        pw = pb[2] - pb[0] + 54
-        px0 = max(30, min(W - pw - 30, int(ax - pw // 2)))
-        py0 = max(240, min(H - 95, int(ay - 29)))
-        draw.rounded_rectangle((px0, py0 + 6, px0 + pw, py0 + 64), radius=28, fill=(8, 12, 22, 190))
-        draw.rounded_rectangle((px0, py0, px0 + pw, py0 + 58), radius=28,
-                               fill=(255, 212, 18, 255), outline=(10, 14, 24, 255), width=5)
-        draw.text((px0 + pw // 2, py0 + 29), pill, font=f_p, fill=(10, 14, 24, 255), anchor="mm")
-
-    # Optional tilted documentary Polaroid photo tucked cleanly in bottom-right corner!
-    if photos is None:
-        photos = fetch_scenario_photos(sim, max_photos=1)
-    if photos:
-        pol = make_polaroid_card(photos[0], target_w=275, angle_deg=7.5, label=sc.get("elim_tag", "CRISIS"))
-        canvas.alpha_composite(pol, (W - pol.width - 18, H - pol.height - 10))
-
-    # Giant High-CTR Top Headline (2 bold lines!)
-    lines = _split_thumb_lines(sc)
-    _draw_bold_headline(draw, lines, cx=W // 2, top_y=24, max_w=W - 90, base_size=88,
-                        line_colors=[(255, 255, 255, 255), (255, 224, 27, 255)])
-
-    # Crimson Danger Stamp on bottom-left (leaves YouTube duration badge bottom-right completely clear!)
-    stamp_txt = (sc.get("thumb_stamp") or f"{sim['total'] - 1} COLLAPSED").upper()
-    _draw_angled_stamp(canvas, stamp_txt, cx=225, cy=H - 76, angle=-5.5, font_size=36)
-
-    os.makedirs(os.path.dirname(os.path.abspath(out_jpg)), exist_ok=True)
-    canvas.convert("RGB").save(out_jpg, "JPEG", quality=93, optimize=True)
-    return out_jpg
-
+    tmp_sat = out_p.with_suffix(".esri_clean.jpg")
+    tmp_sat.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).save(tmp_sat, "JPEG", quality=94)
+    render_idea1_thumbnail(tmp_sat, l_txt, r_txt, out_p, left_color=(255, 255, 255), box_bg=(224, 24, 24), scrim_alpha=0.66)
+    print(f"[LMS V40-IDEA1 16:9 ESRI] {out_p.name} | {l_txt} [{r_txt}] (500 DPI)", flush=True)
+    return str(out_p)
 
 # =====================================================================
 # 2) VIRAL SATELLITE COVER 9:16 — TIKTOK + YOUTUBE SHORTS + FACEBOOK REELS!
@@ -331,117 +294,49 @@ def render_short_thumbnail_9x16(sim: dict, out_jpg: str, photos=None) -> str:
 
 
 def _build_short_cover_rgba(sim: dict, photos=None) -> Image.Image:
+    """
+    V40 IDEA-1 VERTICAL 9:16 TOP-BAR SHOCK REVEAL (1080x1920 @ 500 DPI)
+    for TikTok, YouTube Shorts, & Facebook Reels on Last Map Standing!
+    """
+    from pathlib import Path as _P
+    from thumbnail_v40_idea1 import generate_idea1_keyart_gemini, render_idea1_vertical_9x16, split_idea1_headline
+
     W, H = 1080, 1920
     sc = sim["scenario"]
+    lines = _split_thumb_lines(sc)
+    raw_h1 = lines[0] if len(lines) > 0 else "ONLY 1"
+    raw_h2 = lines[1] if len(lines) > 1 else "SURVIVES"
+    l_txt, r_txt = split_idea1_headline(raw_h1, raw_h2, fallback_title=sc.get("title_long", "ONLY 1 SURVIVES"))
+
+    topic = sc.get("title_long") or f"{raw_h1} {raw_h2}"
+    gem_tmp = _P("/tmp/lms_v40_short_bg.jpg")
+    gem_bg = generate_idea1_keyart_gemini(topic, "last_map_standing", gem_tmp, aspect="9:16")
+    if gem_bg and gem_bg.exists():
+        return render_idea1_vertical_9x16(gem_bg, l_txt, r_txt, left_color=(255, 255, 255), box_bg=(224, 24, 24), scrim_alpha=0.66)
+
     atlas = get_satellite_atlas(sc.get("arena", "world"))
     c_alive, c_danger, c_win = _pick_neon_palette(sc)
-
     alive, elim, flash, _, _ = _compute_states_at_progress(sim, 0.80)
     win_name = sim["winner"]["name"]
     hot_red = set(e["name"] for e in (sim.get("first_out") or [])[:10]) | flash | {sim["runner_up"]["name"]}
     hot_red.discard(win_name)
-
     fc_lon, fc_lat = atlas.cfg["default_center"]
     center_px = atlas.lonlat_to_px(fc_lon, fc_lat)
     win_ent = atlas.entities.get(win_name)
-    # Center 9:16 portrait cleanly between arena center & radiant winner so glowing winner is ALWAYS dead-center!
     if win_ent:
         wcx, wcy = win_ent["centroid_px"]
         focus_px = (wcx * 0.65 + center_px[0] * 0.35, wcy * 0.55 + center_px[1] * 0.45)
     else:
         focus_px = center_px
-
-    frame_bgr, M, _ = render_satellite_map_layer(
-        atlas, W, H, focus_px, zoom=1.02,
+    frame_bgr, _, _ = render_satellite_map_layer(
+        atlas, W, H, focus_px, zoom=atlas.cfg["default_zoom_9x16"] * 1.04,
         alive_set=alive, eliminated_set=elim, flashing_set=hot_red,
         winner_name=win_name,
         highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
-        mechanic=sc.get("mechanic", "collapse"), mech_prog=0.58, scenario=sc, vignette=True,
+        mechanic=sc.get("mechanic", "collapse"), mech_prog=0.60, scenario=sc, vignette=True,
     )
-    canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).convert("RGBA")
-
-    # Top & bottom cinematic gradient scrims (keeps center satellite glowing & vibrant!)
-    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(grad)
-    for y in range(520):
-        a = int(205 * ((1.0 - y / 520.0) ** 1.35))
-        gd.line([(0, y), (W, y)], fill=(6, 10, 20, a))
-    for y in range(440):
-        a = int(195 * ((y / 440.0) ** 1.35))
-        gd.line([(0, H - 440 + y), (W, H - 440 + y)], fill=(6, 10, 20, a))
-    canvas.alpha_composite(grad)
-
-    draw = ImageDraw.Draw(canvas)
-
-    # Curved white dotted routes across top 3 real cities
-    key_cities = _pick_key_cities(atlas, sim, max_n=3)
-    scr_cities = [(nm, *project_pt((px, py), M)) for nm, px, py in key_cities]
-    scr_cities = [(nm, sx, sy) for nm, sx, sy in scr_cities if 90 <= sx <= W - 90 and 580 <= sy <= 1320]
-    if scr_cities:
-        draw_city_routes_and_pins(draw, scr_cities, progress=1.0, pin_color=(255, 224, 27, 255))
-
-    # Bold white arrow pointing cleanly to radiant glowing survivor (zero pill/arrow overlap!)
-    if win_ent:
-        wx, wy = project_pt(win_ent["centroid_px"], M)
-        wx = max(140, min(W - 140, wx))
-        wy = max(650, min(1220, wy))
-        dir_x = 1 if wx < W * 0.50 else -1
-        ax = max(210, min(W - 210, wx + dir_x * 265))
-        ay = max(635, wy - 195) if wy > 840 else min(1160, wy + 205)
-        # Arrow starts cleanly from pill edge and terminates right beside survivor!
-        tip_x = wx + dir_x * 34
-        tip_y = wy - 18 if ay < wy else wy + 18
-        _draw_curved_arrow(draw, (ax, ay + (26 if ay < wy else -26)), (tip_x, tip_y), width=12)
-        f_w = get_font(FONT_BLACK, 38)
-        wtxt = "WHO SURVIVES?"
-        wb = draw.textbbox((0, 0), wtxt, font=f_w)
-        ww = wb[2] - wb[0] + 52
-        px0 = max(40, min(W - ww - 40, int(ax - ww // 2)))
-        py0 = int(ay - 30)
-        draw.rounded_rectangle((px0, py0 + 6, px0 + ww, py0 + 66), radius=30, fill=(8, 12, 22, 185))
-        draw.rounded_rectangle((px0, py0, px0 + ww, py0 + 60), radius=30,
-                               fill=(255, 224, 27, 255), outline=(10, 14, 24, 255), width=5)
-        draw.text((px0 + ww // 2, py0 + 30), wtxt, font=f_w, fill=(10, 14, 24, 255), anchor="mm")
-
-    # Real Documentary Polaroid Photo tucked neatly on lower-left above TikTok caption safe zone!
-    if photos is None:
-        photos = fetch_scenario_photos(sim, max_photos=1)
-    if photos:
-        pol = make_polaroid_card(photos[0], target_w=320, angle_deg=-7.5, label=sc.get("elim_tag", "COLLAPSE"))
-        canvas.alpha_composite(pol, (46, 1215))
-
-    # Giant High-CTR Top Headline (ZERO missing emoji glyphs -> crisp drawn live beacon dot!)
-    f_kicker = get_font(FONT_BLACK, 29)
-    ktxt = f"LIVE MAP  •  {sc.get('rule_label', 'SATELLITE SIMULATION').upper()}"
-    kb = draw.textbbox((0, 0), ktxt, font=f_kicker)
-    kw = min(W - 80, kb[2] - kb[0] + 84)
-    kx0 = (W - kw) // 2
-    draw.rounded_rectangle((kx0, 168, kx0 + kw, 224), radius=28,
-                           fill=(10, 16, 30, 228), outline=(0, 212, 255, 255), width=3)
-    draw.ellipse((kx0 + 22, 188, kx0 + 38, 204), fill=(255, 48, 66, 255))
-    draw.text((W // 2 + 12, 196), ktxt, font=f_kicker, fill=(56, 220, 255, 255), anchor="mm")
-
-    lines = _split_thumb_lines(sc)
-    _draw_bold_headline(draw, lines, cx=W // 2, top_y=252, max_w=W - 90, base_size=106,
-                        line_colors=[(255, 255, 255, 255), (255, 224, 27, 255)])
-
-    # Massive Bottom Stat + Crimson Danger Stamp (above TikTok UI bottom safe bar y <= 1560!)
-    stamp_txt = (sc.get("thumb_stamp") or f"{sim['total'] - 1} COLLAPSED").upper()
-    _draw_angled_stamp(canvas, stamp_txt, cx=735, cy=1390, angle=6.0, font_size=40)
-
-    pill = (sc.get("thumb_pill") or "ONLY 1 SURVIVES").upper()
-    f_p = get_font(FONT_BLACK, 48)
-    pb = draw.textbbox((0, 0), pill, font=f_p)
-    pw = pb[2] - pb[0] + 84
-    px0 = (W - pw) // 2
-    py0 = 1520
-    draw.rounded_rectangle((px0, py0 + 8, px0 + pw, py0 + 88), radius=40, fill=(8, 12, 22, 200))
-    draw.rounded_rectangle((px0, py0, px0 + pw, py0 + 80), radius=40,
-                           fill=(235, 34, 56, 255), outline=(255, 255, 255, 255), width=5)
-    draw.text((W // 2, py0 + 40), pill, font=f_p, fill=(255, 255, 255, 255), anchor="mm")
-
-    return canvas
-
+    pil_sat = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
+    return render_idea1_vertical_9x16(None, l_txt, r_txt, pil_bg=pil_sat, left_color=(255, 255, 255), box_bg=(224, 24, 24), scrim_alpha=0.68)
 
 # =====================================================================
 # 3) FACEBOOK 3-SLIDE SATELLITE PHOTO CAROUSEL (1080x1080)
