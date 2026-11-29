@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-11-28T22:57:32Z",
+  "updated_utc": "2026-11-29T15:46:06Z",
   "trends": {
-    "updated_utc": "2026-11-28T22:57:20Z",
-    "headline_ar": "إطلاق لعبة GTA VI يثير ضجة عالمية هائلة.",
+    "updated_utc": "2026-11-29T15:45:56Z",
+    "headline_ar": "برونسون ريد يحقق أعلى عدد مشاهدات اليوم على ويكيبيديا.",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Cold War spies once hacked a prototype gaming console that inspired today’s GTA VI hype, declassified files reveal the hidden code war.",
-          "Newly released Soviet intel shows how the USSR planned a secret lunar base—now NASA’s JPL race echoes those forgotten ambitions.",
-          "A declassified 1970s CIA operation to sabotage Middle‑East oil pipelines resurfaces, linking today’s Israeli political turmoil to Cold War covert tactics."
+          "Declassified: How Cold‑War‑era spy tech is being repurposed to track the 1,000 Ukrainian drones Russia claims to have shot down.",
+          "Inside the UK’s secret cyber‑warroom: the hidden agency that crippled pension portals and what it reveals about NATO’s digital arsenal.",
+          "The untold story of the 2026 Spanish election—archival intel shows a covert U.S. influence operation shaping the right‑wing bloc’s victory."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "The Ramayana’s forgotten war strategies mirror modern corporate battles in the gaming industry’s GTA VI launch.",
-          "Archaeologists uncover a lost Indian film studio from the 1950s that pre‑dated today’s highest‑grossing Indian blockbusters.",
-          "An ancient Sumerian tablet describes a ‘green flash’ in the sky, eerily similar to today’s Michigan meteor sighting."
+          "Ramayana Part 1’s resurgence: uncovering the real‑life empire that inspired the epic and its forgotten trade routes.",
+          "From Ansel Adams to modern climate myths: how 19th‑century American conservation policies echo the rise and fall of ancient Maya water wars.",
+          "The secret lineage of the ‘highest‑grossing Indian films’ list—tracing a dynastic patronage system back to the Mauryan empire."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the Falklands oil fields became a sovereign micro‑state? A map‑maker explores the geopolitical fallout.",
-          "A speculative map shows a united Taiwan‑China under a joint government after the recent election shift.",
-          "Re‑drawing Europe’s borders after a massive drone strike surge in Ukraine: a what‑if scenario of a new Eastern bloc."
+          "What if Argentina’s oil ban succeeded? A map‑flip scenario showing a new maritime border between the Falklands and South America.",
+          "Pakistan’s troop deployment to Saudi Arabia: visualizing a new ‘Red Sea corridor’ and its impact on Yemen’s front lines.",
+          "Spain’s right‑wing surge redrawn: a speculative map where Catalonia votes with the bloc, reshaping EU power balances."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "A 3‑D cartoon of a gamer who accidentally triggers a Cold War‑style spy war while testing GTA VI’s new city.",
-          "Satirical aliens crash‑land at NASA’s JPL, demanding credit for the asteroid crater—chaos ensues in a cartoon lab.",
-          "A goofy robot tries to mine BepiColombo’s “failed” Mercury landing site, turning the mishap into a comedy gold rush."
+          "3‑D cartoon of a GTA VI heist gone wrong because the AI‑driven police use magnet‑powered drones that make candles dance.",
+          "Satire sketch: NASA and SpaceX launch a ‘Cygnus‑copter’ that accidentally delivers pizza to the ISS, sparking a zero‑gravity food fight.",
+          "Parody news broadcast where a magnet‑candle experiment triggers a worldwide ‘Magnet Mania’ meme, with influencers trying to levitate their coffee cups."
         ]
       },
-      "top_global_headline_ar": "إطلاق لعبة GTA VI يثير ضجة عالمية هائلة."
+      "top_global_headline_ar": "برونسون ريد يحقق أعلى عدد مشاهدات اليوم على ويكيبيديا."
     }
   },
   "outliers": {
-    "updated_utc": "2026-11-28T22:57:24Z",
-    "total_outliers": 13,
+    "updated_utc": "2026-11-29T15:45:59Z",
+    "total_outliers": 12,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "20CgG5pUv9Q",
         "title": "Why Egypt Guards This River With an Army",
-        "views": 2979339,
-        "median": 99027,
+        "views": 2987583,
+        "median": 99290,
         "multiplier": 30.09
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "0CSCZbTyZp8",
         "title": "Learning Spanish 😎 Orig: @MeloLingo  (Animation Meme) Anim: Thatry_Guy #shorts",
-        "views": 5268061,
-        "median": 463913,
-        "multiplier": 11.36
+        "views": 5699232,
+        "median": 684178,
+        "multiplier": 8.33
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "FeR3a1CXpPY",
         "title": "If Youre Homeless… 🤔 (Animation Meme) Anim: Don_Wakamole #shorts",
-        "views": 4871451,
-        "median": 463913,
-        "multiplier": 10.5
+        "views": 5083930,
+        "median": 684178,
+        "multiplier": 7.43
       },
       {
         "channel": "The Infographics Show",
         "video_id": "JnP0pahxRt8",
         "title": "Karma Just Hit HP Printers. Hard.",
-        "views": 1303290,
-        "median": 168500,
-        "multiplier": 7.73
+        "views": 1326927,
+        "median": 252029,
+        "multiplier": 5.26
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mdRzyiweZY0",
         "title": "Did You Know… 😂 (Animation Meme) Anim: RedFlowerCrown #shorts",
-        "views": 3400138,
-        "median": 463913,
-        "multiplier": 7.33
+        "views": 3599073,
+        "median": 684178,
+        "multiplier": 5.26
       }
     ]
   }
