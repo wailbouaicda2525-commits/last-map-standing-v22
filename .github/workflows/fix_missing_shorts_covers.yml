@@ -1,10 +1,10 @@
-name: Fix & Upgrade LMS Shorts Covers (V40 IDEA-1)
+name: Restore & Repair LMS Shorts Covers (Original V23 Satellite Style)
 
 on:
   workflow_dispatch:
     inputs:
       upgrade_v40:
-        description: "Upgrade ALL LMS Shorts to V40 IDEA-1 8K Miniatures"
+        description: "Re-upload ORIGINAL V23 Satellite Map covers to ALL LMS Shorts"
         required: false
         default: "true"
       dry_run:
@@ -20,14 +20,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: pip install -q google-api-python-client google-auth-oauthlib requests pillow numpy
-      - name: Upgrade & Repair LMS Shorts Miniatures (V40 IDEA-1)
+      - name: Install system fonts & Python dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-liberation || true
+          pip install -q google-api-python-client google-auth-oauthlib requests pillow numpy opencv-python-headless shapely
+      - name: Restore Original V23 Satellite Shorts Covers (Keep Long-Form IDEA-1!)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           FLAGS=""
           if [ "${{ github.event.inputs.upgrade_v40 }}" != "false" ]; then FLAGS="$FLAGS --upgrade-v40"; fi
