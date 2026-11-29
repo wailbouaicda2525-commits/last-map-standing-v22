@@ -45,7 +45,7 @@ def _match_scenario_id(vid: str, title: str) -> str:
         return KNOWN_SHORT_SCENARIOS[vid]
     tl = (title or "").lower()
     best_id, best_score = "us_zero_electricity", -1
-    for sc in scen22.SCENARIOS:
+    for sc in scen22.CURATED_SCENARIOS:
         sid = sc["id"]
         words = [w for w in re.findall(r"[a-z0-9]+", (sc.get("title_short", "") + " " + sc.get("title_long", "")).lower()) if len(w) >= 4]
         score = sum(1 for w in set(words) if w in tl)
@@ -87,7 +87,7 @@ def main():
             continue
 
         sid = _match_scenario_id(vid, title)
-        sc = scen22.get_scenario_by_id(sid)
+        sc = scen22.pick_next_scenario(mode="short", force_id=sid)
         sim = scen22.simulate_scenario(sc)
         out_jpg = tmp_dir / f"{vid}_orig_v23_short.jpg"
         r23.render_short_thumbnail_9x16(sim, str(out_jpg))
