@@ -770,53 +770,57 @@ def draw_giant_stat_badge(draw: ImageDraw.ImageDraw, cx: int, cy: int, big_num: 
 def draw_floating_cinema_captions(draw: ImageDraw.ImageDraw, words: list, t: float,
                                   cx: int, cy: int, max_width: int = 940,
                                   font_size: int = 58, hot_words: set = None):
-    """
-    Clean @geomapstories-grade floating subtitles (ZERO black box blocking the map!):
-    Shows crisp 2-3 word chunks synced at +0ms with high-contrast dark stroke & gold keyword pop.
-    """
+    """SUPERNOVA captions: readable English phrases, white type, restrained amber emphasis, no box."""
     if not words:
         return
-    # Group words into brisk 3-word readable phrases
     active_idx = -1
     for i, w in enumerate(words):
-        if w["start"] - 0.03 <= t <= w["end"] + 0.14:
+        if w["start"] - 0.03 <= t <= w["end"] + 0.15:
             active_idx = i
             break
     if active_idx < 0:
         return
 
-    chunk_start = (active_idx // 3) * 3
-    chunk = words[chunk_start : min(len(words), chunk_start + 3)]
+    # Long-form gets a natural phrase; vertical reels stay brisk and compact.
+    chunk_n = 7 if max_width >= 1200 else 3
+    chunk_start = (active_idx // chunk_n) * chunk_n
+    chunk = words[chunk_start:min(len(words), chunk_start + chunk_n)]
+    toks = [str(w["word"]).strip().upper() for w in chunk]
+    hot = hot_words or {"SURVIVES", "COLLAPSES", "LAST", "ONLY", "WINNER", "FINAL", "OFFLINE"}
+
+    # Balance into at most two lines for the approved full-screen subtitle treatment.
+    lines = [list(range(len(toks)))]
+    if chunk_n > 3 and len(toks) > 4:
+        total_chars = sum(len(x) for x in toks) + len(toks) - 1
+        best_cut, best_diff = len(toks) // 2, 10**9
+        for cut in range(2, len(toks) - 1):
+            left = sum(len(x) for x in toks[:cut]) + cut - 1
+            diff = abs(total_chars - 2 * left)
+            if diff < best_diff:
+                best_cut, best_diff = cut, diff
+        lines = [list(range(best_cut)), list(range(best_cut, len(toks)))]
+
     f = get_font(FONT_BLACK, font_size)
-    hot = hot_words or {"SURVIVES", "COLLAPSES", "GONE", "DELETED", "ZERO", "LAST", "ONLY", "ONE",
-                        "WINNER", "FALL", "FALLS", "DEAD", "OFFLINE", "FLOODED", "FINAL", "COMMENTS"}
-
-    # Measure total width so we center cleanly & highlight the currently spoken word!
-    toks = [w["word"].strip() for w in chunk]
+    max_line = max(draw.textlength(" ".join(toks[i] for i in line), font=f) for line in lines)
+    if max_line > max_width:
+        f = get_font(FONT_BLACK, max(32, int(font_size * max_width / max_line)))
+    line_h = int(getattr(f, "size", font_size) * 1.22)
+    start_y = cy - line_h * (len(lines) - 1)
     sp_w = draw.textlength(" ", font=f)
-    widths = [draw.textlength(tk, font=f) for tk in toks]
-    total_w = sum(widths) + sp_w * max(0, len(toks) - 1)
-    if total_w > max_width:
-        f = get_font(FONT_BLACK, int(font_size * (max_width / total_w)))
-        sp_w = draw.textlength(" ", font=f)
-        widths = [draw.textlength(tk, font=f) for tk in toks]
-        total_w = sum(widths) + sp_w * max(0, len(toks) - 1)
-
-    cur_x = cx - total_w * 0.5
-    for idx_in_chunk, (w, tk, tw) in enumerate(zip(chunk, toks, widths)):
-        is_spoken = (chunk_start + idx_in_chunk) == active_idx
-        clean_up = "".join(c for c in tk.upper() if c.isalnum())
-        if is_spoken:
-            col = (255, 224, 27, 255)
-        elif clean_up in hot:
-            col = (56, 220, 255, 255)
-        else:
-            col = (255, 255, 255, 255)
-        # Soft shadow + crisp dark outline
-        draw.text((cur_x, cy + 5), tk, font=f, fill=(0, 0, 0, 170), stroke_width=10, stroke_fill=(0, 0, 0, 170), anchor="lm")
-        draw.text((cur_x, cy), tk, font=f, fill=col, stroke_width=9, stroke_fill=(9, 13, 22, 255), anchor="lm")
-        cur_x += tw + sp_w
-
+    for row, line in enumerate(lines):
+        widths = [draw.textlength(toks[i], font=f) for i in line]
+        total_w = sum(widths) + sp_w * max(0, len(line) - 1)
+        cur_x = cx - total_w * 0.5
+        yy = start_y + row * line_h
+        for i, tw in zip(line, widths):
+            clean = "".join(c for c in toks[i] if c.isalnum())
+            is_spoken = (chunk_start + i) == active_idx
+            col = (246, 191, 58, 255) if (is_spoken or clean in hot) else (248, 249, 250, 255)
+            draw.text((cur_x, yy + 4), toks[i], font=f, fill=(0, 0, 0, 185),
+                      stroke_width=9, stroke_fill=(0, 0, 0, 185), anchor="lm")
+            draw.text((cur_x, yy), toks[i], font=f, fill=col,
+                      stroke_width=4, stroke_fill=(3, 6, 10, 245), anchor="lm")
+            cur_x += tw + sp_w
 
 def render_broll_cutaway_frame(photo_rgb: Image.Image, out_w: int, out_h: int,
                                u: float, ticker_label: str = "REAL-WORLD IMPACT") -> Image.Image:

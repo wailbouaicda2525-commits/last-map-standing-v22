@@ -1,4 +1,4 @@
-name: Last Map Standing — V100 Living Geospatial Documentary (Daily Prime)
+name: Last Map Standing — SUPERNOVA Geospatial (BUILD LOCKED)
 
 on:
   schedule:
@@ -52,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Generate & Schedule V100 Living Geospatial Documentary + Thumbnail
+      - name: Build SUPERNOVA Geospatial Documentary + Thumbnail (QA only)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -63,7 +63,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          V100_RELEASE_NOT_BEFORE_UTC: '2026-11-25T00:00:00Z'
+          V100_RELEASE_NOT_BEFORE_UTC: '2026-11-30T00:00:00Z'
+          SUPERNOVA_PUBLISH_ENABLED: 'false'
+          SUPERNOVA_APPROVAL_TOKEN: 'LOCKED-BUILD-ONLY'
         run: |
           EXTRA=""
           if [ -n "${{ github.event.inputs.scenario_id }}" ]; then

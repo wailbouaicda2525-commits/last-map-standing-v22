@@ -11,6 +11,8 @@ import os
 import urllib.request
 import requests
 import numpy as np
+
+from supernova_core import assert_publish_unlocked
 from PIL import Image, ImageDraw
 
 from map_geometry_v22 import (
@@ -61,6 +63,7 @@ def _check_fb_resp(resp, label):
 # 1) FACEBOOK REELS UPLOAD (9:16 MP4 -> 3-PHASE RUPLOAD + CUSTOM COVER)
 # =====================================================================
 def upload_fb_reel(mp4_path, description, thumb_path=None):
+    assert_publish_unlocked("Facebook Reel upload")
     pid, tok = _fb_creds()
     if not (pid and tok):
         print("[FB REEL] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not configured)")
@@ -135,6 +138,7 @@ def upload_fb_reel(mp4_path, description, thumb_path=None):
 # 2) FACEBOOK LONG-FORM VIDEO UPLOAD (CHUNKED RESUMABLE + CUSTOM THUMB)
 # =====================================================================
 def upload_fb_long_video(mp4_path, title, description, thumb_path=None):
+    assert_publish_unlocked("Facebook long-form video upload")
     pid, tok = _fb_creds()
     if not (pid and tok):
         print("[FB LONG VIDEO] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not configured)")

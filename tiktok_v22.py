@@ -21,6 +21,8 @@ import subprocess
 import time
 import requests
 
+from supernova_core import assert_publish_unlocked
+
 BUFFER_GRAPHQL_URL = "https://api.buffer.com"
 RELEASE_TAG = "tiktok-media-buffer"
 
@@ -102,6 +104,7 @@ def upload_video_to_github_release(video_path):
     Returns direct HTTPS download URL so Buffer can pull it cleanly ($0/mo, up to 2 GB/file).
     Automatically purges old assets > 48h to keep the repository spotless!
     """
+    assert_publish_unlocked("TikTok public video staging")
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not repo or not gh_token:
@@ -175,6 +178,7 @@ def publish_tiktok_via_buffer(video_path, caption, delay_minutes=0, thumbnail_of
       - delay_minutes == 0 -> mode: shareNow (publishes PUBLICLY RIGHT NOW, 0 queue slots used!)
       - delay_minutes >  0 -> mode: customScheduled at UTC now + delay_minutes (organic human-like spacing!)
     """
+    assert_publish_unlocked("TikTok Buffer video publish")
     channel_id = get_buffer_tiktok_channel_id()
     public_url = upload_video_to_github_release(video_path)
 
@@ -277,6 +281,7 @@ def get_fresh_access_token():
 
 
 def upload_tiktok_inbox_draft(video_path):
+    assert_publish_unlocked("TikTok inbox video upload")
     if not os.path.isfile(video_path):
         raise FileNotFoundError(f"TikTok video not found: {video_path}")
     access_token = get_fresh_access_token()

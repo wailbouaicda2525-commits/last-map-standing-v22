@@ -29,6 +29,7 @@ from voice_sfx_v22 import (
     get_audio_duration,
     synthesize_saul_bass_soundscape,
     mix_voice_and_sfx,
+    mix_supernova_voice_and_sfx,
 )
 from renderer_v23_geocine import (
     render_thumbnail_16x9,
@@ -37,6 +38,7 @@ from renderer_v23_geocine import (
     render_longform_16x9,
 )
 from uploader_v22 import upload_video_to_youtube, send_telegram, pick_us_prime_publish_at
+from supernova_core import force_dry_run, scheduled_build_is_held, write_build_manifest
 from v100_living_archive import build_episode_plan, release_gate_allows
 from tiktok_v22 import (
     buffer_is_configured,
@@ -141,7 +143,10 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
 
 
 def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="public"):
-    # User-approved V100 rollout starts tomorrow at the normal rotating prime slot—never early.
+    dry_run = force_dry_run(dry_run)
+    if scheduled_build_is_held():
+        print("[SUPERNOVA BUILD LOCK] Scheduled production is paused. Manual QA builds only; zero publishing.", flush=True)
+        return None, None
     if not release_gate_allows(dry_run=dry_run):
         print("[V100] Last Map Standing held cleanly until the approved scheduled day.", flush=True)
         return None, None
@@ -162,11 +167,16 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         history_path="state/v100_narrative_history.json",
     )
     sim["v100_plan"] = v100_plan
+    sim["supernova"] = True
+    write_build_manifest(
+        os.path.join(out_dir, "supernova_build_manifest.json"), "last_map_standing",
+        {"scenario": sc["id"], "narrative": v100_plan["architecture_id"], "publish_locked": dry_run},
+    )
     th = get_theme_for_scenario(sc)
     layout = get_layout_variant(sc)
     ep_voice, ep_fallbacks = pick_episode_voice(cfg, sc)
     print(
-        f"[LONGFORM V100] Scenario: {sc['id']} | Narrative: {v100_plan['architecture_name']} | "
+        f"[LONGFORM SUPERNOVA] Scenario: {sc['id']} | Narrative: {v100_plan['architecture_name']} | "
         f"Theme: {th['name']} | Layout: {layout} | Voice: {ep_voice} | {sc['title_long']}"
     )
 
@@ -245,10 +255,10 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
     sfx_wav = os.path.join(out_dir, "long_sfx.wav")
     mixed_m4a = os.path.join(out_dir, "long_mixed.m4a")
     synthesize_saul_bass_soundscape(total_dur, elim_cues, act_cues, t_winner_rev, sfx_wav)
-    mix_voice_and_sfx(full_voice, sfx_wav, mixed_m4a, total_dur)
+    mix_supernova_voice_and_sfx(full_voice, sfx_wav, mixed_m4a, total_dur)
 
     out_mp4 = os.path.join(out_dir, f"LMS_LONG_{sc['id']}.mp4")
-    print(f"[LONGFORM] Rendering {total_dur:.1f}s Saul Bass Documentary (1920x1080 @ 24fps)...")
+    print(f"[SUPERNOVA] Rendering {total_dur:.1f}s geospatial documentary (1920x1080 @ 24fps, narration-first)...")
     render_longform_16x9(sim, act_spans, all_words, mixed_m4a, total_dur, out_mp4, fps=24)
     print(f"[LONGFORM] Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
 
@@ -515,6 +525,10 @@ def main():
     parser.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     parser.add_argument("--out-dir", default=None)
     args = parser.parse_args()
+    if scheduled_build_is_held():
+        print("[SUPERNOVA BUILD LOCK] Scheduled LMS video jobs are paused; no render and no publish.", flush=True)
+        return
+    args.dry_run = force_dry_run(args.dry_run)
 
     cfg = load_config()
     if args.out_dir:

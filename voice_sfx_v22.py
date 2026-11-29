@@ -169,3 +169,21 @@ def mix_voice_and_sfx(voice_mp3, sfx_wav, out_m4a, total_dur):
         f"[0:a]volume=1.18,apad=whole_dur={total_dur:.3f}[v];[1:a]volume=0.78[s];[v][s]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]",
         "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-t", f"{total_dur:.3f}", out_m4a
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def mix_supernova_voice_and_sfx(voice_mp3, sfx_wav, out_m4a, total_dur):
+    """SUPERNOVA narration-first master: the sound bed ducks whenever the narrator speaks."""
+    subprocess.run([
+        FFMPEG, "-y",
+        "-i", voice_mp3,
+        "-i", sfx_wav,
+        "-filter_complex",
+        (
+            f"[0:a]volume=1.16,apad=whole_dur={total_dur:.3f},asplit=2[v][key];"
+            "[1:a]volume=0.66[bed];"
+            "[bed][key]sidechaincompress=threshold=0.025:ratio=7:attack=18:release=420[ducked];"
+            "[v][ducked]amix=inputs=2:duration=shortest:normalize=0,"
+            "loudnorm=I=-14:TP=-1.5:LRA=10[out]"
+        ),
+        "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-t", f"{total_dur:.3f}", out_m4a
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -855,9 +855,11 @@ def render_longform_16x9(
                 if scr_c:
                     draw_city_routes_and_pins(d, scr_c, progress=min(1.0, u * 1.8), pulse_t=t)
 
-            # Top-Left Floating Act Pill + Top-Right Day/Remaining Glass Pill
-            d.rounded_rectangle((36, 32, 470, 86), radius=26, fill=(10, 15, 28, 215), outline=(0, 212, 255, 255), width=3)
-            d.text((253, 59), cur_act["label"][:32], font=f_act, fill=(56, 220, 255, 255), anchor="mm")
+            # SUPERNOVA evidence identity: small and restrained; the map remains dominant.
+            d.rounded_rectangle((36, 30, 650, 76), radius=5, fill=(3, 7, 11, 192), outline=(255, 255, 255, 34), width=1)
+            d.rectangle((36, 30, 42, 76), fill=(246, 191, 58, 255))
+            d.text((58, 53), "SUPERNOVA  •  SATELLITE / PUBLIC DATA", font=f_side, fill=(238, 243, 247, 240), anchor="lm")
+            d.text((42, 104), cur_act["label"][:42], font=f_act, fill=(246, 191, 58, 225), anchor="lm")
 
             hud_txt = f"DAY {day_num}  •  {n_alive} / {sim['total']} LEFT"
             hb = d.textbbox((0, 0), hud_txt, font=f_hud)
@@ -912,7 +914,17 @@ def render_longform_16x9(
                 draw_giant_stat_badge(d, W // 2, 270, short_name(win_name).upper(),
                                       "LAST MAP STANDING  •  SURVIVOR", accent=(255, 218, 28, 255), scale=0.92)
 
-            # Clean Floating Cinema Captions
+            # Tiny narration activity mark (never a presenter/expert cabin).
+            _voice_active = any(w["start"] - 0.03 <= t <= w["end"] + 0.15 for w in words)
+            if _voice_active:
+                _vx, _vy = 46, H - 40
+                d.ellipse((_vx, _vy - 3, _vx + 8, _vy + 5), fill=(246, 191, 58, 230))
+                for _i in range(11):
+                    _amp = 2 + int(6 * abs(math.sin(t * 7.1 + _i * 0.82)) * abs(math.sin(t * 2.3)))
+                    _xx = _vx + 20 + _i * 7
+                    d.line((_xx, _vy - _amp, _xx, _vy + _amp), fill=(230, 236, 242, 150), width=2)
+
+            # SUPERNOVA English captions: readable phrase, white + amber, no heavy box.
             draw_floating_cinema_captions(d, words, t, W // 2, H - 96, max_width=1540, font_size=54)
 
             proc.stdin.write(cv2.cvtColor(np.array(canvas), cv2.COLOR_RGB2BGR).tobytes())
