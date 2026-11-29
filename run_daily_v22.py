@@ -50,7 +50,6 @@ from tiktok_v22 import (
 from facebook_v22 import (
     fb_is_configured,
     upload_fb_reel,
-    upload_fb_long_video,
     upload_fb_photo_carousel,
     upload_fb_text_post,
     render_fb_carousel_slides,
@@ -75,7 +74,56 @@ def pick_episode_voice(cfg, sc):
     return primary, fallbacks
 
 
+def _facebook_reels_warmup_slot_available(dry_run: bool) -> bool:
+    if dry_run:
+        return True
+    now = datetime.datetime.now(datetime.timezone.utc)
+    first_date = os.environ.get("FACEBOOK_REELS_FIRST_DATE_UTC", "2026-11-30").strip()
+    try:
+        first_day = datetime.date.fromisoformat(first_date)
+    except ValueError as exc:
+        raise RuntimeError(f"Invalid FACEBOOK_REELS_FIRST_DATE_UTC={first_date!r}") from exc
+    if now.date() < first_day:
+        raise RuntimeError(f"[FB WARM-UP HOLD] First publication date is {first_day}; today is {now.date()}")
+
+    hist_path = os.path.join(BASE_DIR, "published_history.json")
+    hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
+    rows = hist.get("facebook_reels_warmup", [])
+    today = now.strftime("%Y-%m-%d")
+    today_rows = [r for r in rows if r.get("date") == today]
+    slot = os.environ.get("FB_WARMUP_SLOT", "").strip()
+    try:
+        cap = max(0, int(os.environ.get("FB_WARMUP_DAILY_CAP", "0") or 0))
+    except ValueError:
+        cap = 0
+    if slot and any(r.get("slot") == slot for r in today_rows):
+        print(f"[FB WARM-UP GUARD] Slot {slot} already published today — clean no-op.", flush=True)
+        return False
+    if cap and len(today_rows) >= cap:
+        print(f"[FB WARM-UP GUARD] Daily cap {cap} already reached — clean no-op.", flush=True)
+        return False
+    return True
+
+
+def _record_facebook_reels_warmup_slot(video_id: str, scenario_id: str) -> None:
+    hist_path = os.path.join(BASE_DIR, "published_history.json")
+    hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    row = {
+        "date": now.strftime("%Y-%m-%d"),
+        "utc": now.strftime("%H:%M"),
+        "slot": os.environ.get("FB_WARMUP_SLOT", "").strip(),
+        "video_id": str(video_id),
+        "scenario_id": str(scenario_id),
+    }
+    hist.setdefault("facebook_reels_warmup", []).append(row)
+    with open(hist_path, "w", encoding="utf-8") as fh:
+        json.dump(hist, fh, indent=2)
+
+
 def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
+    if not _facebook_reels_warmup_slot_available(dry_run):
+        return None, None
     sc = sim["scenario"]
     th = get_theme_for_scenario(sc)
     ep_voice, ep_fallbacks = pick_episode_voice(cfg, sc)
@@ -127,18 +175,16 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
 
     # PURE LONG-FORM YOUTUBE LOCK: YouTube Last Map Standing publishes Long-Form ONLY (ZERO YT Shorts!).
     # This 65s+ vertical Reel publishes exclusively to Facebook Reels ($0/mo) while TikTok runs on tiktok_autopilot.yml!
-    fb_vid = None
-    if fb_is_configured():
-        try:
-            fb_desc = f"{sc['title_short']}\n\n{sc['premise']}\n\nWould your home survive? Tell us below! 👇\n\n#LastMapStanding #MapSimulation #Geography #USStates #WorldMap #DataVisualization"
-            fb_vid = upload_fb_reel(out_mp4, fb_desc, thumb_path=short_thumb_jpg)
-            if fb_vid:
-                print(f"[FB REEL 65s+ LIVE] id={fb_vid} (YouTube Shorts skipped — Pure Long-Form YouTube mode!)", flush=True)
-        except Exception as e:
-            print(f"[FB REEL WARN — non-blocking]: {e}")
-    mark_published(sc, mode="fb_reel_65s", video_id=str(fb_vid or "fb_reel"))
-    if fb_vid:
-        send_telegram(f"🗺️📘 <b>LAST MAP STANDING — Facebook Reel 65s+ LIVE!</b>\n{sc['title_short']}\n📘 FB Reel ID: <code>{fb_vid}</code> (YouTube = Pure Long-Form Only)")
+    if not fb_is_configured():
+        raise RuntimeError("FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN are required for the scheduled Facebook Reels warm-up")
+    fb_desc = f"{sc['title_short']}\n\n{sc['premise']}\n\nWould your home survive? Tell us below! 👇\n\n#LastMapStanding #MapSimulation #Geography #USStates #WorldMap #DataVisualization"
+    fb_vid = upload_fb_reel(out_mp4, fb_desc, thumb_path=short_thumb_jpg)
+    if not fb_vid:
+        raise RuntimeError("Facebook Reel upload returned no video id; warm-up history will not advance")
+    print(f"[FB REEL 65s+ LIVE] id={fb_vid} (Facebook Reels only; zero YouTube Shorts)", flush=True)
+    mark_published(sc, mode="fb_reel_65s", video_id=str(fb_vid))
+    _record_facebook_reels_warmup_slot(str(fb_vid), sc["id"])
+    send_telegram(f"🗺️📘 <b>LAST MAP STANDING — Facebook Reel 65s+ LIVE!</b>\n{sc['title_short']}\n📘 FB Reel ID: <code>{fb_vid}</code> (YouTube = Pure Long-Form Only)")
     return out_mp4, fb_vid
 
 
@@ -315,19 +361,9 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
     except Exception as _v30e:
         print(f"[V30 APEX HOOK WARN] {_v30e}")
 
-    # Auto cross-post exact same 16:9 Documentary + Thumbnail directly to Facebook In-Stream Video ($0/mo!)
-    fb_note = ""
-    if fb_is_configured():
-        try:
-            fb_desc = f"{sc['title_long']}\n\n{sc['premise']}\n\nCHAPTERS:\n{chapters_str}\n\nWhich territory surprised you most? Drop your take below! 👇\n\n#LastMapStanding #GeographyDocumentary #MapSimulation #DataVisualization"
-            fb_vid = upload_fb_long_video(out_mp4, title=title, description=fb_desc, thumb_path=thumb_jpg)
-            if fb_vid:
-                fb_note = f"\n📘 FB Long Video LIVE (id={fb_vid})"
-        except Exception as e:
-            print(f"[FB LONG VIDEO WARN — non-blocking]: {e}")
-
+    print("[FACEBOOK REELS-ONLY] Long-form cross-post is disabled by owner policy.", flush=True)
     _sched_note = f"\n⏰ US Prime Go-Live: <code>{pub_at_iso}</code>" if pub_at_iso else ""
-    send_telegram(f"🗺️ <b>LAST MAP STANDING (Long-Form LIVE!)</b>\n{title}\nhttps://www.youtube.com/watch?v={vid_id}{_sched_note}{fb_note}")
+    send_telegram(f"🗺️ <b>LAST MAP STANDING (Long-Form LIVE!)</b>\n{title}\nhttps://www.youtube.com/watch?v={vid_id}{_sched_note}")
     return out_mp4, vid_id
 
 

@@ -1,10 +1,7 @@
 """
-facebook_v22.py — 100% Direct Facebook Graph API v24.0 Publisher ($0/mo, ZERO Make.com ops!)
-Supports ALL 4 Facebook Content Monetization formats natively from GitHub Actions:
-  1) Facebook Reels (9:16 video -> /{page_id}/video_reels 3-phase rupload)
-  2) Facebook Long-Form In-Stream Videos (16:9 video + custom thumb -> graph-video resumable upload)
-  3) Facebook 3-Slide Photo Carousels (1080x1080 Saul Bass Map Data Cards -> /{page_id}/photos + /feed)
-  4) Facebook Engagement Text Discussion Posts (/{page_id}/feed)
+facebook_v22.py — Direct Facebook Graph API v24.0 publisher.
+Owner policy: scheduled 65s+ Facebook Reels warm-up only. Long-form videos, photo
+carousels, and text posts are hard-blocked even though legacy helpers are retained.
 """
 import json
 import os
@@ -218,6 +215,7 @@ def upload_fb_long_video(mp4_path, title, description, thumb_path=None):
 # 3) FACEBOOK MULTI-PHOTO CAROUSEL UPLOAD (3 SAUL BASS DATA CARDS)
 # =====================================================================
 def upload_fb_photo_carousel(image_paths, message):
+    assert_publish_unlocked("Facebook carousel post")
     pid, tok = _fb_creds()
     if not (pid and tok):
         print("[FB CAROUSEL] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not configured)")
@@ -250,6 +248,7 @@ def upload_fb_photo_carousel(image_paths, message):
 # 4) FACEBOOK ENGAGEMENT TEXT POST
 # =====================================================================
 def upload_fb_text_post(message):
+    assert_publish_unlocked("Facebook text post")
     pid, tok = _fb_creds()
     if not (pid and tok):
         print("[FB TEXT POST] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not configured)")

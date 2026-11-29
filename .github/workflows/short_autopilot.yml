@@ -1,142 +1,146 @@
-name: Last Map Standing — Facebook Reels 65s+ ONLY (3x/Day Fixed • ZERO YT Shorts)
+name: Last Map Standing — Facebook Reels 65s+ ONLY (Owner-Approved Warm-Up 1->2->3/Day)
 
 on:
-  # Triggered at 4 US/EU Peak slots via cron-job.org #8960547 (00:19, 12:19, 16:19, 21:19 UTC) with mode='auto'
-  # AUTOMATIC 30-DAY GROWTH RAMP FOR LAST MAP STANDING YT SHORTS + FB REELS (anchor: 2026-11-28):
-  #   - Days 0-6   (Nov 28 - Dec 04): 2/day -> runs slots 16:19 & 21:19 UTC (skips 00:19 & 12:19 in 2s!)
-  #   - Days 7-20  (Dec 05 - Dec 18): 3/day -> runs slots 12:19, 16:19 & 21:19 UTC (skips 00:19 in 2s!)
-  #   - Day  21+   (Dec 19+):         4/day -> ALL 4 slots 00:19, 12:19, 16:19 & 21:19 UTC FULL CRUISE!
-  # (Note: TikTok @lastmapstanding has its own 30-day warm-up ramp 0->1/2d->1/d->2/d->3/d in tiktok_autopilot.yml!)
+  schedule:
+    # Universal cautious Facebook warm-up, anchored 2026-11-30:
+    #   Days 1-7   (Nov 30-Dec 06): 1 Reel/day at 19:19 UTC (20:19 Algeria)
+    #   Days 8-14  (Dec 07-Dec 13): 2 Reels/day at 19:19 & 22:19 UTC
+    #   Day 15+    (Dec 14 onward): 3 Reels/day at 14:19, 19:19 & 22:19 UTC maximum
+    - cron: '19 14 * * *'
+    - cron: '19 19 * * *'
+    - cron: '19 22 * * *'
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Gate mode: 'auto' (2->3->4/day Auto-Scale) or 'force' (always publish now)"
-        required: false
-        default: 'force'
-        type: choice
-        options:
-          - 'auto'
-          - 'force'
       scenario_id:
-        description: 'Optional specific scenario_id (leave blank for auto-next)'
+        description: 'Optional scenario override (manual dispatch is dry-run only)'
         required: false
         default: ''
-      privacy:
-        description: 'YouTube privacy status'
+      dry_run:
+        description: 'Manual dispatch is QA-only; render without publishing'
         required: false
-        default: 'public'
+        default: 'true'
         type: choice
         options:
-          - public
-          - unlisted
-          - private
+          - 'true'
+          - 'false'
 
 permissions:
   contents: write
 
 concurrency:
-  group: lms-short-autopilot
+  group: lms-facebook-reels-warmup
   cancel-in-progress: false
 
 jobs:
-  publish_short:
+  publish_facebook_reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
-      - name: Evaluate Fixed 3x/Day Facebook Reels Gate
-        id: scale
+      - name: Evaluate owner-approved Facebook Reels warm-up gate
+        id: warmup
         shell: python3 {0}
         env:
-          GATE_MODE: ${{ github.event.inputs.mode || 'force' }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_EXPR: ${{ github.event.schedule || '' }}
+          DRY_FLAG: ${{ github.event.inputs.dry_run || 'false' }}
         run: |
-          import os, datetime
-          mode = (os.environ.get("GATE_MODE") or "force").strip().lower()
-          now = datetime.datetime.now(datetime.timezone.utc)
+          import datetime as dt
+          import os
+
+          event = os.environ.get('EVENT_NAME', '')
+          schedule = os.environ.get('SCHEDULE_EXPR', '')
+          dry = os.environ.get('DRY_FLAG', 'false').lower() == 'true'
+          now = dt.datetime.now(dt.timezone.utc)
           today = now.date()
-          hr = now.hour
-          anchor = datetime.date(2026, 11, 28)
-          day_num = max(0, (today - anchor).days)
+          anchor = dt.date(2026, 11, 30)
+          slot = {
+              '19 14 * * *': '14:19',
+              '19 19 * * *': '19:19',
+              '19 22 * * *': '22:19',
+          }.get(schedule, 'manual')
+          delta = (today - anchor).days
+          run_now = False
+          cap = 0
 
-          # Classify incoming UTC hour into one of the 4 scheduled slots (tolerates +/-1h cron drift)
-          if hr in (23, 0, 1, 2):
-              slot = "00:19"
-          elif hr in (11, 12, 13, 14):
-              slot = "12:19"
-          elif hr in (15, 16, 17, 18):
-              slot = "16:19"
-          elif hr in (19, 20, 21, 22):
-              slot = "21:19"
+          if event != 'schedule':
+              run_now = dry
+              slot = 'dry-run'
+              phase = 'MANUAL QA DRY-RUN' if dry else 'HOLD — manual live dispatch is disabled; scheduled warm-up only'
+          elif delta < 0:
+              phase = f'HOLD — Facebook warm-up begins {anchor.isoformat()}'
           else:
-              slot = "offslot"
+              day = delta + 1
+              if day <= 7:
+                  allowed = {'19:19'}
+                  cap = 1
+                  phase = f'Stage 1 cautious warm-up (Day {day}/7 — 1 Reel/day)'
+              elif day <= 14:
+                  allowed = {'19:19', '22:19'}
+                  cap = 2
+                  phase = f'Stage 2 cautious warm-up (Day {day}/14 — 2 Reels/day)'
+              else:
+                  allowed = {'14:19', '19:19', '22:19'}
+                  cap = 3
+                  phase = f'Stage 3 capped cruise (Day {day} — 3 Reels/day maximum)'
+              run_now = slot in allowed
 
-          if mode != "auto":
-              run_now = "true"
-              phase = f"MANUAL FORCE RUN (slot={slot} UTC)"
-          else:
-              # FIXED 3 FACEBOOK REELS / DAY (12:19, 16:19, 21:19 UTC = 13:19, 17:19, 22:19 DZ) — ZERO FB Cards, ZERO YT Shorts!
-              allowed = {"12:19", "16:19", "21:19"}
-              phase = "FIXED 3 FB REELS/DAY (12:19, 16:19, 21:19 UTC — ZERO FB Cards & ZERO YT Shorts)"
-              run_now = "true" if slot in allowed else "false"
-
-          print(f"[MAPS AUTO-SCALE] Date={today} | UTC={now.strftime('%H:%M')} (slot={slot}) | {phase} -> run={run_now}")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              out.write(f"run={run_now}\n")
+          print(f'[FB REELS WARM-UP] {today} UTC={now:%H:%M} slot={slot} | {phase} -> run={run_now}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"run={str(run_now).lower()}\n")
+              out.write(f"slot={slot}\n")
+              out.write(f"cap={cap}\n")
               out.write(f"phase={phase}\n")
-          gh_sum = os.environ.get("GITHUB_STEP_SUMMARY")
-          if gh_sum:
-              with open(gh_sum, "a") as sf:
-                  sf.write(f"### 🗺️ MAPS Auto-Scale Gate\n- **UTC:** `{now.strftime('%Y-%m-%d %H:%M')}` (slot `{slot}`)\n- **Stage:** `{phase}`\n- **Run this slot:** `{run_now}`\n")
 
-      - name: Human Anti-Bot Random Timing Jitter (90s-420s)
-        if: steps.scale.outputs.run == 'true'
+      - name: Human anti-bot random timing jitter (90s-420s)
+        if: steps.warmup.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         shell: python3 {0}
-        env:
-          DRY_FLAG: 'false'
         run: |
-          import os, random, time
-          if str(os.environ.get('DRY_FLAG', 'false')).lower() in ('1', 'true', 'yes'):
-              print('[HUMAN JITTER] Dry-run mode — skipping delay.')
-          else:
-              d = random.randint(90, 420)
-              print(f'[HUMAN JITTER] Organic anti-bot delay: sleeping {d}s ({d/60:.1f} min)...', flush=True)
-              time.sleep(d)
+          import random, time
+          delay = random.randint(90, 420)
+          print(f'[HUMAN JITTER] Sleeping {delay}s ({delay/60:.1f} min)...', flush=True)
+          time.sleep(delay)
 
       - name: Checkout repository
-        if: steps.scale.outputs.run == 'true'
+        if: steps.warmup.outputs.run == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python 3.11
-        if: steps.scale.outputs.run == 'true'
+        if: steps.warmup.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install dependencies
-        if: steps.scale.outputs.run == 'true'
+        if: steps.warmup.outputs.run == 'true'
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Generate & Publish 65s+ Facebook Reel ONLY (ZERO YT Shorts)
-        if: steps.scale.outputs.run == 'true'
+      - name: Generate and publish one 65s+ Facebook Reel only
+        if: steps.warmup.outputs.run == 'true'
         env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_REELS_JOB: '1'
+          FACEBOOK_REELS_PUBLISH_ENABLED: 'true'
+          FACEBOOK_REELS_APPROVAL_TOKEN: 'OWNER-APPROVED-FACEBOOK-REELS-WARMUP-2026-11-30'
+          FACEBOOK_REELS_FIRST_DATE_UTC: '2026-11-30'
+          FB_WARMUP_SLOT: ${{ steps.warmup.outputs.slot }}
+          FB_WARMUP_DAILY_CAP: ${{ steps.warmup.outputs.cap }}
         run: |
-          EXTRA=""
-          if [ -n "${{ github.event.inputs.scenario_id }}" ]; then
-            EXTRA="--scenario-id ${{ github.event.inputs.scenario_id }}"
+          DRY=""
+          if [ "${{ github.event.inputs.dry_run || 'false' }}" = "true" ]; then
+            DRY="--dry-run"
           fi
-          PRIV="${{ github.event.inputs.privacy }}"
-          [ -z "$PRIV" ] && PRIV="public"
-          python3 run_daily_v22.py --mode short --privacy "$PRIV" $EXTRA
+          if [ -n "${{ github.event.inputs.scenario_id }}" ]; then
+            python3 run_daily_v22.py --mode short $DRY --scenario-id "${{ github.event.inputs.scenario_id }}"
+          else
+            python3 run_daily_v22.py --mode short $DRY
+          fi
 
-      - name: Commit published_history.json (keeps 5+ year cron alive forever!)
-        if: steps.scale.outputs.run == 'true'
+      - name: Persist Facebook Reels history and warm-up slots
+        if: steps.warmup.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         run: |
-          python3 safe_push_history.py "chore: log published Short [skip ci]"
+          python3 safe_push_history.py "chore(lms): log Facebook Reels warm-up slot [skip ci]"

@@ -65,6 +65,22 @@ def main():
         if loc.get("last_video_id"):
             rem["last_video_id"] = loc["last_video_id"]
 
+        # Preserve the Facebook Reels warm-up slot ledger across concurrent pushes.
+        merged_fb = list(rem.get("facebook_reels_warmup", []))
+        seen_fb = {
+            (str(r.get("date", "")), str(r.get("slot", "")), str(r.get("video_id", "")))
+            for r in merged_fb if isinstance(r, dict)
+        }
+        for row in loc.get("facebook_reels_warmup", []):
+            if not isinstance(row, dict):
+                continue
+            key = (str(row.get("date", "")), str(row.get("slot", "")), str(row.get("video_id", "")))
+            if key not in seen_fb:
+                merged_fb.append(row)
+                seen_fb.add(key)
+        if merged_fb:
+            rem["facebook_reels_warmup"] = merged_fb[-3000:]
+
         with open(hist_path, "w", encoding="utf-8") as f:
             json.dump(rem, f, indent=2)
 
