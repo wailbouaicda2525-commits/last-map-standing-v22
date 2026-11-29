@@ -247,7 +247,7 @@ def render_thumbnail_16x9(sim: dict, out_jpg: str, photos=None) -> str:
 
     topic = sc.get("title_long") or f"{raw_h1} {raw_h2}"
     out_p = _P(out_jpg)
-    gem_bg = generate_idea1_keyart_gemini(topic, "last_map_standing", out_p.with_suffix(".clean_sat.jpg"), aspect="16:9")
+    gem_bg = generate_idea1_keyart_gemini(topic, "last_map_standing", out_p.with_suffix(".clean_sat.jpg"), aspect="16:9", allow_stock_fallback=False)
 
     if gem_bg and gem_bg.exists():
         render_idea1_thumbnail(gem_bg, l_txt, r_txt, out_p, left_color=(255, 255, 255), box_bg=(224, 24, 24), scrim_alpha=0.64)
@@ -310,7 +310,7 @@ def _build_short_cover_rgba(sim: dict, photos=None) -> Image.Image:
 
     topic = sc.get("title_long") or f"{raw_h1} {raw_h2}"
     gem_tmp = _P("/tmp/lms_v40_short_bg.jpg")
-    gem_bg = generate_idea1_keyart_gemini(topic, "last_map_standing", gem_tmp, aspect="9:16")
+    gem_bg = generate_idea1_keyart_gemini(topic, "last_map_standing", gem_tmp, aspect="9:16", allow_stock_fallback=False)
     if gem_bg and gem_bg.exists():
         return render_idea1_vertical_9x16(gem_bg, l_txt, r_txt, left_color=(255, 255, 255), box_bg=(224, 24, 24), scrim_alpha=0.66)
 
