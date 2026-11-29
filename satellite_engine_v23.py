@@ -420,19 +420,38 @@ def _fetch_pixabay_photos(query: str, count: int = 3):
     return imgs
 
 
-def fetch_scenario_photos(sim: dict, max_photos: int = 4):
-    """Fetch 3-4 real documentary photographs matched to the scenario (Pixabay -> Wikimedia Commons -> clean fallback)."""
+def fetch_scenario_photos(sim: dict, max_photos: int = 4, vertical: bool = False):
+    """
+    V41 GEOCINEMA REAL-WORLD IMPACT SCENES:
+      1. Generates 3 bespoke 8K FLUX.1 photorealistic disaster/impact scenes (Day 1 Shock, Day 30 Collapse,
+         Day 365 Survivor) tailored specifically to this exact geopolitical scenario!
+      2. Falls back to Pixabay/Wikimedia only if any slot could not be generated.
+    """
     sc = sim["scenario"]
-    queries = _scenario_search_queries(sc)
     photos = []
-    for q in queries:
-        need = max_photos - len(photos)
-        if need <= 0:
-            break
-        got = _fetch_pixabay_photos(q, min(2, need))
-        if not got:
-            got = _fetch_wikimedia_photos(q, min(2, need))
-        photos.extend(got)
+    try:
+        import thumbnail_v40_idea1 as _v41_lms
+        _sc_id = re.sub(r"[^A-Za-z0-9_-]", "", str(sc.get("id", "lms")))[:24] or "lms"
+        _od = f"/tmp/v41_lms_scenes_{_sc_id}_{'9x16' if vertical else '16x9'}"
+        _ai_paths = _v41_lms.generate_v41_lms_disaster_scenes(sc, _od, vertical=vertical, count=min(3, max_photos))
+        for _ap in _ai_paths:
+            try:
+                photos.append(Image.open(_ap).convert("RGB"))
+            except Exception:
+                pass
+    except Exception as _lms_e:
+        print(f"[V41 LMS DISASTER SCENES WARN] {_lms_e}", flush=True)
+
+    if len(photos) < max_photos:
+        queries = _scenario_search_queries(sc)
+        for q in queries:
+            need = max_photos - len(photos)
+            if need <= 0:
+                break
+            got = _fetch_pixabay_photos(q, min(2, need))
+            if not got:
+                got = _fetch_wikimedia_photos(q, min(2, need))
+            photos.extend(got)
     return photos[:max_photos]
 
 

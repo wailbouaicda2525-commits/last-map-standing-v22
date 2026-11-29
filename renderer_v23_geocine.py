@@ -430,8 +430,8 @@ def render_short_9x16(
     atlas = get_satellite_atlas(sc.get("arena", "world"))
     c_alive, c_danger, c_win = _pick_neon_palette(sc)
 
-    # Fetch real documentary photos ONCE (for Polaroid pop-ups + 2.4s B-Roll cutaway!)
-    photos = fetch_scenario_photos(sim, max_photos=4)
+    # V41: Fetch bespoke 8K FLUX.1 vertical real-world disaster scenes (Polaroids + TWO full-screen cutaways!)
+    photos = fetch_scenario_photos(sim, max_photos=3, vertical=True)
     polaroids = []
     angles = [-8.5, 7.5, -6.0, 9.0]
     labels = [sc.get("elim_tag", "IMPACT"), "REAL FOOTAGE", "INFRASTRUCTURE", "SURVIVAL ZONE"]
@@ -477,8 +477,10 @@ def render_short_9x16(
 
     # Timeline milestones
     t_hook_end = 0.45
-    t_broll_start = total_dur * 0.44 if photos else -99.0
-    t_broll_end = t_broll_start + 2.35 if photos else -99.0
+    t_broll_start = total_dur * 0.34 if photos else -99.0
+    t_broll_end = t_broll_start + 2.25 if photos else -99.0
+    t_broll2_start = total_dur * 0.66 if len(photos) >= 2 else -99.0
+    t_broll2_end = t_broll2_start + 2.25 if len(photos) >= 2 else -99.0
     t_vs_start = total_dur - 12.2 if show_vs_showdown else total_dur + 99.0
     t_win_start = total_dur - 5.2
 
@@ -517,12 +519,22 @@ def render_short_9x16(
                 proc.stdin.write(zoomed[y0 : y0 + H, x0 : x0 + W].tobytes())
                 continue
 
-            # --- PHASE B-ROLL: 2.35s FULL-SCREEN REAL DOCUMENTARY CUTAWAY ---
+            # --- V41 PHASE B-ROLL #1 (DAY 1 SHOCK) & #2 (FINAL COLLAPSE): 8K FLUX.1 REAL-WORLD CUTAWAYS ---
             if t_broll_start <= t <= t_broll_end and photos:
                 bu = (t - t_broll_start) / max(0.1, t_broll_end - t_broll_start)
                 broll_rgba = render_broll_cutaway_frame(
-                    photos[min(1, len(photos) - 1)], W, H, bu,
-                    ticker_label=f"LIVE IMPACT  •  {sc.get('elim_tag', 'CRISIS').upper()}",
+                    photos[0], W, H, bu,
+                    ticker_label=f"DAY 1 SHOCKWAVE  •  {sc.get('elim_tag', 'CRISIS').upper()}",
+                )
+                bd = ImageDraw.Draw(broll_rgba)
+                draw_floating_cinema_captions(bd, words, t, W // 2, 1365, max_width=940, font_size=62)
+                proc.stdin.write(cv2.cvtColor(np.array(broll_rgba.convert("RGB")), cv2.COLOR_RGB2BGR).tobytes())
+                continue
+            if t_broll2_start <= t <= t_broll2_end and len(photos) >= 2:
+                bu = (t - t_broll2_start) / max(0.1, t_broll2_end - t_broll2_start)
+                broll_rgba = render_broll_cutaway_frame(
+                    photos[1], W, H, bu,
+                    ticker_label=f"ON THE GROUND  •  {sc.get('elim_tag', 'COLLAPSE').upper()}",
                 )
                 bd = ImageDraw.Draw(broll_rgba)
                 draw_floating_cinema_captions(bd, words, t, W // 2, 1365, max_width=940, font_size=62)
@@ -667,7 +679,7 @@ def render_longform_16x9(
     atlas = get_satellite_atlas(sc.get("arena", "world"))
     c_alive, c_danger, c_win = _pick_neon_palette(sc)
 
-    photos = fetch_scenario_photos(sim, max_photos=4)
+    photos = fetch_scenario_photos(sim, max_photos=3, vertical=False)
     polaroids = [make_polaroid_card(ph, target_w=360, angle_deg=(-7 if i % 2 == 0 else 7)) for i, ph in enumerate(photos)]
 
     fc_lon, fc_lat = atlas.cfg["default_center"]
@@ -733,10 +745,11 @@ def render_longform_16x9(
             st = cur_act.get("scene_type", "map")
             act_u = min(1.0, max(0.0, (t - cur_act["start"]) / max(0.1, cur_act["dur"])))
 
-            # Brief 2.5s B-Roll cutaway in Act II for cinematic pacing!
-            if photos and cur_act["act_id"] == 1 and 0.35 <= act_u <= 0.62:
-                bu = (act_u - 0.35) / 0.27
-                br = render_broll_cutaway_frame(photos[0], W, H, bu, ticker_label=cur_act["label"])
+            # V41: Three bespoke 8K FLUX.1 real-world disaster cutaways across Acts 1, 2, and 3!
+            if photos and cur_act["act_id"] in (1, 2, 3) and 0.36 <= act_u <= 0.56:
+                _p_idx = min(len(photos) - 1, cur_act["act_id"] - 1)
+                bu = (act_u - 0.36) / 0.20
+                br = render_broll_cutaway_frame(photos[_p_idx], W, H, bu, ticker_label=f"ON THE GROUND  •  {cur_act['label']}")
                 draw_floating_cinema_captions(ImageDraw.Draw(br), words, t, W // 2, H - 96, max_width=1520, font_size=54)
                 proc.stdin.write(cv2.cvtColor(np.array(br.convert("RGB")), cv2.COLOR_RGB2BGR).tobytes())
                 continue
