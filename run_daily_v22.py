@@ -37,6 +37,7 @@ from renderer_v23_geocine import (
     render_longform_16x9,
 )
 from uploader_v22 import upload_video_to_youtube, send_telegram, pick_us_prime_publish_at
+from v100_living_archive import build_episode_plan, release_gate_allows
 from tiktok_v22 import (
     buffer_is_configured,
     publish_tiktok_via_buffer,
@@ -140,6 +141,10 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
 
 
 def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="public"):
+    # User-approved V100 rollout starts tomorrow at the normal rotating prime slot—never early.
+    if not release_gate_allows(dry_run=dry_run):
+        print("[V100] Last Map Standing held cleanly until the approved scheduled day.", flush=True)
+        return None, None
     if not dry_run and os.environ.get("FORCE_PUBLISH", "0") != "1":
         from datetime import datetime as _dt_g, timezone as _tz_g
         _today_utc = _dt_g.now(_tz_g.utc).strftime("%Y-%m-%d")
@@ -152,10 +157,18 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
             except Exception:
                 pass
     sc = sim["scenario"]
+    v100_plan = build_episode_plan(
+        sc["title_long"], sc.get("max_day", ""), "last_map_standing", out_dir,
+        history_path="state/v100_narrative_history.json",
+    )
+    sim["v100_plan"] = v100_plan
     th = get_theme_for_scenario(sc)
     layout = get_layout_variant(sc)
     ep_voice, ep_fallbacks = pick_episode_voice(cfg, sc)
-    print(f"[LONGFORM] Scenario: {sc['id']} | Theme: {th['name']} | Layout: {layout} | Voice: {ep_voice} | {sc['title_long']}")
+    print(
+        f"[LONGFORM V100] Scenario: {sc['id']} | Narrative: {v100_plan['architecture_name']} | "
+        f"Theme: {th['name']} | Layout: {layout} | Voice: {ep_voice} | {sc['title_long']}"
+    )
 
     # 1) Generate V22.3 Multi-Theme Swiss Editorial Poster Thumbnail
     thumb_jpg = os.path.join(out_dir, f"LMS_THUMB_{sc['id']}.jpg")
@@ -184,7 +197,7 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
     else:
         adaptive_min = compute_adaptive_minutes(sim)
         print(f"[LONGFORM] Adaptive natural target runtime: {adaptive_min:.1f} min (arena={sc['arena']}, mechanic={sc['mechanic']})")
-        acts = generate_longform_acts(sim, target_minutes=adaptive_min)
+        acts = generate_longform_acts(sim, target_minutes=adaptive_min, v100_plan=v100_plan)
 
     # 3) Synthesize voice per act + concatenate seamlessly with exact act spans & word timings
     act_spans = []

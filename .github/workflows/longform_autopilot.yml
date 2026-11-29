@@ -1,4 +1,4 @@
-name: Last Map Standing — Daily Pure Long-Form Documentary (20–32 Min, US Peak)
+name: Last Map Standing — V100 Living Geospatial Documentary (Daily Prime)
 
 on:
   schedule:
@@ -52,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Generate & Publish Full 10-14m Map Documentary + Thumbnail
+      - name: Generate & Schedule V100 Living Geospatial Documentary + Thumbnail
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -63,6 +63,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          V100_RELEASE_NOT_BEFORE_UTC: '2026-11-25T00:00:00Z'
         run: |
           EXTRA=""
           if [ -n "${{ github.event.inputs.scenario_id }}" ]; then

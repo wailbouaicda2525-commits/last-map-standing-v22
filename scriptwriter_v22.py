@@ -12,6 +12,8 @@ import os
 import re
 import urllib.request
 
+from v100_living_archive import script_directive
+
 
 def _clean_narration(text):
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
@@ -397,12 +399,28 @@ def compute_adaptive_minutes(sim):
     return round(max(20.0, min(32.0, base + jitter)), 1)
 
 
-def generate_longform_acts(sim, target_minutes=None):
-    """Generate 6 structured acts with adaptive natural duration (9–18 min) and varied documentary framing."""
+def generate_longform_acts(sim, target_minutes=None, v100_plan=None):
+    """Generate a long-form episode using a fresh V100 narrative grammar, never a repeated visual script."""
     sc = sim["scenario"]
     if target_minutes is None:
         target_minutes = compute_adaptive_minutes(sim)
     offline = _offline_longform_acts(sim)
+    _v100_dir = script_directive(v100_plan) if v100_plan else ""
+    if v100_plan:
+        # The renderer keeps six technical containers, but their editorial function changes every episode.
+        # This prevents the viewer from receiving the same six-act story under a different map.
+        architecture = v100_plan["architecture_name"].upper()
+        role_names = [
+            f"OPENING EVIDENCE — {architecture}",
+            "FIRST CAUSAL BREAK",
+            "THE HIDDEN VARIABLE",
+            "SYSTEM CHAIN REACTION",
+            "THE ROBUST SURVIVORS",
+            "VERDICT AND UNCERTAINTY",
+        ]
+        for act, role in zip(offline, role_names):
+            act["label"] = role
+            act["v100_architecture"] = v100_plan["architecture_id"]
     if not (os.environ.get("GROQ_API_KEY") or os.environ.get("GEMINI_API_KEY")):
         return offline
 
@@ -422,6 +440,7 @@ def generate_longform_acts(sim, target_minutes=None):
             extra_dir = f"Closing Direction: {closing_dir}\n"
 
         prompt = (
+            f"{_v100_dir}\n"
             f"Rewrite and expand this documentary chapter into approximately {words_per_act} words of captivating, "
             f"intelligent narration in the style of RealLifeLore & Wendover Productions.\n"
             f"Episode: {sc['title_long']}\n"
@@ -429,6 +448,7 @@ def generate_longform_acts(sim, target_minutes=None):
             f"{extra_dir}"
             f"MANDATORY FACTS & NAMES TO KEEP ACCURATELY:\n{base_act['text']}\n\n"
             f"Rules: Keep ALL entity names, numbers, and outcome order 100% faithful. Explain real geographic, infrastructure, and economic causes vividly with fresh phrasing. "
+            f"State assumptions as assumptions; never present a hypothetical simulation as archival fact. Use real satellite, public data, and verified infrastructure as evidence. "
             f"100% clean/halal, zero wars/politics/crime. Output plain spoken English prose ONLY (no headings, no bullets, no brackets)."
         )
         llm_txt = _llm_generate(prompt, min_words=max(120, words_per_act - 85), max_tokens=3200)
