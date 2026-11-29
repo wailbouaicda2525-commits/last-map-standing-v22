@@ -64,3 +64,14 @@ jobs:
       - name: Commit published_history.json (keeps 5+ year cron alive forever!)
         run: |
           python3 safe_push_history.py "chore: log published Long-Form [skip ci]"
+
+      - name: Commit V30+ Apex State (A/B/C Thumbs & Teaser Queue)
+        run: |
+          git config user.name "V30 Apex Studio Bot"
+          git config user.email "v30@lastmapstanding.local"
+          [ -d state ] && git add state/ || true
+          if ! git diff --staged --quiet; then
+            git commit -m "👑 V30+ Apex Long-Form state sync [skip ci]"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

@@ -251,7 +251,14 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         chap_lines.append(f"{mm}:{ss:02d} {sp['label']}")
     chapters_str = "\n".join(chap_lines)
 
-    title = sc["title_long"][:98]
+    try:
+        from PIL import Image as _PILImg
+        if os.path.exists(thumb_jpg):
+            _PILImg.open(thumb_jpg).convert("RGB").save(thumb_jpg, "JPEG", quality=93, optimize=True, progressive=True, dpi=(500, 500))
+    except Exception:
+        pass
+    _rt = sc["title_long"].strip()
+    title = (_rt[:55].rsplit(" ", 1)[0].rstrip(":,-— ") if len(_rt) > 55 else _rt)
     desc = f"{sc['title_long']}\n\n{sc['premise']}\n\nCHAPTERS:\n{chapters_str}\n\n{cfg['description_footer']}\n\n{cfg['long_hashtags']}"
     vid_id = upload_video_to_youtube(
         out_mp4,
@@ -263,6 +270,16 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         category_id=cfg.get("category_id", "27"),
     )
     mark_published(sc, mode="longform", video_id=vid_id)
+    try:
+        from v30_apex_engine import on_longform_published
+        _segs = [(float(sp.get("start", 0)), float(sp.get("end", sp.get("start", 0) + 30)), sp.get("text", sp.get("label", ""))) for sp in act_spans]
+        on_longform_published(
+            brand="last_map_standing", video_id=vid_id, mp4_path=out_mp4, thumb_path=thumb_jpg,
+            title=title, summary=sc.get("premise", ""), total_dur_sec=float(total_dur),
+            timed_segments=_segs, privacy=privacy, upload_wave1_teaser=True,
+        )
+    except Exception as _v30e:
+        print(f"[V30 APEX HOOK WARN] {_v30e}")
 
     # Auto cross-post exact same 16:9 Documentary + Thumbnail directly to Facebook In-Stream Video ($0/mo!)
     fb_note = ""
