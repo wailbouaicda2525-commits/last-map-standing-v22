@@ -671,64 +671,12 @@ def cut_vertical_teaser_mp4(
     return out_mp4
 
 
-def upload_teaser_short(
-    yt,
-    brand: str,
-    teaser_mp4: Path,
-    long_video_id: str,
-    long_title: str,
-    wave_num: int = 1,
-    privacy: str = "public",
-) -> Optional[str]:
-    from googleapiclient.http import MediaFileUpload
-
-    prof = BRAND_PROFILES.get(brand, BRAND_PROFILES["behind_the_curtain"])
-    wave_prefix = {1: "", 2: "Part 2: ", 3: "The Shocking Ending: "}.get(wave_num, "")
-    raw_t = f"{wave_prefix}{long_title}"
-    short_title = (raw_t[:86].rsplit(" ", 1)[0] if len(raw_t) > 88 else raw_t) + " #Shorts"
-    long_url = f"https://www.youtube.com/watch?v={long_video_id}"
-    short_desc = (
-        f"🎬 WATCH THE FULL EPISODE NOW: {long_url}\n\n"
-        f"{long_title}\n\n"
-        f"Tap the link above (or check our Channel Videos) to watch the full 1080p deep-dive!\n\n"
-        f"{prof['hashtags']}"
-    )
-    try:
-        media = MediaFileUpload(str(teaser_mp4), mimetype="video/mp4", resumable=True, chunksize=4 * 1024 * 1024)
-        req = yt.videos().insert(
-            part="snippet,status",
-            body={
-                "snippet": {
-                    "title": short_title[:100],
-                    "description": short_desc,
-                    "tags": ["Shorts", prof["name"], "full documentary", "explained"],
-                    "categoryId": "27",
-                    "defaultLanguage": "en",
-                    "defaultAudioLanguage": "en-US",
-                },
-                "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
-            },
-            media_body=media,
-        )
-        resp = None
-        while resp is None:
-            _, resp = req.next_chunk()
-        short_id = resp["id"]
-        print(f"[V30 TEASER WAVE {wave_num} LIVE] https://www.youtube.com/shorts/{short_id} -> {long_url}", flush=True)
-        post_debate_comment(yt, short_id, f"🎬 Watch the FULL episode here: {long_url}")
-        send_telegram(
-            f"⚡🎬 <b>V30 Teaser Short (Wave {wave_num}) LIVE — {prof['name']}</b>\n"
-            f"📱 Short: https://youtube.com/shorts/{short_id}\n"
-            f"🎞️ Full Video: {long_url}\n"
-            f"💡 <i>Optional 1-tap boost: Link as Related Video in YT Studio!</i>"
-        )
-        return short_id
-    except Exception as exc:
-        print(f"[V30 TEASER UPLOAD WARN] {exc}", flush=True)
-        return None
+def upload_teaser_short(*args, **kwargs) -> Optional[str]:
+    """PERMANENTLY REMOVED: Pure Long-Form YouTube mode (ZERO Teaser Shorts on LMS)."""
+    print("[V30 PURE LONG-FORM] Teaser Short system permanently removed on Last Map Standing.", flush=True)
+    return None
 
 
-# ------------------------------------------------------------------------------
 # 5. REAL 8-LANGUAGE SRT CAPTIONS ENGINE
 # ------------------------------------------------------------------------------
 def _fmt_srt_time(sec: float) -> str:
@@ -1001,7 +949,7 @@ def on_longform_published(
                 _save_json(CLONED_WINNERS_PATH, cloned)
 
     # 5) Auto-Teaser Short Ignition (Wave 1 immediately + Wave 2 queued for +24h!)
-    if upload_wave1_teaser and mp4_path and os.path.exists(mp4_path):
+    if False and upload_wave1_teaser and mp4_path and os.path.exists(mp4_path):
         try:
             with tempfile.TemporaryDirectory() as td:
                 w1_mp4 = Path(td) / f"teaser_w1_{video_id}.mp4"
@@ -1152,9 +1100,9 @@ def run_watchdog_and_retro_boost(brand: str, retro_boost: bool = False) -> None:
     # 2) Winner-Clone Flywheel
     run_winner_clone_flywheel(yt, brand)
 
-    # 3) Dispatch any due Wave-2 Teaser Shorts
+    # 3) Wave-2 Teaser Shorts permanently disabled for Pure Long-Form YouTube
     now = dt.datetime.now(dt.timezone.utc)
-    q = _load_json(TEASER_QUEUE_PATH, [])
+    q = []
     q_changed = False
     for item in q:
         if item.get("sent"):

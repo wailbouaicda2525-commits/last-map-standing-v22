@@ -78,7 +78,7 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
     ep_voice, ep_fallbacks = pick_episode_voice(cfg, sc)
     print(f"[SHORT] Scenario: {sc['id']} | Theme: {th['name']} | Voice: {ep_voice} | {sc['title_short']}")
 
-    script = generate_short_script(sim)
+    script = generate_tiktok_65s_script(sim)  # 64-70s+ (+62s qualified Reel script for Facebook Reels!)
     print(f"[SHORT] Script ready ({len(script.split())} words)")
 
     voice_mp3 = os.path.join(out_dir, "short_voice.mp3")
@@ -122,36 +122,35 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
     if dry_run:
         return out_mp4, None
 
-    title = sc["title_short"][:88] + " #Shorts"
-    desc = f"{sc['title_short']}\n\n{sc['premise']}\n\n{cfg['description_footer']}\n\n{cfg['short_hashtags']}"
-    vid_id = upload_video_to_youtube(
-        out_mp4,
-        title=title,
-        description=desc,
-        tags=cfg["default_tags"],
-        privacy=privacy,
-        thumbnail_path=short_thumb_jpg,
-        category_id=cfg.get("category_id", "27"),
-        wait_for_processing=True,
-    )
-    mark_published(sc, mode="short", video_id=vid_id)
-
-    # Auto cross-post exact same 9:16 MP4 + custom 9:16 cover directly to Facebook Reels ($0/mo!)
-    fb_note = ""
+    # PURE LONG-FORM YOUTUBE LOCK: YouTube Last Map Standing publishes Long-Form ONLY (ZERO YT Shorts!).
+    # This 65s+ vertical Reel publishes exclusively to Facebook Reels ($0/mo) while TikTok runs on tiktok_autopilot.yml!
+    fb_vid = None
     if fb_is_configured():
         try:
             fb_desc = f"{sc['title_short']}\n\n{sc['premise']}\n\nWould your home survive? Tell us below! 👇\n\n#LastMapStanding #MapSimulation #Geography #USStates #WorldMap #DataVisualization"
             fb_vid = upload_fb_reel(out_mp4, fb_desc, thumb_path=short_thumb_jpg)
             if fb_vid:
-                fb_note = f"\n📘 FB Reel LIVE (id={fb_vid})"
+                print(f"[FB REEL 65s+ LIVE] id={fb_vid} (YouTube Shorts skipped — Pure Long-Form YouTube mode!)", flush=True)
         except Exception as e:
             print(f"[FB REEL WARN — non-blocking]: {e}")
-
-    send_telegram(f"🗺️ <b>LAST MAP STANDING (Short LIVE!)</b>\n{title}\nhttps://youtube.com/shorts/{vid_id}{fb_note}")
-    return out_mp4, vid_id
+    mark_published(sc, mode="fb_reel_65s", video_id=str(fb_vid or "fb_reel"))
+    if fb_vid:
+        send_telegram(f"🗺️📘 <b>LAST MAP STANDING — Facebook Reel 65s+ LIVE!</b>\n{sc['title_short']}\n📘 FB Reel ID: <code>{fb_vid}</code> (YouTube = Pure Long-Form Only)")
+    return out_mp4, fb_vid
 
 
 def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="public"):
+    if not dry_run and os.environ.get("FORCE_PUBLISH", "0") != "1":
+        from datetime import datetime as _dt_g, timezone as _tz_g
+        _today_utc = _dt_g.now(_tz_g.utc).strftime("%Y-%m-%d")
+        _lf_guard_p = os.path.join("state", "lms_longform_daily_guard.json")
+        if os.path.exists(_lf_guard_p):
+            try:
+                if json.load(open(_lf_guard_p)).get("last_date_utc") == _today_utc:
+                    print(f"[DAILY GUARD] Last Map Standing already published a Long-Form on {_today_utc} — skipping duplicate cleanly!", flush=True)
+                    return None, None
+            except Exception:
+                pass
     sc = sim["scenario"]
     th = get_theme_for_scenario(sc)
     layout = get_layout_variant(sc)
@@ -258,7 +257,9 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
     except Exception:
         pass
     _rt = sc["title_long"].strip()
-    title = (_rt[:55].rsplit(" ", 1)[0].rstrip(":,-— ") if len(_rt) > 55 else _rt)
+    import re as _re_t
+    title = (_rt[:76].rsplit(" ", 1)[0].rstrip(":,-— ") if len(_rt) > 76 else _rt)
+    title = _re_t.sub(r"\s+(?:that|the|a|an|of|in|to|for|with|and|or|on|at|by|from|into)$", "", title, flags=_re_t.I).rstrip(":,-— ")
     desc = f"{sc['title_long']}\n\n{sc['premise']}\n\nCHAPTERS:\n{chapters_str}\n\n{cfg['description_footer']}\n\n{cfg['long_hashtags']}"
     vid_id = upload_video_to_youtube(
         out_mp4,
@@ -271,12 +272,18 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
     )
     mark_published(sc, mode="longform", video_id=vid_id)
     try:
+        from datetime import datetime as _dt_g2, timezone as _tz_g2
+        os.makedirs("state", exist_ok=True)
+        json.dump({"last_date_utc": _dt_g2.now(_tz_g2.utc).strftime("%Y-%m-%d"), "video_id": vid_id, "title": title}, open("state/lms_longform_daily_guard.json", "w"), indent=2)
+    except Exception:
+        pass
+    try:
         from v30_apex_engine import on_longform_published
         _segs = [(float(sp.get("start", 0)), float(sp.get("end", sp.get("start", 0) + 30)), sp.get("text", sp.get("label", ""))) for sp in act_spans]
         on_longform_published(
             brand="last_map_standing", video_id=vid_id, mp4_path=out_mp4, thumb_path=thumb_jpg,
             title=title, summary=sc.get("premise", ""), total_dur_sec=float(total_dur),
-            timed_segments=_segs, privacy=privacy, upload_wave1_teaser=True,
+            timed_segments=_segs, privacy=privacy, upload_wave1_teaser=False,
         )
     except Exception as _v30e:
         print(f"[V30 APEX HOOK WARN] {_v30e}")

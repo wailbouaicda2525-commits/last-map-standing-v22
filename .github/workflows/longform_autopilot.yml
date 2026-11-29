@@ -1,11 +1,9 @@
-name: Last Map Standing — Adaptive Long-Form Documentary (US Peak, Every 2 Days)
+name: Last Map Standing — Daily Pure Long-Form Documentary (20–32 Min, US Peak)
 
 on:
-  # schedule: disabled (triggered on-time via cron-job.org workflow_dispatch)
-    # US Prime-Time Peak (off-peak :37 UTC minute every 2 days):
-    #   Starts rendering at 20:37 UTC (3:37 PM EST / 12:37 PM PST)
-    #   Goes LIVE on YouTube right at ~4:00 PM EST / 1:00 PM PST (US Desktop & TV Prime-Time RPM Peak!)
-    # - cron: '37 20 1-31/2 * *'
+  schedule:
+    # Daily US Prime-Time Pure Long-Form (20:37 UTC = 21:37 DZ -> LIVE ~4:15 PM EST; protected by [DAILY GUARD]!)
+    - cron: '37 20 * * *'
   workflow_dispatch:
     inputs:
       scenario_id:
@@ -28,7 +26,7 @@ permissions:
 jobs:
   publish_longform:
     runs-on: ubuntu-latest
-    timeout-minutes: 95
+    timeout-minutes: 180
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -70,6 +68,7 @@ jobs:
           git config user.name "V30 Apex Studio Bot"
           git config user.email "v30@lastmapstanding.local"
           [ -d state ] && git add state/ || true
+          [ -d thumbs_v40 ] && git add thumbs_v40/ || true
           if ! git diff --staged --quiet; then
             git commit -m "👑 V30+ Apex Long-Form state sync [skip ci]"
             git pull --rebase --autostash origin main || true

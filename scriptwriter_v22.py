@@ -378,24 +378,23 @@ def compute_adaptive_minutes(sim):
     mech = sc.get("mechanic", "collapse")
     total_ents = len(sim["entities"])
 
-    # Base natural runtime by geographical scale & analytical complexity
+    # Pure Long-Form RealLifeLore / Wendover epic depth (20–32 minutes for maximum AVD & mid-roll RPM!)
     if arena == "world" or total_ents >= 120:
-        base = 14.5
+        base = 26.5
     elif arena == "us_states":
-        base = 12.0
+        base = 24.0
     else:
-        base = 10.5
+        base = 21.5
 
-    # Compound / dual-shock or long-horizon crises naturally deserve deeper analysis; fast visual mechanics run tighter
     if "dual_" in sc.get("id", "") or sc.get("max_day", 365) >= 730:
-        base += 2.0
+        base += 3.0
     elif mech in ("laser_line", "shrinking_zone"):
-        base -= 1.2
+        base -= 1.0
 
-    # Deterministic per-scenario natural variance (-1.0 to +1.5 min) so no two episodes have identical robotic length
+    # Deterministic per-scenario natural variance (-1.5 to +2.0 min)
     h = sum(ord(c) * (i + 1) for i, c in enumerate(sc.get("id", "lms")))
-    jitter = ((h % 11) - 4) * 0.25  # -1.0 .. +1.5 min
-    return round(max(9.0, min(18.0, base + jitter)), 1)
+    jitter = ((h % 15) - 6) * 0.25  # -1.5 .. +2.0 min
+    return round(max(20.0, min(32.0, base + jitter)), 1)
 
 
 def generate_longform_acts(sim, target_minutes=None):
@@ -432,7 +431,7 @@ def generate_longform_acts(sim, target_minutes=None):
             f"Rules: Keep ALL entity names, numbers, and outcome order 100% faithful. Explain real geographic, infrastructure, and economic causes vividly with fresh phrasing. "
             f"100% clean/halal, zero wars/politics/crime. Output plain spoken English prose ONLY (no headings, no bullets, no brackets)."
         )
-        llm_txt = _llm_generate(prompt, min_words=max(120, words_per_act - 85), max_tokens=1400)
+        llm_txt = _llm_generate(prompt, min_words=max(120, words_per_act - 85), max_tokens=3200)
         act_copy = dict(base_act)
         if llm_txt:
             act_copy["text"] = llm_txt
