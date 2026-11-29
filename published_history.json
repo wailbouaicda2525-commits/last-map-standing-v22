@@ -15,7 +15,8 @@
     "fb_carousel:us_zero_electricity",
     "short:world_cargo_ships_stop",
     "short:us_zero_imports",
-    "fb_text:world_oil_vanishes"
+    "fb_text:world_oil_vanishes",
+    "fb_reel_65s:us_50k_salary"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -31,7 +32,7 @@
     "Living on $50,000 a Year Across All 50 States \u2014 Where Do You Last?",
     "If Rain Stopped Forever on Earth, Which Country Runs Out Last?"
   ],
-  "count": 16,
-  "last_updated_utc": "2026-11-28T22:41:35.175989+00:00",
-  "last_video_id": "1499892453201799_122096875575569169"
+  "count": 17,
+  "last_updated_utc": "2026-11-29T16:23:22.783571+00:00",
+  "last_video_id": "1154056323737253"
 }
