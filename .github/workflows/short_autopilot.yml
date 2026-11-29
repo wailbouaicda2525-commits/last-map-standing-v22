@@ -1,4 +1,4 @@
-name: Last Map Standing — Facebook Reels 65s+ Autopilot (ZERO YouTube Shorts)
+name: Last Map Standing — Facebook Reels 65s+ ONLY (3x/Day Fixed • ZERO YT Shorts)
 
 on:
   # Triggered at 4 US/EU Peak slots via cron-job.org #8960547 (00:19, 12:19, 16:19, 21:19 UTC) with mode='auto'
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Evaluate MAPS YT Shorts + FB Reels Auto-Scale Gate
+      - name: Evaluate Fixed 3x/Day Facebook Reels Gate
         id: scale
         shell: python3 {0}
         env:
@@ -73,15 +73,9 @@ jobs:
               run_now = "true"
               phase = f"MANUAL FORCE RUN (slot={slot} UTC)"
           else:
-              if day_num <= 6:
-                  allowed = {"16:19", "21:19"}
-                  phase = f"Phase 1 Safe Launch (Day {day_num}/6 — Nov 28-Dec 4: 2/day)"
-              elif day_num <= 20:
-                  allowed = {"12:19", "16:19", "21:19"}
-                  phase = f"Phase 2 Momentum Ramp (Day {day_num}/20 — Dec 5-Dec 18: 3/day)"
-              else:
-                  allowed = {"00:19", "12:19", "16:19", "21:19"}
-                  phase = f"Phase 3 Full Cruise (Day {day_num} — Dec 19+: 4/day)"
+              # FIXED 3 FACEBOOK REELS / DAY (12:19, 16:19, 21:19 UTC = 13:19, 17:19, 22:19 DZ) — ZERO FB Cards, ZERO YT Shorts!
+              allowed = {"12:19", "16:19", "21:19"}
+              phase = "FIXED 3 FB REELS/DAY (12:19, 16:19, 21:19 UTC — ZERO FB Cards & ZERO YT Shorts)"
               run_now = "true" if slot in allowed else "false"
 
           print(f"[MAPS AUTO-SCALE] Date={today} | UTC={now.strftime('%H:%M')} (slot={slot}) | {phase} -> run={run_now}")
@@ -107,7 +101,7 @@ jobs:
         if: steps.scale.outputs.run == 'true'
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Generate & Publish Saul Bass Map Short + FB Reel
+      - name: Generate & Publish 65s+ Facebook Reel ONLY (ZERO YT Shorts)
         if: steps.scale.outputs.run == 'true'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
