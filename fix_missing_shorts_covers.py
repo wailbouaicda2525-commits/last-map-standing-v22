@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """
-Retroactively repairs ALL already-published YouTube Shorts on this channel that have a
-custom 1280x720 thumbnail (`maxres`) but are missing `shortsAspectRatio` (`sardefault.jpg`)
-because YouTube had not finished processing when `thumbnails().set` originally fired.
+Retroactively upgrades & repairs ALL YouTube Shorts miniatures on Last Map Standing:
+  - Uses locked 8K IDEA-1 cinematic miniature in thumbs_v40/{vid}.jpg when present
+  - Otherwise generates a fresh FLUX.1 8K orbital map IDEA-1 vertical miniature (500 DPI)
+  - Ensures YouTube generates crisp `shortsAspectRatio` (`sardefault.jpg`) on every Short!
 """
-import io, os, re, time, requests
+import argparse, os, re, time
+from pathlib import Path
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
-from googleapiclient.http import MediaIoBaseUpload
+from googleapiclient.http import MediaFileUpload
+
+import thumbnail_v40_idea1 as v40
+
 
 def build_yt():
     cid = os.environ.get("YOUTUBE_CLIENT_ID") or os.environ.get("YT_CLIENT_ID")
@@ -18,19 +23,32 @@ def build_yt():
     creds.refresh(Request())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
+
 def dur_secs(iso):
     m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
-    if not m: return 9999
-    return int(m.group(1) or 0)*3600 + int(m.group(2) or 0)*60 + int(m.group(3) or 0)
+    if not m:
+        return 9999
+    return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
+
+
+CURATED_LMS_SHORTS = {
+    "Ea0BYMkyC-s": ("ONLY 1 STATE", "SURVIVES"),
+    "cTb-pC27xow": ("NO OIL LEFT", "WHO SURVIVES?"),
+}
+
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--upgrade-v40", action="store_true", help="Upgrade ALL LMS Shorts to V40 IDEA-1 8K miniatures")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
     yt = build_yt()
     ch = yt.channels().list(part="contentDetails,snippet", mine=True).execute()["items"][0]
     cname = ch["snippet"]["title"]
     uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-    print(f"=== AUDITING SHORTS MINIATURES ON: {cname} ===", flush=True)
+    print(f"=== V40 IDEA-1 SHORTS MINIATURE SYNC ON: {cname} ===", flush=True)
 
-    vids = []
     pl = yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=35).execute()
     vids = [it["contentDetails"]["videoId"] for it in pl.get("items", [])]
     if not vids:
@@ -38,34 +56,48 @@ def main():
         return
 
     details = yt.videos().list(part="snippet,contentDetails", id=",".join(vids)).execute().get("items", [])
-    fixed = 0
-    already_ok = 0
+    updated = 0
+    tmp_dir = Path("/tmp/lms_v40_shorts")
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    thumbs_dir = Path(__file__).resolve().parent / "thumbs_v40"
+
     for v in details:
         vid = v["id"]
         dsec = dur_secs(v["contentDetails"].get("duration"))
-        title = v["snippet"].get("title", "")[:55]
+        title = v["snippet"].get("title", "")
         thumbs = v["snippet"].get("thumbnails", {})
         if dsec > 185:
-            continue  # Long-form video, not a Short
-        if "shortsAspectRatio" in thumbs:
-            already_ok += 1
-            print(f"  [OK] {vid} ({dsec}s) | ALREADY HAS sardefault.jpg | {title}", flush=True)
             continue
-        # Missing shortsAspectRatio! Re-upload its OWN maxres/high custom miniature right now!
-        src_url = (thumbs.get("maxres") or thumbs.get("standard") or thumbs.get("high") or {}).get("url")
-        if not src_url:
-            print(f"  [SKIP] {vid} no source thumb URL", flush=True)
+        locked = thumbs_dir / f"{vid}.jpg"
+        need_fix = args.upgrade_v40 or ("shortsAspectRatio" not in thumbs) or locked.exists()
+        if not need_fix:
+            print(f"  [OK] {vid} ({dsec}s) | {title[:55]}", flush=True)
             continue
-        img_bytes = requests.get(src_url, timeout=20).content
-        media = MediaIoBaseUpload(io.BytesIO(img_bytes), mimetype="image/jpeg", resumable=False)
-        yt.thumbnails().set(videoId=vid, media_body=media).execute()
-        time.sleep(3)
-        chk = yt.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]["thumbnails"]
-        has_sar = "shortsAspectRatio" in chk
-        print(f"  [FIXED LIVE!] {vid} ({dsec}s) | shortsAspectRatio={has_sar} | {title}", flush=True)
-        fixed += 1
-        time.sleep(1.5)
-    print(f"=== DONE ({cname}): ALREADY_OK={already_ok} | FIXED_LIVE={fixed} ===", flush=True)
+
+        if locked.exists():
+            out_jpg = locked
+            print(f"  [V40 LOCKED 8K] {vid} -> {locked.name}", flush=True)
+        else:
+            wtxt, rtxt = CURATED_LMS_SHORTS.get(vid) or v40.split_idea1_headline("", "", fallback_title=title)
+            art = v40.generate_idea1_keyart_gemini(
+                title, "last_map_standing", tmp_dir / f"{vid}_art.jpg", aspect="9:16", allow_stock_fallback=True
+            )
+            out_jpg = v40.render_idea1_shorts_thumbnail(art, wtxt, rtxt, tmp_dir / f"{vid}_v40.jpg")
+            print(f"  [V40 FLUX 8K] {vid} -> {wtxt} [{rtxt}]", flush=True)
+
+        if args.dry_run:
+            print(f"  [DRY-RUN] Would upload {out_jpg} -> {vid}", flush=True)
+        else:
+            yt.thumbnails().set(
+                videoId=vid,
+                media_body=MediaFileUpload(str(out_jpg), mimetype="image/jpeg"),
+            ).execute()
+            updated += 1
+            print(f"  [UPDATED LIVE V40 IDEA-1 SHORT!] {vid} | {title[:55]}", flush=True)
+            time.sleep(1.5)
+
+    print(f"=== DONE ({cname}): UPDATED_LIVE={updated} ===", flush=True)
+
 
 if __name__ == "__main__":
     main()

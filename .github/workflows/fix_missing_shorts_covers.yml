@@ -1,21 +1,35 @@
-name: Fix Missing YouTube Shorts Miniatures (sardefault.jpg Guarantee)
+name: Fix & Upgrade LMS Shorts Covers (V40 IDEA-1)
+
 on:
   workflow_dispatch:
+    inputs:
+      upgrade_v40:
+        description: "Upgrade ALL LMS Shorts to V40 IDEA-1 8K Miniatures"
+        required: false
+        default: "true"
+      dry_run:
+        description: "Dry run only"
+        required: false
+        default: "false"
+
 jobs:
-  repair:
+  fix-shorts-covers:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q requests google-api-python-client google-auth-oauthlib
-      - name: Repair Missing Shorts Miniatures Live
+      - name: Install dependencies
+        run: pip install -q google-api-python-client google-auth-oauthlib requests pillow numpy
+      - name: Upgrade & Repair LMS Shorts Miniatures (V40 IDEA-1)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 fix_missing_shorts_covers.py
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.upgrade_v40 }}" != "false" ]; then FLAGS="$FLAGS --upgrade-v40"; fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          python3 fix_missing_shorts_covers.py $FLAGS
