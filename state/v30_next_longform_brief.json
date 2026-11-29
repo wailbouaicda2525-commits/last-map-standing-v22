@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-11-29T10:01:32Z",
-  "source_short_id": "Ea0BYMkyC-s",
-  "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
-  "source_short_views": 1114,
-  "source_short_vpd": 585.2,
+  "updated_utc": "2026-11-29T17:35:00Z",
+  "source_short_id": "Ycrthg9Fn2s",
+  "source_short_title": "What Happens If Every U.S. State Seals Its Borders Forever? #Shorts",
+  "source_short_views": 1251,
+  "source_short_vpd": 1485.1,
   "consumed": false,
-  "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore the cascading economic, environmental, and societal impacts of a total U.S. power outage, using data-driven simulations to track each state's resilience, resource depletion, and migration patterns over a full year, and reveal why only one state ultimately endures. The episode also compares global historical blackouts and examines how modern infrastructure interdependence could reshape national survival strategies.",
-  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no phones, no food trucks, no hospitals. In the next 365 days, we’ll watch every state battle darkness, and discover which one can truly survive the ultimate blackout.",
+  "wiki_or_topic_keyword": "U.S. border lockdown",
+  "expanded_angle": "Explore the cascading economic, logistical, and human survival impacts of every U.S. state permanently sealing its borders, using data-driven simulations to track supply chain collapse, regional self‑sufficiency, and the race for resources from Day 0 to Day 365. The documentary reveals which states thrive, which crumble, and how the nation’s interconnected fabric unravels under total isolation.",
+  "cold_open_12s_script": "Imagine every highway, rail line, port, and flight vanished overnight—America's 50 states locked in their own cages. In the next 15 minutes, we’ll watch the nation implode, state by state, in a high‑stakes survival simulation.",
   "titles_abc": [
-    "America's Darkest Hour: Which State Survives a Nation‑Wide Blackout?",
-    "Power Out: The Year‑Long Fight for Survival After the U.S. Grid Fails",
-    "When the Lights Die: The Last State Standing After a Total Blackout"
+    "When America Locks Its Doors: 365 Days of State Survival",
+    "U.S. States Sealed Forever: The Collapse Simulation",
+    "Borderless No More: Inside the U.S. Shut‑Down Experiment"
   ],
-  "bridge_comment_for_short": "Curious which state would outlast a nationwide blackout? Watch the full 15‑minute deep dive here: {LONG_URL}"
+  "bridge_comment_for_short": "Curious how the U.S. would survive if every state sealed its borders forever? Watch the full 15‑minute simulation here: {LONG_URL}"
 }

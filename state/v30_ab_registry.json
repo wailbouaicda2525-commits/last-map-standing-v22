@@ -10,13 +10,56 @@
     ],
     "thumbs": {
       "A": "thumbs_v40/lJ8oih-QUFE.jpg",
-      "B": "state/v30_ab/lJ8oih-QUFE/thumb_B.jpg",
+      "B": "state/v30_ab/lJ8oih-QUFE/thumb_B_v31.jpg",
       "C": "state/v30_ab/lJ8oih-QUFE/thumb_C.jpg"
     },
-    "active_variant": 0,
+    "active_variant": 1,
     "debate_comment_posted": true,
+    "swap_history": [
+      {
+        "ts": "2026-11-29T17:35:13Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 452,
+        "prev_vph": 2.829,
+        "new_title": "All 50 U.S. States Lose Electricity: Which 1 Survives?",
+        "new_thumb": "state/v30_ab/lJ8oih-QUFE/thumb_B_v31.jpg"
+      }
+    ],
+    "locked_v40": false,
+    "v40_thumb_sig": "v40_idea1:237926",
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "ab_results": {
+      "A": {
+        "title": "If Every U.S. State Lost Power Forever (Only 1 Survives)",
+        "views_gained": 150,
+        "hours": 53.02,
+        "vph": 2.829,
+        "ended_utc": "2026-11-29T17:35:05Z"
+      }
+    },
+    "variant_started_utc": "2026-11-29T17:35:13Z",
+    "variant_start_views": 452
+  },
+  "Ea0BYMkyC-s": {
+    "brand": "last_map_standing",
+    "active_variant": 0,
     "swap_history": [],
-    "locked_v40": true,
-    "v40_thumb_sig": "v40_idea1:237926"
+    "thumbs": {
+      "A": "thumbs_v40/Ea0BYMkyC-s.jpg"
+    },
+    "v40_thumb_sig": "v40_idea1:563099",
+    "locked_v40": false
+  },
+  "cTb-pC27xow": {
+    "brand": "last_map_standing",
+    "active_variant": 0,
+    "swap_history": [],
+    "thumbs": {
+      "A": "thumbs_v40/cTb-pC27xow.jpg"
+    },
+    "v40_thumb_sig": "v40_idea1:492763",
+    "locked_v40": false
   }
 }
