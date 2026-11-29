@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Retroactively upgrades & repairs ALL YouTube Shorts miniatures on Last Map Standing:
-  - Uses locked 8K IDEA-1 cinematic miniature in thumbs_v40/{vid}.jpg when present
-  - Otherwise generates a fresh FLUX.1 8K orbital map IDEA-1 vertical miniature (500 DPI)
-  - Ensures YouTube generates crisp `shortsAspectRatio` (`sardefault.jpg`) on every Short!
+Restores / repairs ALL YouTube Shorts miniatures on Last Map Standing using the
+ORIGINAL V23 Esri Satellite Map 9:16 Cover (`render_short_thumbnail_9x16`).
+NEVER touches Long-Form videos (their V40 IDEA-1 thumbnails stay locked!).
 """
 import argparse, os, re, time
 from pathlib import Path
@@ -12,14 +11,16 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-import thumbnail_v40_idea1 as v40
+import scenario_engine_v22 as scen22
+import renderer_v23_geocine as r23
 
 
 def build_yt():
     cid = os.environ.get("YOUTUBE_CLIENT_ID") or os.environ.get("YT_CLIENT_ID")
     csec = os.environ.get("YOUTUBE_CLIENT_SECRET") or os.environ.get("YT_CLIENT_SECRET")
     rtok = os.environ.get("YOUTUBE_REFRESH_TOKEN") or os.environ.get("YT_REFRESH_TOKEN")
-    creds = Credentials(token=None, refresh_token=rtok, token_uri="https://oauth2.googleapis.com/token", client_id=cid, client_secret=csec)
+    creds = Credentials(token=None, refresh_token=rtok, token_uri="https://oauth2.googleapis.com/token",
+                        client_id=cid, client_secret=csec)
     creds.refresh(Request())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
@@ -31,15 +32,32 @@ def dur_secs(iso):
     return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
 
 
-CURATED_LMS_SHORTS = {
-    "Ea0BYMkyC-s": ("ONLY 1 STATE", "SURVIVES"),
-    "cTb-pC27xow": ("NO OIL LEFT", "WHO SURVIVES?"),
+KNOWN_SHORT_SCENARIOS = {
+    "Ea0BYMkyC-s": "us_zero_electricity",
+    "cTb-pC27xow": "world_oil_vanishes",
+    "02jSMmw7sL0": "world_cargo_ships_stop",
+    "Ycrthg9Fn2s": "us_zero_imports",
 }
+
+
+def _match_scenario_id(vid: str, title: str) -> str:
+    if vid in KNOWN_SHORT_SCENARIOS:
+        return KNOWN_SHORT_SCENARIOS[vid]
+    tl = (title or "").lower()
+    best_id, best_score = "us_zero_electricity", -1
+    for sc in scen22.SCENARIOS:
+        sid = sc["id"]
+        words = [w for w in re.findall(r"[a-z0-9]+", (sc.get("title_short", "") + " " + sc.get("title_long", "")).lower()) if len(w) >= 4]
+        score = sum(1 for w in set(words) if w in tl)
+        if score > best_score:
+            best_score = score
+            best_id = sid
+    return best_id
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--upgrade-v40", action="store_true", help="Upgrade ALL LMS Shorts to V40 IDEA-1 8K miniatures")
+    ap.add_argument("--upgrade-v40", action="store_true", help="Re-upload original V23 Satellite Map Short covers to all live Shorts")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -47,7 +65,7 @@ def main():
     ch = yt.channels().list(part="contentDetails,snippet", mine=True).execute()["items"][0]
     cname = ch["snippet"]["title"]
     uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-    print(f"=== V40 IDEA-1 SHORTS MINIATURE SYNC ON: {cname} ===", flush=True)
+    print(f"=== ORIGINAL V23 SATELLITE SHORTS MINIATURE SYNC ON: {cname} ===", flush=True)
 
     pl = yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=35).execute()
     vids = [it["contentDetails"]["videoId"] for it in pl.get("items", [])]
@@ -57,46 +75,37 @@ def main():
 
     details = yt.videos().list(part="snippet,contentDetails", id=",".join(vids)).execute().get("items", [])
     updated = 0
-    tmp_dir = Path("/tmp/lms_v40_shorts")
+    tmp_dir = Path("/tmp/lms_orig_shorts_covers")
     tmp_dir.mkdir(parents=True, exist_ok=True)
-    thumbs_dir = Path(__file__).resolve().parent / "thumbs_v40"
 
     for v in details:
         vid = v["id"]
         dsec = dur_secs(v["contentDetails"].get("duration"))
         title = v["snippet"].get("title", "")
-        thumbs = v["snippet"].get("thumbnails", {})
         if dsec > 185:
-            continue
-        locked = thumbs_dir / f"{vid}.jpg"
-        need_fix = args.upgrade_v40 or ("shortsAspectRatio" not in thumbs) or locked.exists()
-        if not need_fix:
-            print(f"  [OK] {vid} ({dsec}s) | {title[:55]}", flush=True)
+            print(f"  [SKIP LONG-FORM] {vid} ({dsec}s) | {title[:55]}", flush=True)
             continue
 
-        if locked.exists():
-            out_jpg = locked
-            print(f"  [V40 LOCKED 8K] {vid} -> {locked.name}", flush=True)
-        else:
-            wtxt, rtxt = CURATED_LMS_SHORTS.get(vid) or v40.split_idea1_headline("", "", fallback_title=title)
-            art = v40.generate_idea1_keyart_gemini(
-                title, "last_map_standing", tmp_dir / f"{vid}_art.jpg", aspect="9:16", allow_stock_fallback=True
-            )
-            out_jpg = v40.render_idea1_shorts_thumbnail(art, wtxt, rtxt, tmp_dir / f"{vid}_v40.jpg")
-            print(f"  [V40 FLUX 8K] {vid} -> {wtxt} [{rtxt}]", flush=True)
+        sid = _match_scenario_id(vid, title)
+        sc = scen22.get_scenario_by_id(sid)
+        sim = scen22.simulate_scenario(sc)
+        out_jpg = tmp_dir / f"{vid}_orig_v23_short.jpg"
+        r23.render_short_thumbnail_9x16(sim, str(out_jpg))
+        print(f"  [RENDERED ORIGINAL V23 SHORT] {vid} -> scenario={sid} | {title[:52]}", flush=True)
 
         if args.dry_run:
-            print(f"  [DRY-RUN] Would upload {out_jpg} -> {vid}", flush=True)
-        else:
-            yt.thumbnails().set(
-                videoId=vid,
-                media_body=MediaFileUpload(str(out_jpg), mimetype="image/jpeg"),
-            ).execute()
             updated += 1
-            print(f"  [UPDATED LIVE V40 IDEA-1 SHORT!] {vid} | {title[:55]}", flush=True)
-            time.sleep(1.5)
+            continue
 
-    print(f"=== DONE ({cname}): UPDATED_LIVE={updated} ===", flush=True)
+        yt.thumbnails().set(
+            videoId=vid,
+            media_body=MediaFileUpload(str(out_jpg), mimetype="image/jpeg"),
+        ).execute()
+        updated += 1
+        print(f"  [RESTORED LIVE ORIGINAL V23 SHORT] {vid} | {title[:52]}", flush=True)
+        time.sleep(1.5)
+
+    print(f"=== DONE: {updated} LMS SHORTS RESTORED TO ORIGINAL V23 SATELLITE STYLE ===", flush=True)
 
 
 if __name__ == "__main__":
