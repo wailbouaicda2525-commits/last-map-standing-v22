@@ -97,12 +97,15 @@ def main():
             updated += 1
             continue
 
-        yt.thumbnails().set(
-            videoId=vid,
-            media_body=MediaFileUpload(str(out_jpg), mimetype="image/jpeg"),
-        ).execute()
-        updated += 1
-        print(f"  [RESTORED LIVE ORIGINAL V23 SHORT] {vid} | {title[:52]}", flush=True)
+        try:
+            yt.thumbnails().set(
+                videoId=vid,
+                media_body=MediaFileUpload(str(out_jpg), mimetype="image/jpeg"),
+            ).execute()
+            updated += 1
+            print(f"  [RESTORED LIVE ORIGINAL V23 SHORT] {vid} | {title[:52]}", flush=True)
+        except Exception as _ue:
+            print(f"  [SKIP RATE-LIMIT/ERR] {vid}: {str(_ue)[:140]}", flush=True)
         time.sleep(1.5)
 
     print(f"=== DONE: {updated} LMS SHORTS RESTORED TO ORIGINAL V23 SATELLITE STYLE ===", flush=True)
