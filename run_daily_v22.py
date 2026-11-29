@@ -36,7 +36,7 @@ from renderer_v23_geocine import (
     render_short_9x16,
     render_longform_16x9,
 )
-from uploader_v22 import upload_video_to_youtube, send_telegram
+from uploader_v22 import upload_video_to_youtube, send_telegram, pick_us_prime_publish_at
 from tiktok_v22 import (
     buffer_is_configured,
     publish_tiktok_via_buffer,
@@ -261,6 +261,9 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
     title = (_rt[:76].rsplit(" ", 1)[0].rstrip(":,-— ") if len(_rt) > 76 else _rt)
     title = _re_t.sub(r"\s+(?:that|the|a|an|of|in|to|for|with|and|or|on|at|by|from|into)$", "", title, flags=_re_t.I).rstrip(":,-— ")
     desc = f"{sc['title_long']}\n\n{sc['premise']}\n\nCHAPTERS:\n{chapters_str}\n\n{cfg['description_footer']}\n\n{cfg['long_hashtags']}"
+    pub_at_iso = pick_us_prime_publish_at("last_map_standing") if privacy == "public" else None
+    if pub_at_iso:
+        print(f"[US PRIME ROTATION] Scheduling native YouTube go-live at {pub_at_iso} (HD pre-processing ready!)", flush=True)
     vid_id = upload_video_to_youtube(
         out_mp4,
         title=title,
@@ -269,6 +272,7 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         privacy=privacy,
         thumbnail_path=thumb_jpg,
         category_id=cfg.get("category_id", "27"),
+        publish_at=pub_at_iso,
     )
     mark_published(sc, mode="longform", video_id=vid_id)
     try:
@@ -283,7 +287,7 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         on_longform_published(
             brand="last_map_standing", video_id=vid_id, mp4_path=out_mp4, thumb_path=thumb_jpg,
             title=title, summary=sc.get("premise", ""), total_dur_sec=float(total_dur),
-            timed_segments=_segs, privacy=privacy, upload_wave1_teaser=False,
+            timed_segments=_segs, privacy=privacy, upload_wave1_teaser=False, publish_at_iso=pub_at_iso,
         )
     except Exception as _v30e:
         print(f"[V30 APEX HOOK WARN] {_v30e}")
@@ -299,7 +303,8 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         except Exception as e:
             print(f"[FB LONG VIDEO WARN — non-blocking]: {e}")
 
-    send_telegram(f"🗺️ <b>LAST MAP STANDING (Long-Form LIVE!)</b>\n{title}\nhttps://www.youtube.com/watch?v={vid_id}{fb_note}")
+    _sched_note = f"\n⏰ US Prime Go-Live: <code>{pub_at_iso}</code>" if pub_at_iso else ""
+    send_telegram(f"🗺️ <b>LAST MAP STANDING (Long-Form LIVE!)</b>\n{title}\nhttps://www.youtube.com/watch?v={vid_id}{_sched_note}{fb_note}")
     return out_mp4, vid_id
 
 
