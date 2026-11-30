@@ -11,9 +11,9 @@
     "thumbs": {
       "A": "thumbs_v40/lJ8oih-QUFE.jpg",
       "B": "state/v30_ab/lJ8oih-QUFE/thumb_B_v31.jpg",
-      "C": "state/v30_ab/lJ8oih-QUFE/thumb_C.jpg"
+      "C": "state/v30_ab/lJ8oih-QUFE/thumb_C_v31.jpg"
     },
-    "active_variant": 1,
+    "active_variant": 2,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -24,6 +24,15 @@
         "prev_vph": 2.829,
         "new_title": "All 50 U.S. States Lose Electricity: Which 1 Survives?",
         "new_thumb": "state/v30_ab/lJ8oih-QUFE/thumb_B_v31.jpg"
+      },
+      {
+        "ts": "2026-11-30T22:50:10Z",
+        "from": "B",
+        "to": "C",
+        "views_at_swap": 655,
+        "prev_vph": 6.943,
+        "new_title": "Total U.S. Blackout: Only 1 State Survives Day 365",
+        "new_thumb": "state/v30_ab/lJ8oih-QUFE/thumb_C_v31.jpg"
       }
     ],
     "locked_v40": false,
@@ -37,10 +46,17 @@
         "hours": 53.02,
         "vph": 2.829,
         "ended_utc": "2026-11-29T17:35:05Z"
+      },
+      "B": {
+        "title": "All 50 U.S. States Lose Electricity: Which 1 Survives?",
+        "views_gained": 203,
+        "hours": 29.24,
+        "vph": 6.943,
+        "ended_utc": "2026-11-30T22:49:27Z"
       }
     },
-    "variant_started_utc": "2026-11-29T17:35:13Z",
-    "variant_start_views": 452
+    "variant_started_utc": "2026-11-30T22:50:10Z",
+    "variant_start_views": 655
   },
   "Ea0BYMkyC-s": {
     "brand": "last_map_standing",
