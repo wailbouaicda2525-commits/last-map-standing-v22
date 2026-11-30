@@ -1,39 +1,39 @@
 {
   "channel": "Last Map Standing",
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-11-28T22:57:48Z",
+  "updated_utc": "2026-11-30T02:26:52Z",
   "videos_analyzed": 4,
   "top_winner": {
-    "id": "02jSMmw7sL0",
-    "title": "Every Cargo Ship Stops Forever — Watch Global Trade Collapse #Shorts",
-    "views": 383,
-    "views_per_day": 1395.2
+    "id": "Ycrthg9Fn2s",
+    "title": "What Happens If Every U.S. State Seals Its Borders Forever? #Shorts",
+    "views": 1262,
+    "views_per_day": 1041.5
   },
   "winning_hooks": [
-    "What if ___ happens tomorrow?",
-    "Watch what happens when ___ disappears!",
-    "Can you survive ___? Find out now!"
+    "What if ___ happens across every U.S. state?",
+    "Watch what unfolds when ___ stops forever.",
+    "Imagine ___ tomorrow—only one survives."
   ],
   "winning_title_patterns": [
-    "If [Scenario] Happens Tomorrow — Only [Result] Survives",
-    "What Happens When [Event] Disappears? (Day 0 to Day 365)",
-    "Every [Entity] Stops Forever — Watch the Collapse"
+    "What Happens If Every ___? #Shorts",
+    "Every ___ Stops Forever — Watch ___",
+    "If ___ Tomorrow — Only 1 Survives"
   ],
   "winning_topics": [
-    "Global trade & shipping disruptions",
-    "Nationwide power outage scenarios",
-    "Critical resource depletion (oil, gas, water)",
-    "Environmental or economic collapse simulations"
+    "U.S. state border closures",
+    "Global trade collapse scenarios",
+    "Nationwide power outage challenges",
+    "Extreme climate or disaster simulations per state"
   ],
   "avoid_patterns": [
-    "Generic listicles without a hook",
-    "Clickbait titles lacking a specific crisis scenario"
+    "Generic clickbait without a clear premise",
+    "Overly technical titles that lack emotional hook"
   ],
   "next_week_angles": [
-    "If All Internet Connectivity Vanishes Worldwide — Who Stays Connected?",
-    "If All Food Production Stops Tomorrow — Which Countries Survive?",
-    "If All Air Travel Is Banned Forever — How the World Adapts"
+    "What If All U.S. States Were Flooded Simultaneously? #Shorts",
+    "What If Every U.S. Highway Shut Down for One Day? #Shorts",
+    "What If All U.S. Airports Closed Forever? #Shorts"
   ],
-  "prompt_injection": "Focus on high‑stakes, single‑scenario hooks that pit survival against a sudden global crisis. Keep the narrative tight, use vivid visual cues, and end with a clear, surprising outcome.",
-  "top_winner_summary": "الفيديو الفائز هو \"If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts\" لأنه يجذب المشاهدين بسؤال مفاجئ ونتيجة صادمة في قالب قصير."
+  "prompt_injection": "Focus each script on a bold ‘what‑if’ scenario, keep it under 60 seconds, and end with a single, surprising outcome that sparks comments.",
+  "top_winner_summary": "الفيديو الفائز هو 'ماذا سيحدث إذا أغلقت جميع الولايات الأمريكية حدودها إلى الأبد؟' لأنه يجذب المشاهدين بسؤال افتراضي مثير ومحتوى قصير وجذاب."
 }
