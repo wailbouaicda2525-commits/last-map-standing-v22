@@ -123,9 +123,25 @@ def _record_facebook_reels_warmup_slot(video_id: str, scenario_id: str) -> None:
 
 
 def _tiktok_warmup_remaining(requested_count: int, dry_run: bool) -> int:
-    """Enforce the UTC daily cap even if the external trigger retries."""
+    """Enforce the UTC daily cap while allowing one explicit owner Share Now."""
     if dry_run:
         return requested_count
+
+    owner_share_now = os.environ.get("TIKTOK_PUBLISH_NOW", "false").strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+    owner_approval = os.environ.get("TIKTOK_WARMUP_APPROVAL_TOKEN", "").strip()
+    if (
+        owner_share_now
+        and requested_count == 1
+        and owner_approval == "OWNER-APPROVED-LMS-TIKTOK-ANTI-BLOCK-WARMUP-2026-11-30"
+    ):
+        print(
+            "[TIKTOK OWNER SHARE NOW] One owner-authorized +60s LMS episode may publish immediately.",
+            flush=True,
+        )
+        return 1
+
     hist_path = os.path.join(BASE_DIR, "published_history.json")
     hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
     now = datetime.datetime.now(datetime.timezone.utc)
