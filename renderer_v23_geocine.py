@@ -284,8 +284,8 @@ def render_thumbnail_16x9(sim: dict, out_jpg: str, photos=None) -> str:
 def render_short_thumbnail_9x16(sim: dict, out_jpg: str, photos=None) -> str:
     """
     Renders a jaw-dropping 1080x1920 Satellite Cinema Cover AND returns the PIL RGBA image
-    (also baked cleanly into Frame 0.00..0.60s so TikTok thumbnailOffset=100ms captures
-    this exact designed miniature).
+    (also baked cleanly into Frame 0.00..0.60s so TikTok thumbnailOffset=0 captures
+    the exact profile-grid-safe designed miniature).
     """
     img = _build_behance_editorial_short_cover_rgba(sim)
     os.makedirs(os.path.dirname(os.path.abspath(out_jpg)), exist_ok=True)
@@ -442,23 +442,24 @@ def _build_behance_editorial_short_cover_rgba(sim: dict) -> Image.Image:
 
     # Quiet Swiss/editorial construction grid.
     for x in (56, 184, 540, 896, 1024):
-        draw.line((x, 40, x, 1840), fill=(255, 255, 255, 22), width=2)
-    for y in (52, 138, 470, 500, 1398, 1430, 1758, 1840):
+        draw.line((x, 80, x, 1840), fill=(255, 255, 255, 22), width=2)
+    for y in (240, 342, 640, 670, 1370, 1400, 1668, 1840):
         draw.line((40, y, 1040, y), fill=(255, 255, 255, 22), width=2)
 
-    # Masthead: one strong signal block, restrained metadata, no sticker clutter.
-    draw.rectangle((56, 58, 82, 118), fill=signal)
+    # TikTok profile-grid safe zone is the central 3:4 crop (approximately y=240..1680).
+    # Every essential word and the hero map live inside that crop, matching BTC's frame-zero method.
+    draw.rectangle((56, 268, 82, 328), fill=signal)
     f_brand = get_font(FONT_BLACK, 36)
-    draw.text((102, 88), "LAST MAP STANDING", font=f_brand, fill=paper, anchor="lm")
+    draw.text((102, 298), "LAST MAP STANDING", font=f_brand, fill=paper, anchor="lm")
     f_meta = get_font(FONT_MONO, 22)
-    draw.text((1024, 76), "GEO–DATA / 9:16", font=f_meta, fill=paper_dim, anchor="ra")
-    draw.text((1024, 108), "CASE STUDY  001", font=f_meta, fill=cyan, anchor="ra")
+    draw.text((1024, 286), "GEO–DATA / PROFILE SAFE", font=f_meta, fill=paper_dim, anchor="ra")
+    draw.text((1024, 318), "CASE STUDY  001", font=f_meta, fill=cyan, anchor="ra")
 
-    # Oversized editorial headline with a short supporting rule.
+    # Oversized editorial headline, kept entirely inside the profile-grid crop.
     lines = _split_thumb_lines(sc)[:2]
     if not lines:
         lines = ["ONLY ONE", "SURVIVES"]
-    y = 166
+    y = 370
     for idx, line in enumerate(lines):
         line = line.upper().strip()
         font = _fit_editorial_font(draw, line, 968, 112 if idx == 0 else 104, 58)
@@ -466,12 +467,12 @@ def _build_behance_editorial_short_cover_rgba(sim: dict) -> Image.Image:
         draw.text((56, y), line, font=font, fill=color, anchor="la")
         bb = draw.textbbox((56, y), line, font=font, anchor="la")
         y = bb[3] + 12
-    draw.rectangle((56, 432, 292, 440), fill=signal)
+    draw.rectangle((56, 612, 292, 620), fill=signal)
     f_sub = get_font(FONT_MONO, 23)
-    draw.text((314, 436), "60+ SECOND GEOGRAPHIC SIMULATION", font=f_sub, fill=paper_dim, anchor="lm")
+    draw.text((314, 616), "60+ SECOND GEOGRAPHIC SIMULATION", font=f_sub, fill=paper_dim, anchor="lm")
 
-    # Hero map presented as a disciplined framed data plate.
-    map_x, map_y, map_w, map_h = 56, 500, 968, 880
+    # Hero map presented as a disciplined framed data plate inside the profile-safe crop.
+    map_x, map_y, map_w, map_h = 56, 670, 968, 700
     alive, elim, flash, _, _ = _compute_states_at_progress(sim, 0.78)
     win_name = sim["winner"]["name"]
     runner_name = sim["runner_up"]["name"]
@@ -522,27 +523,27 @@ def _build_behance_editorial_short_cover_rgba(sim: dict) -> Image.Image:
         draw.rectangle((x0, ly - 28, x0 + tag_w, ly + 34), fill=(11, 17, 26, 232), outline=yellow, width=3)
         draw.text((x0 + tag_w // 2, ly + 3), "FINAL POSITION?", font=f_label, fill=yellow, anchor="mm")
 
-    # Oversized, clean outcome module in the TikTok-safe lower third.
-    panel = (56, 1430, 1024, 1758)
+    # Compact outcome module also remains fully inside the central 3:4 profile crop.
+    panel = (56, 1400, 1024, 1668)
     draw.rectangle(panel, fill=paper)
-    draw.rectangle((56, 1430, 72, 1758), fill=signal)
-    draw.text((104, 1480), "SURVIVAL INDEX", font=f_meta, fill=(64, 68, 73, 255), anchor="la")
+    draw.rectangle((56, 1400, 72, 1668), fill=signal)
+    draw.text((104, 1442), "SURVIVAL INDEX", font=f_meta, fill=(64, 68, 73, 255), anchor="la")
     total = int(sim.get("total") or len(sim.get("entities") or []) or 1)
-    f_big = get_font(FONT_BLACK, 126)
-    draw.text((104, 1602), f"1 / {total}", font=f_big, fill=(12, 17, 25, 255), anchor="lm")
-    f_out = get_font(FONT_BLACK, 40)
-    draw.text((104, 1703), "ONLY ONE REGION SURVIVES", font=f_out, fill=signal, anchor="lm")
+    f_big = get_font(FONT_BLACK, 104)
+    draw.text((104, 1544), f"1 / {total}", font=f_big, fill=(12, 17, 25, 255), anchor="lm")
+    f_out = get_font(FONT_BLACK, 34)
+    draw.text((104, 1630), "ONLY ONE REGION SURVIVES", font=f_out, fill=signal, anchor="lm")
 
     # Right-side data key keeps the cover informative without revealing the winner.
     key_x = 690
-    draw.text((key_x, 1480), "READING THE MAP", font=f_meta, fill=(64, 68, 73, 255), anchor="la")
+    draw.text((key_x, 1442), "READING THE MAP", font=f_meta, fill=(64, 68, 73, 255), anchor="la")
     keys = [(signal, "ELIMINATED"), (yellow, "FINAL TARGET"), (cyan, "ACTIVE DATA")]
     for i, (color, label) in enumerate(keys):
-        yy = 1546 + i * 57
-        draw.rectangle((key_x, yy - 11, key_x + 28, yy + 17), fill=color)
-        draw.text((key_x + 48, yy + 4), label, font=f_meta, fill=(24, 29, 35, 255), anchor="lm")
+        yy = 1494 + i * 46
+        draw.rectangle((key_x, yy - 10, key_x + 26, yy + 16), fill=color)
+        draw.text((key_x + 44, yy + 3), label, font=f_meta, fill=(24, 29, 35, 255), anchor="lm")
 
-    # Footer states the +60-second format; all essential content remains above TikTok UI.
+    # Non-essential outer footer; the profile crop can remove it without harming the cover.
     draw.text((56, 1804), "WATCH THE MAP COLLAPSE", font=get_font(FONT_BLACK, 31), fill=paper, anchor="lm")
     draw.rectangle((787, 1772, 1024, 1834), fill=signal)
     draw.text((905, 1803), "FORMAT  60+ SEC", font=get_font(FONT_BLACK, 25), fill=(255, 255, 255, 255), anchor="mm")
@@ -649,8 +650,8 @@ def render_short_9x16(
     for i, ph in enumerate(photos):
         polaroids.append(make_polaroid_card(ph, target_w=340, angle_deg=angles[i % len(angles)], label=labels[i % len(labels)]))
 
-    # Pre-build the exact Behance-inspired editorial cover for Frame 0.00s -> 0.60s.
-    # Buffer captures it at thumbnailOffset=100ms, so TikTok displays the same designed miniature.
+    # Pre-build the exact Behance-inspired profile-safe cover for Frame 0.00s -> 0.60s.
+    # Buffer captures frame zero exactly, matching the Behind The Curtain publication method.
     hook_poster_rgba = _build_behance_editorial_short_cover_rgba(sim)
     hook_poster_bgr = cv2.cvtColor(np.array(hook_poster_rgba.convert("RGB")), cv2.COLOR_RGB2BGR)
 

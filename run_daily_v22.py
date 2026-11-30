@@ -584,10 +584,10 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
 
     pub_id = ""
     if buffer_is_configured():
-        # V23 Geo-Cinema Satellite + Truly Randomized 24/7 Human-Like Spacing!
-        # thumbnail_offset_ms=100 locks the exact 0.00-0.45s Viral Satellite Cover Miniature on TikTok profile grid!
+        # Same frame-zero publication method as Behind The Curtain: the profile-safe cover is
+        # physically baked into frame 0 and Buffer requests thumbnailOffset=0 exactly.
         delay_m = max(0, int(delay_minutes))
-        pub_id = publish_tiktok_via_buffer(out_mp4, caption, delay_minutes=delay_m, thumbnail_offset_ms=100)
+        pub_id = publish_tiktok_via_buffer(out_mp4, caption, delay_minutes=delay_m, thumbnail_offset_ms=0)
         hrs, mins = divmod(delay_m, 60)
         slot_note = "LIVE NOW!" if delay_m == 0 else f"RANDOM SCHEDULED PUBLIC (+{hrs}h {mins:02d}m)"
         send_telegram(
