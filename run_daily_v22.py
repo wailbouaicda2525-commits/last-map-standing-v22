@@ -644,16 +644,20 @@ def main():
         publish_now = os.environ.get("TIKTOK_PUBLISH_NOW", "false").strip().lower() in {"1", "true", "yes", "on"}
         if publish_now and n_batch != 1:
             raise RuntimeError("Owner Share Now override is limited to exactly one TikTok video")
-        campaign_delay_raw = os.environ.get("TIKTOK_CAMPAIGN_DELAY_MINUTES", "").strip()
-        campaign_delay = int(campaign_delay_raw) if campaign_delay_raw not in {"", "0"} else 0
-        if campaign_delay and n_batch != 1:
-            raise RuntimeError("Five-day campaign timing override is limited to exactly one TikTok video")
+        campaign_delays_raw = os.environ.get("TIKTOK_CAMPAIGN_DELAYS", "").strip()
+        managed_delays = [int(value.strip()) for value in campaign_delays_raw.split(",") if value.strip()] if campaign_delays_raw else []
+        if managed_delays and len(managed_delays) != n_batch:
+            raise RuntimeError(f"Managed timing count mismatch: delays={len(managed_delays)} videos={n_batch}")
+        if managed_delays and any(b <= a for a, b in zip(managed_delays, managed_delays[1:])):
+            raise RuntimeError("Managed TikTok delays must be strictly increasing")
+        if managed_delays and any((b - a) < 60 for a, b in zip(managed_delays, managed_delays[1:])):
+            raise RuntimeError("Managed TikTok videos require at least 60 minutes spacing")
         if publish_now:
             rand_delays = [0]
             schedule_label = "OWNER SHARE NOW"
-        elif campaign_delay:
-            rand_delays = [campaign_delay]
-            schedule_label = "OWNER FIVE-DAY DISTINCT US PEAK WINDOW"
+        elif managed_delays:
+            rand_delays = managed_delays
+            schedule_label = "OWNER MANAGED SEPARATED US PEAK WINDOWS"
         else:
             rand_delays = generate_random_tiktok_delays(n_batch)
             schedule_label = "VARIABLE US/EU PEAK"
@@ -671,7 +675,7 @@ def main():
         if gh_summary:
             try:
                 with open(gh_summary, "a", encoding="utf-8") as sf:
-                    sf.write("## 🎲 Today's 100% Random TikTok Publish Schedule\n```text\n")
+                    sf.write("## Today's separated TikTok publish schedule\n```text\n")
                     sf.write("\n".join(sched_lines) + "\n```\n\n")
             except Exception:
                 pass
