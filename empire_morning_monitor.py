@@ -315,38 +315,6 @@ def send_telegram_message(text: str) -> None:
 
 
 def main() -> None:
-    # Temporary owner-side audit mode. It emits only non-secret cron metadata and
-    # exits before Telegram, GitHub, YouTube, Facebook, or Buffer side effects.
-    if Path(".arena_cron_audit_mode").exists():
-        api_key = os.environ.get("CRONJOB_API_KEY", "").strip()
-        if not api_key:
-            raise RuntimeError("CRONJOB_API_KEY is missing")
-        headers = {"Authorization": f"Bearer {api_key}"}
-        listing = requests.get("https://api.cron-job.org/jobs", headers=headers, timeout=25)
-        listing.raise_for_status()
-        rows = []
-        for item in listing.json().get("jobs") or []:
-            job_id = int(item.get("jobId") or 0)
-            detail_resp = requests.get(f"https://api.cron-job.org/jobs/{job_id}", headers=headers, timeout=25)
-            detail_resp.raise_for_status()
-            detail = detail_resp.json().get("job") or detail_resp.json()
-            rows.append({
-                "job_id": job_id,
-                "title": detail.get("title") or item.get("title"),
-                "enabled": bool(detail.get("enabled", item.get("enabled"))),
-                "last_status": detail.get("lastStatus", item.get("lastStatus")),
-                "last_execution": detail.get("lastExecution", item.get("lastExecution")),
-                "next_execution": detail.get("nextExecution", item.get("nextExecution")),
-                "url": detail.get("url") or item.get("url"),
-                "schedule": detail.get("schedule"),
-                "request_method": detail.get("requestMethod"),
-                "request_body": detail.get("requestBody"),
-            })
-        print("ARENA_CRON_AUDIT_BEGIN")
-        print(json.dumps(rows, ensure_ascii=False, sort_keys=True))
-        print("ARENA_CRON_AUDIT_END")
-        return
-
     prev_state = _load_state()
     prev_yt = prev_state.get("youtube") or {}
     prev_fb = prev_state.get("facebook") or {}
