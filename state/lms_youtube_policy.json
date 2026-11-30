@@ -1,0 +1,10 @@
+{
+  "configured_utc": "2026-11-30T13:53:28Z",
+  "channel": "Last Map Standing",
+  "platform": "YouTube",
+  "daily_longform_count": 1,
+  "youtube_shorts_enabled": false,
+  "duration": "indefinite",
+  "trigger_authority": "cron-job.org via GitHub workflow_dispatch",
+  "manual_start": "publish the second long-form video now"
+}

@@ -96,7 +96,9 @@ def pick_us_prime_publish_at(channel_key: str, now_utc=None):
     import random
     from datetime import datetime, timedelta, timezone
 
-    if os.environ.get("GITHUB_EVENT_NAME", "").strip() == "workflow_dispatch":
+    # Manual owner Publish Now bypasses scheduling; cron-job.org workflow_dispatch runs still
+    # receive a rotating native YouTube publishAt slot.
+    if os.environ.get("LMS_LONGFORM_PUBLISH_NOW", "").strip().lower() in ("1", "true", "yes", "on"):
         return None
     if os.environ.get("DISABLE_PRIME_SCHEDULE", "").strip().lower() in ("1", "true", "yes"):
         return None
@@ -117,6 +119,16 @@ def pick_us_prime_publish_at(channel_key: str, now_utc=None):
 
 
 def upload_video_to_youtube(mp4_path, title, description, tags, privacy="public", thumbnail_path=None, category_id="27", wait_for_processing=False, publish_at=None):
+    # Permanent Last Map Standing policy: YouTube accepts long-form only, never Shorts.
+    if os.environ.get("LMS_YOUTUBE_LONGFORM_ONLY", "true").strip().lower() in ("1", "true", "yes", "on"):
+        short_markers = (
+            "#shorts" in str(title or "").lower()
+            or "#shorts" in str(description or "").lower()
+            or os.path.basename(str(mp4_path)).upper().startswith("LMS_SHORT_")
+            or bool(wait_for_processing)
+        )
+        if short_markers:
+            raise RuntimeError("[LMS YOUTUBE LONG-FORM ONLY] YouTube Shorts upload blocked permanently")
     # Date floor plus explicit owner SUPERNOVA lock. Both must pass.
     assert_upload_allowed()
     assert_publish_unlocked("YouTube video upload")

@@ -1,11 +1,38 @@
-name: Last Map Standing — SUPERNOVA Geospatial (BUILD LOCKED)
+name: Last Map Standing — YouTube Long-Form Daily (No Shorts)
 
 on:
-  schedule:
-    # Daily US Prime-Time Pure Long-Form (20:37 UTC = 21:37 DZ -> LIVE ~4:15 PM EST; protected by [DAILY GUARD]!)
-    - cron: '10 14 * * *'  # Daily 14:10 UTC pre-render -> rotating US/EU Prime publishAt (15:30-23:35 UTC, Warnoctis-style)
+  # cron-job.org is the only automatic trigger authority.
+  # Permanent owner policy: exactly one long-form YouTube video/day; zero YouTube Shorts.
   workflow_dispatch:
     inputs:
+      external_cron:
+        description: 'Authorized cron-job.org daily trigger'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      publish_now:
+        description: 'Owner-authorized immediate long-form publication'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      confirm:
+        description: 'For immediate publication enter: PUBLISH_SECOND_LMS_LONGFORM_NOW'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Manual QA render only; never upload'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
       scenario_id:
         description: 'Optional specific scenario_id (leave blank for auto-next)'
         required: false
@@ -23,36 +50,88 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: last-map-standing-youtube-longform-daily
+  cancel-in-progress: false
+
 jobs:
   publish_longform:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Human Anti-Bot Random Timing Jitter (120s-660s)
+      - name: Enforce owner long-form-only YouTube policy
+        id: policy
         shell: python3 {0}
         env:
-          DRY_FLAG: ${{ github.event.inputs.dry_run || 'false' }}
+          EVENT_NAME: ${{ github.event_name }}
+          EXTERNAL_CRON: ${{ github.event.inputs.external_cron || 'false' }}
+          PUBLISH_NOW: ${{ github.event.inputs.publish_now || 'false' }}
+          CONFIRM: ${{ github.event.inputs.confirm || '' }}
+          DRY_FLAG: ${{ github.event.inputs.dry_run || 'true' }}
         run: |
-          import os, random, time
-          if str(os.environ.get('DRY_FLAG', 'false')).lower() in ('1', 'true', 'yes'):
-              print('[HUMAN JITTER] Dry-run mode — skipping delay.')
+          import datetime as dt, os
+          event = os.environ.get('EVENT_NAME', '')
+          external = os.environ.get('EXTERNAL_CRON', 'false').lower() == 'true'
+          immediate = os.environ.get('PUBLISH_NOW', 'false').lower() == 'true'
+          confirm = os.environ.get('CONFIRM', '').strip()
+          dry = os.environ.get('DRY_FLAG', 'true').lower() == 'true'
+          now = dt.datetime.now(dt.timezone.utc)
+          run_now = False
+
+          if event != 'workflow_dispatch':
+              phase = 'HOLD — cron-job.org workflow_dispatch is the automatic authority'
+          elif immediate:
+              if confirm != 'PUBLISH_SECOND_LMS_LONGFORM_NOW':
+                  raise SystemExit('Owner immediate-publication confirmation is missing or invalid')
+              if dry:
+                  raise SystemExit('Immediate publication requires dry_run=false')
+              run_now = True
+              phase = 'OWNER-AUTHORIZED SECOND LONG-FORM — PUBLISH NOW'
+          elif external and not dry:
+              run_now = True
+              phase = 'PERMANENT DAILY CRUISE — exactly 1 long-form YouTube video/day'
+          elif dry and not external:
+              run_now = True
+              phase = 'MANUAL QA DRY-RUN — no YouTube upload'
           else:
-              d = random.randint(120, 660)
-              print(f'[HUMAN JITTER] Organic anti-bot delay: sleeping {d}s ({d/60:.1f} min)...', flush=True)
-              time.sleep(d)
+              phase = 'HOLD — manual live dispatch requires owner Publish Now confirmation'
+
+          print(f'[LMS YOUTUBE LONG-FORM ONLY] {now:%Y-%m-%d %H:%M UTC} | {phase} -> run={run_now}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"run={str(run_now).lower()}\n")
+              out.write(f"immediate={str(immediate).lower()}\n")
+              out.write(f"phase={phase}\n")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### Last Map Standing — YouTube policy\n')
+              summary.write(f'- **Phase:** `{phase}`\n- **Run:** `{str(run_now).lower()}`\n')
+              summary.write('- **Daily target:** `1 long-form video`\n')
+              summary.write('- **YouTube Shorts:** `permanently blocked`\n- **Duration:** `indefinite`\n')
+
+      - name: Organic daily start variation (120s-660s)
+        if: steps.policy.outputs.run == 'true' && github.event.inputs.dry_run != 'true' && steps.policy.outputs.immediate != 'true'
+        shell: python3 {0}
+        run: |
+          import random, time
+          delay = random.randint(120, 660)
+          print(f'[DAILY START VARIATION] Sleeping {delay}s ({delay/60:.1f} min)...', flush=True)
+          time.sleep(delay)
 
       - name: Checkout repository
+        if: steps.policy.outputs.run == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python 3.11
+        if: steps.policy.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install dependencies
+        if: steps.policy.outputs.run == 'true'
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Build SUPERNOVA Geospatial Documentary + Thumbnail (QA only)
+      - name: Build and publish one SUPERNOVA geospatial long-form video
+        if: steps.policy.outputs.run == 'true'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -61,30 +140,48 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          V100_RELEASE_NOT_BEFORE_UTC: '2026-11-30T00:00:00Z'
-          SUPERNOVA_PUBLISH_ENABLED: 'false'
-          SUPERNOVA_APPROVAL_TOKEN: 'LOCKED-BUILD-ONLY'
+          V100_RELEASE_NOT_BEFORE_UTC: '1970-01-01T00:00:00Z'
+          V100_ALLOW_EARLY_UPLOAD: 'true'
+          SUPERNOVA_PUBLISH_ENABLED: 'true'
+          SUPERNOVA_APPROVAL_TOKEN: 'OWNER-APPROVED-SUPERNOVA-GO-LIVE'
+          LMS_YOUTUBE_LONGFORM_ONLY: 'true'
+          LMS_LONGFORM_PUBLISH_NOW: ${{ steps.policy.outputs.immediate }}
         run: |
           EXTRA=""
           if [ -n "${{ github.event.inputs.scenario_id }}" ]; then
             EXTRA="--scenario-id ${{ github.event.inputs.scenario_id }}"
           fi
-          PRIV="${{ github.event.inputs.privacy }}"
-          [ -z "$PRIV" ] && PRIV="public"
+          if [ "${{ github.event.inputs.dry_run || 'true' }}" = "true" ]; then
+            EXTRA="$EXTRA --dry-run"
+          fi
+          PRIV="${{ github.event.inputs.privacy || 'public' }}"
           python3 run_daily_v22.py --mode longform --privacy "$PRIV" $EXTRA
 
-      - name: Commit published_history.json (keeps 5+ year cron alive forever!)
+      - name: Persist publication history and long-form state safely
+        if: steps.policy.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         run: |
-          python3 safe_push_history.py "chore: log published Long-Form [skip ci]"
+          # Snapshot only state files changed by this run before the history merger resets to origin/main.
+          rm -rf /tmp/lms-longform-state && mkdir -p /tmp/lms-longform-state
+          git status --porcelain=v1 --untracked-files=all -- state thumbs_v40 | sed 's/^...//' > /tmp/lms-longform-state-paths.txt
+          while IFS= read -r path; do
+            [ -f "$path" ] || continue
+            mkdir -p "/tmp/lms-longform-state/$(dirname "$path")"
+            cp -a "$path" "/tmp/lms-longform-state/$path"
+          done < /tmp/lms-longform-state-paths.txt
 
-      - name: Commit V30+ Apex State (A/B/C Thumbs & Teaser Queue)
-        run: |
-          git config user.name "V30 Apex Studio Bot"
-          git config user.email "v30@lastmapstanding.local"
-          [ -d state ] && git add state/ || true
-          [ -d thumbs_v40 ] && git add thumbs_v40/ || true
+          python3 safe_push_history.py "chore(lms): log daily YouTube long-form publication [skip ci]"
+
+          while IFS= read -r path; do
+            [ -f "/tmp/lms-longform-state/$path" ] || continue
+            mkdir -p "$(dirname "$path")"
+            cp -a "/tmp/lms-longform-state/$path" "$path"
+          done < /tmp/lms-longform-state-paths.txt
+
+          git config user.name "LastMapStanding Long-Form Bot"
+          git config user.email "longform@lastmapstanding.local"
+          git add state/ thumbs_v40/ 2>/dev/null || true
           if ! git diff --staged --quiet; then
-            git commit -m "👑 V30+ Apex Long-Form state sync [skip ci]"
-            git pull --rebase --autostash origin main || true
-            git push
+            git commit -m "chore(lms): persist long-form guard and production state [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
           fi
