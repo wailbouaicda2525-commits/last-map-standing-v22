@@ -196,7 +196,8 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
         pitch=cfg.get("voice_pitch", "-2Hz"),
     )
     vdur = get_audio_duration(voice_mp3)
-    total_dur = vdur + 1.4
+    # Facebook Reels follows the same owner-approved +60s format as TikTok.
+    total_dur = max(64.0, vdur + 1.4)
     t_win = max(6.0, total_dur - 4.2)
     elim_cues = [2.2 + i * ((t_win - 3.2) / 6.0) for i in range(6)]
     synthesize_saul_bass_soundscape(total_dur, elim_cues, [1.8, t_win - 1.2], t_win, sfx_wav)
@@ -214,6 +215,10 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
         cta_label="NEXT MAP TOMORROW  •  SUBSCRIBE",
     )
     print(f"[SHORT] Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
+    actual_duration = get_audio_duration(out_mp4)
+    if actual_duration <= 60.0:
+        raise RuntimeError(f"[FB REEL] +60s QA failed: rendered duration is {actual_duration:.2f}s")
+    print(f"[FB REEL] +60s QA PASS: rendered duration={actual_duration:.2f}s", flush=True)
 
     if dry_run:
         return out_mp4, None
@@ -636,9 +641,13 @@ def main():
             print("[TIKTOK] --scenario-id supplied -> using it for Video 1 and auto-picking fresh scenarios for the rest.")
 
         batch_start_ts = time.time()
-        rand_delays = generate_random_tiktok_delays(n_batch)
+        publish_now = os.environ.get("TIKTOK_PUBLISH_NOW", "false").strip().lower() in {"1", "true", "yes", "on"}
+        if publish_now and n_batch != 1:
+            raise RuntimeError("Owner Share Now override is limited to exactly one TikTok video")
+        rand_delays = [0] if publish_now else generate_random_tiktok_delays(n_batch)
         now_utc = datetime.datetime.now(datetime.timezone.utc)
-        print(f"[TIKTOK] Generated 100% RANDOM daily schedule for {n_batch} videos:")
+        schedule_label = "OWNER SHARE NOW" if publish_now else "RANDOM human-like"
+        print(f"[TIKTOK] Generated {schedule_label} schedule for {n_batch} videos:")
         sched_lines = []
         for idx_d, dm in enumerate(rand_delays):
             target_t = now_utc + datetime.timedelta(minutes=dm)
@@ -686,7 +695,8 @@ def main():
                 time.sleep(6)
         return
 
-    sc = pick_next_scenario(mode=args.mode, force_id=args.scenario_id)
+    selection_mode = "fb_reel_65s" if args.mode == "short" else args.mode
+    sc = pick_next_scenario(mode=selection_mode, force_id=args.scenario_id)
     sim = simulate_scenario(sc)
 
     if args.mode == "short":

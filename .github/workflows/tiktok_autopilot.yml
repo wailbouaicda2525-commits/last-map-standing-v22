@@ -26,6 +26,18 @@ on:
         description: 'Optional specific scenario_id for Video #1 (leave blank for auto-next)'
         required: false
         default: ''
+      publish_now:
+        description: 'Owner-only one-time Share Now override (one video maximum)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      confirm:
+        description: 'For Share Now, enter: PUBLISH_FIRST_LMS_TIKTOK_NOW'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -51,14 +63,23 @@ jobs:
         shell: python3 {0}
         env:
           REQ_COUNT: ${{ github.event.inputs.count || 'auto' }}
+          PUBLISH_NOW: ${{ github.event.inputs.publish_now || 'false' }}
+          CONFIRM: ${{ github.event.inputs.confirm || '' }}
         run: |
           import os, datetime
           req = (os.environ.get("REQ_COUNT") or "auto").strip().lower()
+          publish_now = (os.environ.get("PUBLISH_NOW") or "false").strip().lower() == "true"
+          confirm = (os.environ.get("CONFIRM") or "").strip()
           today = datetime.datetime.now(datetime.timezone.utc).date()
           anchor = datetime.date(2026, 11, 28)
           day_num = (today - anchor).days
 
-          if req != "auto" and req.isdigit():
+          if publish_now:
+              if confirm != "PUBLISH_FIRST_LMS_TIKTOK_NOW":
+                  raise SystemExit("Owner Share Now confirmation is missing or invalid")
+              cnt = 1
+              phase = "OWNER-AUTHORIZED FIRST VIDEO — SHARE NOW (one video maximum)"
+          elif req != "auto" and req.isdigit():
               cnt = int(req)
               phase = f"MANUAL OVERRIDE (count={cnt})"
           else:
@@ -87,13 +108,14 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"count={cnt}\n")
               out.write(f"phase={phase}\n")
+              out.write(f"publish_now={str(publish_now).lower()}\n")
           gh_sum = os.environ.get("GITHUB_STEP_SUMMARY")
           if gh_sum:
               with open(gh_sum, "a") as sf:
                   sf.write(f"### 🔥 TikTok 30-Day Auto Warm-Up Gate\n- **Date (UTC):** `{today}`\n- **Stage:** `{phase}`\n- **Videos today:** `{cnt}`\n")
 
-      - name: Human Anti-Bot Random Timing Jitter (90s-480s)
-        if: steps.warmup.outputs.count != '0'
+      - name: Human-like random timing window (scheduled warm-up only)
+        if: steps.warmup.outputs.count != '0' && steps.warmup.outputs.publish_now != 'true'
         shell: python3 {0}
         env:
           DRY_FLAG: 'false'
@@ -134,6 +156,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TIKTOK_WARMUP_DAILY_CAP: ${{ steps.warmup.outputs.count }}
+          TIKTOK_PUBLISH_NOW: ${{ steps.warmup.outputs.publish_now }}
         run: |
           CNT="${{ steps.warmup.outputs.count }}"
           EXTRA=""

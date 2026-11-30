@@ -644,6 +644,81 @@ def is_similar_title(title, existing_titles, threshold=0.78):
     return False
 
 
+def _synthesize_evergreen_scenario(mode, hist, seed=None):
+    """Generate a deterministic, never-ending fresh idea after or between catalog items.
+
+    This does not depend on an external AI service, so ideation keeps working forever even
+    when an API is unavailable. New systems, thresholds, horizons, arenas, and title frames
+    are recombined and checked against the complete cross-platform title history.
+    """
+    existing_titles = list(hist.get("published_titles", []))
+    used_ids = set(hist.get("published_ids", []))
+    base_counter = int(hist.get("count", 0))
+    mode_salt = int(hashlib.md5(str(mode).encode()).hexdigest()[:6], 16)
+    rng_seed = int(seed) if seed is not None else base_counter + mode_salt
+    horizons = [45, 75, 120, 180, 270, 365, 540, 730, 1000, 1460, 1825, 3650]
+    frames = [
+        "Two Shocks, One Map",
+        "The Cascading Failure Test",
+        "The Last Region With Reserves",
+        "A Border-by-Border Stress Test",
+        "The Infrastructure Survival Race",
+        "The Final Safe Zone Audit",
+    ]
+
+    for attempt in range(5000):
+        n = rng_seed + attempt
+        sys_name, sys_tag, m1, m2, sys_elim = MATRIX_SYSTEMS[n % len(MATRIX_SYSTEMS)]
+        th_name, th_tag, m3, m4, th_elim, _ = MATRIX_THRESHOLDS[(n // len(MATRIX_SYSTEMS)) % len(MATRIX_THRESHOLDS)]
+        arena_key, entity_singular, arena_badge, arena_phrase = MATRIX_ARENAS[(n // 7) % len(MATRIX_ARENAS)]
+        days = horizons[(n // 11) % len(horizons)]
+        severity = 12 + ((n * 17) % 79)
+        frame = frames[(n // 13) % len(frames)]
+        variant = n % 4
+        signature = f"{mode}|{n}|{sys_tag}|{th_tag}|{arena_key}|{days}|{severity}"
+        sid = f"evergreen_{hashlib.sha256(signature.encode()).hexdigest()[:16]}"
+
+        if variant == 0:
+            title_long = f"{frame}: {sys_name} Fails While {th_name} Hits {arena_phrase}"
+            title_short = f"{sys_tag} + {th_tag}: Which {entity_singular} Survives {days} Days?"
+        elif variant == 1:
+            title_long = f"Mapping {days} Days Without {sys_name} During {th_name} Across {arena_phrase}"
+            title_short = f"Double Shock on {arena_badge}: {sys_tag} Meets {th_tag}"
+        elif variant == 2:
+            title_long = f"What Breaks First When {sys_name} Stops and {th_name} Spreads Through {arena_phrase}?"
+            title_short = f"{severity}% Stress Test: Who Outlasts {sys_tag} + {th_tag}?"
+        else:
+            title_long = f"{arena_badge} Survival Audit: {sys_name}, {th_name}, and the Final Holdout"
+            title_short = f"Two Crises. One Winner. {sys_tag} + {th_tag} on the Map"
+
+        mode_title = title_long if mode == "longform" else title_short
+        if f"{mode}:{sid}" in used_ids or is_similar_title(mode_title, existing_titles, threshold=0.82):
+            continue
+
+        weights = {m1: 0.30, m2: 0.19, m3: 0.25, m4: 0.12, "energy": 0.07, "water": 0.07, "pop_penalty": 0.24}
+        return {
+            "id": sid,
+            "arena": arena_key,
+            "mechanic": "elevation_flood" if "elev_norm" in {m1, m3} else "collapse",
+            "title_long": title_long,
+            "title_short": title_short,
+            "thumb_top": f"{sys_tag} + {th_tag}",
+            "thumb_pill": "1 SURVIVES",
+            "thumb_stamp": th_elim or sys_elim,
+            "rule_label": f"{severity}% STRESS // {days} DAYS",
+            "weights": weights,
+            "chart1_metric": (m1 if m1 != "elev_norm" else "elev_m", m1.replace("_", " ").upper() + " INDEX"),
+            "chart2_metric": (m3 if m3 != "elev_norm" else "elev_m", m3.replace("_", " ").upper() + " INDEX"),
+            "premise": f"A {severity}% compound stress event removes {sys_name.lower()} while {th_name.lower()} affects {arena_phrase} for {days} days.",
+            "elim_tag": th_elim or sys_elim,
+            "max_day": days,
+            "idea_source": "evergreen_infinite_generator",
+            "idea_sequence": n,
+        }
+
+    raise RuntimeError("Evergreen idea generator could not find a sufficiently distinct title")
+
+
 def pick_next_scenario(mode="longform", force_id=None, seed=None):
     """Select the next unpublished high-RPM scenario (alternating US 50 States & World/Europe automatically)."""
     catalog = build_infinite_catalog()
@@ -659,33 +734,42 @@ def pick_next_scenario(mode="longform", force_id=None, seed=None):
     prefer_us = (hist.get("count", 0) % 2 == 0)
     fresh = [sc for sc in catalog if f"{mode}:{sc['id']}" not in used_ids]
 
-    # If >5 years pass and all matrix items were used, synthesize fresh parameter-shifted Year 6+ scenario!
-    if not fresh:
-        yr = datetime.now(timezone.utc).year
-        base = random.Random(seed or hist.get("count", 0)).choice(catalog)
-        sc = dict(base)
-        sc["id"] = f"{base['id']}_{yr}_{hist.get('count', 0)}"
-        sc["title_long"] = base["title_long"].replace("Only 1 Survives", f"({yr} Data Update) Only 1 Survives")
-        sc["title_short"] = base["title_short"] + f" ({yr} Sim)"
-        return sc
+    # Global cross-platform novelty: do not recycle a TikTok idea on Facebook (or vice versa).
+    # If the finite catalog becomes too similar, switch immediately to the infinite generator.
+    existing_titles = hist.get("published_titles", [])
+    novel = []
+    for sc in fresh:
+        candidate_title = sc["title_long"] if mode == "longform" else sc["title_short"]
+        if not is_similar_title(candidate_title, existing_titles, threshold=0.82):
+            novel.append(sc)
+    if not novel:
+        return _synthesize_evergreen_scenario(mode, hist, seed=seed)
+    fresh = novel
 
     # Prioritize curated first, alternating US vs Global
     curated_ids = {s["id"] for s in CURATED_SCENARIOS}
     curated_fresh = [s for s in fresh if s["id"] in curated_ids]
-    pool = curated_fresh if curated_fresh else fresh
+    # TikTok keeps the flagship-first priority; Facebook draws from the wider fresh pool
+    # so simultaneous platform launches never clone the same first idea.
+    pool = fresh if mode == "fb_reel_65s" else (curated_fresh if curated_fresh else fresh)
 
     targeted = [s for s in pool if (s["arena"] == "us_states") == prefer_us]
-    return targeted[0] if targeted else pool[0]
+    choices = targeted if targeted else pool
+    # Different platform streams receive different fresh ideas even when they start concurrently.
+    platform_offset = int(hashlib.md5(str(mode).encode()).hexdigest()[:8], 16) % len(choices)
+    return choices[platform_offset]
 
 
 def mark_published(scenario, mode="longform", video_id=""):
     hist = load_history()
     key = f"{mode}:{scenario['id']}"
-    if key not in hist["published_ids"]:
+    is_new = key not in hist["published_ids"]
+    if is_new:
         hist["published_ids"].append(key)
-    t = scenario["title_long"] if mode == "longform" else scenario["title_short"]
-    hist["published_titles"].append(t)
-    hist["count"] = hist.get("count", 0) + 1
+        t = scenario["title_long"] if mode == "longform" else scenario["title_short"]
+        if t not in hist["published_titles"]:
+            hist["published_titles"].append(t)
+        hist["count"] = hist.get("count", 0) + 1
     hist["last_updated_utc"] = datetime.now(timezone.utc).isoformat()
     if video_id:
         hist["last_video_id"] = video_id

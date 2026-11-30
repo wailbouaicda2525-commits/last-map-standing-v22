@@ -16,13 +16,25 @@ on:
         required: false
         default: ''
       dry_run:
-        description: 'Manual dispatch is QA-only; render without publishing'
+        description: 'Render-only QA mode'
         required: false
         default: 'true'
         type: choice
         options:
           - 'true'
           - 'false'
+      publish_now:
+        description: 'Owner-only first Facebook Reel immediate release'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      confirm:
+        description: 'For immediate release, enter: PUBLISH_FIRST_LMS_FACEBOOK_NOW'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -34,7 +46,7 @@ concurrency:
 jobs:
   publish_facebook_reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - name: Evaluate owner-approved Facebook Reels warm-up gate
         id: warmup
@@ -43,6 +55,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_EXPR: ${{ github.event.schedule || '' }}
           DRY_FLAG: ${{ github.event.inputs.dry_run || 'false' }}
+          PUBLISH_NOW: ${{ github.event.inputs.publish_now || 'false' }}
+          CONFIRM: ${{ github.event.inputs.confirm || '' }}
         run: |
           import datetime as dt
           import os
@@ -50,6 +64,8 @@ jobs:
           event = os.environ.get('EVENT_NAME', '')
           schedule = os.environ.get('SCHEDULE_EXPR', '')
           dry = os.environ.get('DRY_FLAG', 'false').lower() == 'true'
+          publish_now = os.environ.get('PUBLISH_NOW', 'false').lower() == 'true'
+          confirm = os.environ.get('CONFIRM', '').strip()
           now = dt.datetime.now(dt.timezone.utc)
           today = now.date()
           anchor = dt.date(2026, 11, 30)
@@ -63,9 +79,19 @@ jobs:
           cap = 0
 
           if event != 'schedule':
-              run_now = dry
-              slot = 'dry-run'
-              phase = 'MANUAL QA DRY-RUN' if dry else 'HOLD — manual live dispatch is disabled; scheduled warm-up only'
+              if publish_now:
+                  if confirm != 'PUBLISH_FIRST_LMS_FACEBOOK_NOW':
+                      raise SystemExit('Owner Facebook Publish Now confirmation is missing or invalid')
+                  if dry:
+                      raise SystemExit('Immediate Facebook publication requires dry_run=false')
+                  run_now = True
+                  cap = 1
+                  slot = 'owner-now'
+                  phase = 'OWNER-AUTHORIZED FIRST FACEBOOK REEL — PUBLISH NOW'
+              else:
+                  run_now = dry
+                  slot = 'dry-run'
+                  phase = 'MANUAL QA DRY-RUN' if dry else 'HOLD — manual live dispatch requires owner confirmation'
           elif delta < 0:
               phase = f'HOLD — Facebook warm-up begins {anchor.isoformat()}'
           else:
@@ -90,14 +116,15 @@ jobs:
               out.write(f"slot={slot}\n")
               out.write(f"cap={cap}\n")
               out.write(f"phase={phase}\n")
+              out.write(f"publish_now={str(publish_now).lower()}\n")
 
-      - name: Human anti-bot random timing jitter (90s-420s)
-        if: steps.warmup.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
+      - name: Natural variable timing window for scheduled releases
+        if: steps.warmup.outputs.run == 'true' && github.event.inputs.dry_run != 'true' && steps.warmup.outputs.publish_now != 'true'
         shell: python3 {0}
         run: |
           import random, time
-          delay = random.randint(90, 420)
-          print(f'[HUMAN JITTER] Sleeping {delay}s ({delay/60:.1f} min)...', flush=True)
+          delay = random.randint(240, 2280)
+          print(f'[VARIABLE RELEASE WINDOW] Sleeping {delay}s ({delay/60:.1f} min)...', flush=True)
           time.sleep(delay)
 
       - name: Checkout repository
