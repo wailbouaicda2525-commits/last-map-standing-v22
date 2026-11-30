@@ -119,16 +119,22 @@ def pick_us_prime_publish_at(channel_key: str, now_utc=None):
 
 
 def upload_video_to_youtube(mp4_path, title, description, tags, privacy="public", thumbnail_path=None, category_id="27", wait_for_processing=False, publish_at=None):
-    # Permanent Last Map Standing policy: YouTube accepts long-form only, never Shorts.
+    # LMS keeps its daily YouTube long-form. Shorts are allowed only inside the
+    # owner-approved three-platform social cross-post, never from legacy workflows.
     if os.environ.get("LMS_YOUTUBE_LONGFORM_ONLY", "true").strip().lower() in ("1", "true", "yes", "on"):
         short_markers = (
             "#shorts" in str(title or "").lower()
             or "#shorts" in str(description or "").lower()
-            or os.path.basename(str(mp4_path)).upper().startswith("LMS_SHORT_")
+            or "short" in os.path.basename(str(mp4_path)).lower()
             or bool(wait_for_processing)
         )
-        if short_markers:
-            raise RuntimeError("[LMS YOUTUBE LONG-FORM ONLY] YouTube Shorts upload blocked permanently")
+        social_short_allowed = (
+            os.environ.get("LMS_SOCIAL_YOUTUBE_SHORTS_ENABLED", "0").strip().lower() in {"1", "true", "yes", "on"}
+            and os.environ.get("LMS_SOCIAL_YOUTUBE_APPROVAL_TOKEN", "").strip()
+            == "OWNER-APPROVED-LMS-THREE-PLATFORM-SHORTS-2026-12-01"
+        )
+        if short_markers and not social_short_allowed:
+            raise RuntimeError("[LMS YOUTUBE POLICY] Shorts are allowed only in the approved three-platform social workflow")
     # Date floor plus explicit owner SUPERNOVA lock. Both must pass.
     assert_upload_allowed()
     assert_publish_unlocked("YouTube video upload")
@@ -168,9 +174,12 @@ def upload_video_to_youtube(mp4_path, title, description, tags, privacy="public"
     _pub_lbl = f"SCHEDULED US PRIME publishAt={publish_at}" if (publish_at and privacy == "public") else f"privacy={privacy}"
     print(f"[YOUTUBE LIVE!] https://www.youtube.com/watch?v={vid_id} ({_pub_lbl})")
 
+    thumbnail_set = False
     if thumbnail_path and os.path.exists(thumbnail_path):
         is_sh = ("#shorts" in (title or "").lower()) or ("#shorts" in (description or "").lower()) or ("short" in str(mp4_path).lower()) or bool(wait_for_processing)
-        _set_thumbnail_with_shorts_guarantee(yt, vid_id, thumbnail_path, is_short=is_sh)
+        thumbnail_set = _set_thumbnail_with_shorts_guarantee(yt, vid_id, thumbnail_path, is_short=is_sh)
+    if os.environ.get("REQUIRE_YOUTUBE_MINIATURE", "0").strip().lower() in {"1", "true", "yes", "on"} and not thumbnail_set:
+        raise RuntimeError(f"[MINIATURE REQUIRED] YouTube did not accept the unique cover for {vid_id}")
 
     try:
         from yt_multilang_seo import apply_multilang_localizations
