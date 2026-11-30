@@ -644,9 +644,20 @@ def main():
         publish_now = os.environ.get("TIKTOK_PUBLISH_NOW", "false").strip().lower() in {"1", "true", "yes", "on"}
         if publish_now and n_batch != 1:
             raise RuntimeError("Owner Share Now override is limited to exactly one TikTok video")
-        rand_delays = [0] if publish_now else generate_random_tiktok_delays(n_batch)
+        campaign_delay_raw = os.environ.get("TIKTOK_CAMPAIGN_DELAY_MINUTES", "").strip()
+        campaign_delay = int(campaign_delay_raw) if campaign_delay_raw not in {"", "0"} else 0
+        if campaign_delay and n_batch != 1:
+            raise RuntimeError("Five-day campaign timing override is limited to exactly one TikTok video")
+        if publish_now:
+            rand_delays = [0]
+            schedule_label = "OWNER SHARE NOW"
+        elif campaign_delay:
+            rand_delays = [campaign_delay]
+            schedule_label = "OWNER FIVE-DAY DISTINCT US PEAK WINDOW"
+        else:
+            rand_delays = generate_random_tiktok_delays(n_batch)
+            schedule_label = "VARIABLE US/EU PEAK"
         now_utc = datetime.datetime.now(datetime.timezone.utc)
-        schedule_label = "OWNER SHARE NOW" if publish_now else "RANDOM human-like"
         print(f"[TIKTOK] Generated {schedule_label} schedule for {n_batch} videos:")
         sched_lines = []
         for idx_d, dm in enumerate(rand_delays):
