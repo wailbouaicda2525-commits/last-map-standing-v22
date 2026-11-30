@@ -500,21 +500,55 @@ def make_polaroid_card(photo_rgb: Image.Image, target_w: int = 320, angle_deg: f
 # =====================================================================
 # NEON BLOOM SATELLITE FRAME COMPOSITOR (OPENCV HIGH-SPEED + PIL TEXT)
 # =====================================================================
-def compute_camera_matrix(atlas: SatelliteAtlas, out_w: int, out_h: int,
-                          focus_px: tuple, zoom: float):
+def compute_camera_matrix(
+    atlas: SatelliteAtlas,
+    out_w: int,
+    out_h: int,
+    focus_px: tuple,
+    zoom: float,
+    fit_mode: str = "cover",
+    safe_margin_px: int = 0,
+):
+    """Return the affine matrix mapping atlas pixels to the output frame.
+
+    ``cover`` is the original cinematic behavior used by 16:9 long-form: it
+    fills the canvas and may crop the arena. ``contain`` is the mobile-overview
+    behavior used only by 9:16 Shorts/Reels/TikTok: at zoom 1 the complete
+    satellite arena remains visible inside the supplied phone-safe margin.
     """
-    Returns 2x3 affine matrix mapping atlas pixel coords -> output frame pixel coords.
-    At zoom=1.0, the atlas covers the output viewport cleanly (cover-fit with zero black bars!).
-    """
-    base_scale = max(out_w / float(atlas.W), out_h / float(atlas.H))
+    if fit_mode not in {"cover", "contain"}:
+        raise ValueError(f"Unknown satellite fit_mode={fit_mode!r}")
+
+    margin = max(0, int(safe_margin_px)) if fit_mode == "contain" else 0
+    avail_w = max(1.0, float(out_w - 2 * margin))
+    avail_h = max(1.0, float(out_h - 2 * margin))
+    if fit_mode == "contain":
+        base_scale = min(avail_w / float(atlas.W), avail_h / float(atlas.H))
+    else:
+        base_scale = max(out_w / float(atlas.W), out_h / float(atlas.H))
     s = base_scale * max(1.0, float(zoom))
     fx, fy = focus_px
 
-    # Clamp focus so the satellite map ALWAYS fills 100% of frame (ZERO black void edges!)
-    half_w_src = (out_w * 0.5) / s
-    half_h_src = (out_h * 0.5) / s
-    fx = max(half_w_src, min(atlas.W - half_w_src, fx))
-    fy = max(half_h_src, min(atlas.H - half_h_src, fy))
+    if fit_mode == "contain":
+        # If an axis already fits, lock it to the arena midpoint. This prevents
+        # a country-focused camera target from pushing part of the world off a
+        # phone screen. If a deliberate zoom makes an axis larger, clamp it.
+        if atlas.W * s <= avail_w + 1.0:
+            fx = atlas.W * 0.5
+        else:
+            half_w_src = (avail_w * 0.5) / s
+            fx = max(half_w_src, min(atlas.W - half_w_src, fx))
+        if atlas.H * s <= avail_h + 1.0:
+            fy = atlas.H * 0.5
+        else:
+            half_h_src = (avail_h * 0.5) / s
+            fy = max(half_h_src, min(atlas.H - half_h_src, fy))
+    else:
+        # Original full-bleed long-form clamp — intentionally unchanged.
+        half_w_src = (out_w * 0.5) / s
+        half_h_src = (out_h * 0.5) / s
+        fx = max(half_w_src, min(atlas.W - half_w_src, fx))
+        fy = max(half_h_src, min(atlas.H - half_h_src, fy))
 
     tx = out_w * 0.5 - fx * s
     ty = out_h * 0.5 - fy * s
@@ -537,6 +571,27 @@ def project_pt(pt_px: tuple, M: np.ndarray):
 
 
 _VIG_CACHE = {}
+_CONTAIN_BG_CACHE = {}
+
+
+def _get_mobile_overview_background(out_w: int, out_h: int) -> np.ndarray:
+    """Cached dark broadcast backdrop for a contained satellite map on 9:16."""
+    key = (out_w, out_h)
+    bg = _CONTAIN_BG_CACHE.get(key)
+    if bg is None:
+        y = np.linspace(0.0, 1.0, out_h, dtype=np.float32)[:, None, None]
+        top = np.array([28.0, 19.0, 11.0], dtype=np.float32)[None, None, :]  # BGR
+        bottom = np.array([10.0, 7.0, 4.0], dtype=np.float32)[None, None, :]
+        row = top * (1.0 - y) + bottom * y
+        bg = np.repeat(row, out_w, axis=1).astype(np.uint8)
+        # Subtle safe-area grid makes the unused portrait space feel designed,
+        # not like accidental letterboxing.
+        for x in range(0, out_w, max(90, out_w // 10)):
+            cv2.line(bg, (x, 0), (x, out_h - 1), (34, 28, 22), 1, cv2.LINE_AA)
+        for yy in range(0, out_h, max(120, out_h // 12)):
+            cv2.line(bg, (0, yy), (out_w - 1, yy), (30, 24, 19), 1, cv2.LINE_AA)
+        _CONTAIN_BG_CACHE[key] = bg
+    return bg
 
 
 def _get_vignette_u8(out_w: int, out_h: int) -> np.ndarray:
@@ -568,16 +623,38 @@ def render_satellite_map_layer(
     mech_prog: float = 0.0,
     scenario: dict = None,
     vignette: bool = True,
+    fit_mode: str = "cover",
+    safe_margin_px: int = 0,
 ):
     """
-    Ultra-fast C++/SIMD OpenCV full-bleed Esri Satellite renderer with multi-pass neon glow!
+    Ultra-fast C++/SIMD OpenCV Esri Satellite renderer with multi-pass neon glow.
+    ``cover`` stays full-bleed for long-form; ``contain`` keeps the complete
+    arena visible on phone screens and places it on a designed mobile backdrop.
     Returns (frame_bgr, M_matrix, scale).
     """
-    M, s, _clamped = compute_camera_matrix(atlas, out_w, out_h, focus_px, zoom)
-    frame = cv2.warpAffine(
-        atlas.sat_bgr, M, (out_w, out_h),
-        flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE,
+    M, s, _clamped = compute_camera_matrix(
+        atlas, out_w, out_h, focus_px, zoom,
+        fit_mode=fit_mode, safe_margin_px=safe_margin_px,
     )
+    if fit_mode == "contain":
+        mapped = cv2.warpAffine(
+            atlas.sat_bgr, M, (out_w, out_h),
+            flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT,
+            borderValue=(8, 12, 20),
+        )
+        frame = _get_mobile_overview_background(out_w, out_h).copy()
+        x0 = max(0, int(math.floor(float(M[0, 2]))))
+        y0 = max(0, int(math.floor(float(M[1, 2]))))
+        x1 = min(out_w, int(math.ceil(float(M[0, 2] + atlas.W * s))))
+        y1 = min(out_h, int(math.ceil(float(M[1, 2] + atlas.H * s))))
+        if x1 > x0 and y1 > y0:
+            frame[y0:y1, x0:x1] = mapped[y0:y1, x0:x1]
+            cv2.rectangle(frame, (x0, y0), (x1 - 1, y1 - 1), (220, 236, 244), 3, cv2.LINE_AA)
+    else:
+        frame = cv2.warpAffine(
+            atlas.sat_bgr, M, (out_w, out_h),
+            flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE,
+        )
 
     elim_mask = np.zeros((out_h, out_w), dtype=np.uint8)
     alive_mask = np.zeros((out_h, out_w), dtype=np.uint8)

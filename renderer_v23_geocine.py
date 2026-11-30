@@ -304,22 +304,18 @@ def _build_short_cover_rgba(sim: dict, photos=None) -> Image.Image:
     hot_red = set(e["name"] for e in (sim.get("first_out") or [])[:10]) | flash | {sim["runner_up"]["name"]}
     hot_red.discard(win_name)
 
-    fc_lon, fc_lat = atlas.cfg["default_center"]
-    center_px = atlas.lonlat_to_px(fc_lon, fc_lat)
     win_ent = atlas.entities.get(win_name)
-    # Center 9:16 portrait cleanly between arena center & radiant winner so glowing winner is ALWAYS dead-center!
-    if win_ent:
-        wcx, wcy = win_ent["centroid_px"]
-        focus_px = (wcx * 0.65 + center_px[0] * 0.35, wcy * 0.55 + center_px[1] * 0.45)
-    else:
-        focus_px = center_px
+    # Mobile correction: keep the complete arena visible instead of using the
+    # old portrait cover-crop that hid most of a world/US map on phones.
+    focus_px = (atlas.W * 0.5, atlas.H * 0.5)
 
     frame_bgr, M, _ = render_satellite_map_layer(
-        atlas, W, H, focus_px, zoom=1.02,
+        atlas, W, H, focus_px, zoom=1.0,
         alive_set=alive, eliminated_set=elim, flashing_set=hot_red,
         winner_name=win_name,
         highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
         mechanic=sc.get("mechanic", "collapse"), mech_prog=0.58, scenario=sc, vignette=True,
+        fit_mode="contain", safe_margin_px=48,
     )
     canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).convert("RGBA")
 
@@ -478,20 +474,15 @@ def _build_behance_editorial_short_cover_rgba(sim: dict) -> Image.Image:
     runner_name = sim["runner_up"]["name"]
     danger = set(e["name"] for e in (sim.get("first_out") or [])[:10]) | flash | {runner_name}
     danger.discard(win_name)
-    fc_lon, fc_lat = atlas.cfg["default_center"]
-    center_px = atlas.lonlat_to_px(fc_lon, fc_lat)
     win_ent = atlas.entities.get(win_name)
-    if win_ent:
-        wx, wy = win_ent["centroid_px"]
-        focus_px = (wx * 0.48 + center_px[0] * 0.52, wy * 0.48 + center_px[1] * 0.52)
-    else:
-        focus_px = center_px
+    focus_px = (atlas.W * 0.5, atlas.H * 0.5)
     frame_bgr, M, _ = render_satellite_map_layer(
-        atlas, map_w, map_h, focus_px, zoom=1.04,
+        atlas, map_w, map_h, focus_px, zoom=1.0,
         alive_set=alive, eliminated_set=elim, flashing_set=danger,
         winner_name=win_name,
         highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
         mechanic=sc.get("mechanic", "collapse"), mech_prog=0.60, scenario=sc, vignette=True,
+        fit_mode="contain", safe_margin_px=12,
     )
     map_img = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).convert("RGBA")
     # Slightly unify the map with the editorial palette while preserving data colors.
@@ -655,38 +646,17 @@ def render_short_9x16(
     hook_poster_rgba = _build_behance_editorial_short_cover_rgba(sim)
     hook_poster_bgr = cv2.cvtColor(np.array(hook_poster_rgba.convert("RGB")), cv2.COLOR_RGB2BGR)
 
-    # Key focal GPS waypoints for smooth cinematic camera flight!
-    fc_lon, fc_lat = atlas.cfg["default_center"]
-    home_px = atlas.lonlat_to_px(fc_lon, fc_lat)
-    f1_name = sim["first_out"][0]["name"]
     ru_name = sim["runner_up"]["name"]
     win_name = sim["winner"]["name"]
-    f1_px = atlas.entities.get(f1_name, {}).get("centroid_px", home_px)
-    ru_px = atlas.entities.get(ru_name, {}).get("centroid_px", home_px)
-    win_px = atlas.entities.get(win_name, {}).get("centroid_px", home_px)
-
     key_cities = _pick_key_cities(atlas, sim, max_n=4)
-    base_z = atlas.cfg["default_zoom_9x16"]
 
-    # Smooth camera keyframes: (time_frac, focus_px, zoom)
-    cam_keys = [
-        (0.00, home_px, base_z * 1.00),
-        (0.16, f1_px,   base_z * 1.48),
-        (0.38, home_px, base_z * 1.12),
-        (0.62, ru_px,   base_z * 1.44),
-        (0.78, ((ru_px[0] + win_px[0]) * 0.5, (ru_px[1] + win_px[1]) * 0.5), base_z * 1.38),
-        (0.90, win_px,  base_z * 1.88),
-        (1.00, win_px,  base_z * 2.02),
-    ]
+    # Phone-safe overview camera. The former cover-fit flight zoomed up to 2.02x;
+    # on a 9:16 screen that cropped roughly two thirds of the world map. Shorts
+    # now keep every arena edge visible and let neon state changes provide motion.
+    overview_px = (atlas.W * 0.5, atlas.H * 0.5)
 
-    def sample_camera(u: float):
-        for i in range(len(cam_keys) - 1):
-            u0, p0, z0 = cam_keys[i]
-            u1, p1, z1 = cam_keys[i + 1]
-            if u0 <= u <= u1:
-                a = _ease_in_out((u - u0) / max(1e-5, u1 - u0))
-                return (p0[0] + (p1[0] - p0[0]) * a, p0[1] + (p1[1] - p0[1]) * a), z0 + (z1 - z0) * a
-        return cam_keys[-1][1], cam_keys[-1][2]
+    def sample_camera(_u: float):
+        return overview_px, 1.0
 
     # Timeline milestones
     t_hook_end = 0.60
@@ -766,6 +736,7 @@ def render_short_9x16(
                 winner_name=win_name if is_winner_phase else "",
                 highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
                 mechanic=sc.get("mechanic", "collapse"), mech_prog=sim_u, scenario=sc, vignette=True,
+                fit_mode="contain", safe_margin_px=48,
             )
             canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
             d = ImageDraw.Draw(canvas, "RGBA")
