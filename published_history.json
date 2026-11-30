@@ -19,7 +19,8 @@
     "fb_reel_65s:us_50k_salary",
     "fb_reel_65s:dual_world_49d1a791",
     "tiktok:world_laser_line_sweep",
-    "longform:world_cargo_ships_stop"
+    "longform:world_cargo_ships_stop",
+    "tiktok:us_ocean_rise_100m"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -36,11 +37,12 @@
     "If Rain Stopped Forever on Earth, Which Country Runs Out Last?",
     "BRIDGES OUT + $35K SALARY Hit Together \u2014 Which Country Holds Out?",
     "One Line Sweeps the World Map \u2014 Which Nation Escapes Last?",
-    "We Stopped Every Cargo Ship on Earth \u2014 Which Nation Outlasts Everyone?"
+    "We Stopped Every Cargo Ship on Earth \u2014 Which Nation Outlasts Everyone?",
+    "If Oceans Rose 100 Meters Across America, Which State Stays Dry?"
   ],
-  "count": 20,
-  "last_updated_utc": "2026-11-30T15:13:19.307593+00:00",
-  "last_video_id": "FaG3AWPvJrs",
+  "count": 21,
+  "last_updated_utc": "2026-11-30T18:12:55.034112+00:00",
+  "last_video_id": "6b0dbc9c1905b1dabbca28a9",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -48,6 +50,13 @@
       "slot": "owner-now",
       "video_id": "1737381544478811",
       "scenario_id": "dual_world_49d1a791"
+    },
+    {
+      "date": "2026-11-30",
+      "utc": "18:13",
+      "slot": "owner-after-2h",
+      "video_id": "1664995758701787",
+      "scenario_id": "us_ocean_rise_100m"
     }
   ],
   "tiktok_warmup": [
@@ -57,6 +66,22 @@
       "post_id": "6b0d668060a182a6eb83f7dc",
       "scenario_id": "world_laser_line_sweep",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-11-30",
+      "utc": "18:12:55",
+      "post_id": "6b0dbc9c1905b1dabbca28a9",
+      "scenario_id": "us_ocean_rise_100m",
+      "status": "accepted_by_buffer"
+    }
+  ],
+  "episode_miniatures": [
+    {
+      "scenario_id": "us_ocean_rise_100m",
+      "sha256": "71795c326f66e20ece09e986b81fe24477b7e7b22e8dd008f77324c62f7036ad",
+      "cover_file": "LMS_TIKTOK_COVER_us_ocean_rise_100m.jpg",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-11-30T18:12:55.034807+00:00"
     }
   ]
 }
