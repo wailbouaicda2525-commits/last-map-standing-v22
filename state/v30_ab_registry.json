@@ -61,5 +61,30 @@
     },
     "v40_thumb_sig": "v40_idea1:492763",
     "locked_v40": false
+  },
+  "FaG3AWPvJrs": {
+    "brand": "last_map_standing",
+    "published_utc": "2026-11-30T15:13:54Z",
+    "scheduled_publish_at": "",
+    "original_title": "We Stopped Every Cargo Ship on Earth — Which Nation Outlasts Everyone?",
+    "titles": [
+      "We Stopped Every Cargo Ship on Earth — Which Nation Outlasts Everyone?",
+      "What Happens When Every Cargo Ship Stops?",
+      "The Nation That Could Survive a Trade Collapse"
+    ],
+    "thumbs": {
+      "A": "state/v30_ab/FaG3AWPvJrs/thumb_A.jpg",
+      "B": "state/v30_ab/FaG3AWPvJrs/thumb_B_v31.jpg",
+      "C": "state/v30_ab/FaG3AWPvJrs/thumb_C_v31.jpg"
+    },
+    "locked_v40": false,
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "variant_started_utc": "2026-11-30T15:13:54Z",
+    "variant_start_views": 0,
+    "ab_results": {},
+    "active_variant": 0,
+    "debate_comment_posted": true,
+    "swap_history": []
   }
 }
