@@ -284,10 +284,10 @@ def render_thumbnail_16x9(sim: dict, out_jpg: str, photos=None) -> str:
 def render_short_thumbnail_9x16(sim: dict, out_jpg: str, photos=None) -> str:
     """
     Renders a jaw-dropping 1080x1920 Satellite Cinema Cover AND returns the PIL RGBA image
-    (also baked cleanly into Frame 0..0.45s so TikTok thumbnailOffset=100ms, FB Reels, & YT Shorts
-    ALL display this exact viral miniature!).
+    (also baked cleanly into Frame 0.00..0.60s so TikTok thumbnailOffset=100ms captures
+    this exact designed miniature).
     """
-    img = _build_short_cover_rgba(sim, photos=photos)
+    img = _build_behance_editorial_short_cover_rgba(sim)
     os.makedirs(os.path.dirname(os.path.abspath(out_jpg)), exist_ok=True)
     img.convert("RGB").save(out_jpg, "JPEG", quality=93, optimize=True)
     return out_jpg
@@ -406,6 +406,149 @@ def _build_short_cover_rgba(sim: dict, photos=None) -> Image.Image:
     return canvas
 
 
+def _fit_editorial_font(draw: ImageDraw.ImageDraw, text: str, max_width: int,
+                        start_size: int, min_size: int = 28, font_path: str = FONT_BLACK):
+    """Fit one clean editorial line without condensed overflow."""
+    size = int(start_size)
+    while size > min_size:
+        font = get_font(font_path, size)
+        if draw.textlength(text, font=font) <= max_width:
+            return font
+        size -= 2
+    return get_font(font_path, min_size)
+
+
+def _build_behance_editorial_short_cover_rgba(sim: dict) -> Image.Image:
+    """Original 9:16 editorial map cover inspired by Behance layout principles.
+
+    The design borrows broad principles only—modular grid, assertive typography,
+    restrained palette, generous whitespace, and data-led hierarchy—without
+    copying any individual Behance project. It is also baked into the opening
+    video frames so TikTok's thumbnail offset captures this exact cover.
+    """
+    W, H = 1080, 1920
+    sc = sim["scenario"]
+    atlas = get_satellite_atlas(sc.get("arena", "world"))
+    c_alive, c_danger, c_win = _pick_neon_palette(sc)
+    ink = (12, 17, 25, 255)
+    paper = (244, 239, 226, 255)
+    paper_dim = (217, 212, 201, 255)
+    signal = (236, 54, 48, 255)
+    yellow = (255, 211, 52, 255)
+    cyan = (74, 218, 235, 255)
+
+    canvas = Image.new("RGBA", (W, H), ink)
+    draw = ImageDraw.Draw(canvas)
+
+    # Quiet Swiss/editorial construction grid.
+    for x in (56, 184, 540, 896, 1024):
+        draw.line((x, 40, x, 1840), fill=(255, 255, 255, 22), width=2)
+    for y in (52, 138, 470, 500, 1398, 1430, 1758, 1840):
+        draw.line((40, y, 1040, y), fill=(255, 255, 255, 22), width=2)
+
+    # Masthead: one strong signal block, restrained metadata, no sticker clutter.
+    draw.rectangle((56, 58, 82, 118), fill=signal)
+    f_brand = get_font(FONT_BLACK, 36)
+    draw.text((102, 88), "LAST MAP STANDING", font=f_brand, fill=paper, anchor="lm")
+    f_meta = get_font(FONT_MONO, 22)
+    draw.text((1024, 76), "GEO–DATA / 9:16", font=f_meta, fill=paper_dim, anchor="ra")
+    draw.text((1024, 108), "CASE STUDY  001", font=f_meta, fill=cyan, anchor="ra")
+
+    # Oversized editorial headline with a short supporting rule.
+    lines = _split_thumb_lines(sc)[:2]
+    if not lines:
+        lines = ["ONLY ONE", "SURVIVES"]
+    y = 166
+    for idx, line in enumerate(lines):
+        line = line.upper().strip()
+        font = _fit_editorial_font(draw, line, 968, 112 if idx == 0 else 104, 58)
+        color = paper if idx == 0 else yellow
+        draw.text((56, y), line, font=font, fill=color, anchor="la")
+        bb = draw.textbbox((56, y), line, font=font, anchor="la")
+        y = bb[3] + 12
+    draw.rectangle((56, 432, 292, 440), fill=signal)
+    f_sub = get_font(FONT_MONO, 23)
+    draw.text((314, 436), "60+ SECOND GEOGRAPHIC SIMULATION", font=f_sub, fill=paper_dim, anchor="lm")
+
+    # Hero map presented as a disciplined framed data plate.
+    map_x, map_y, map_w, map_h = 56, 500, 968, 880
+    alive, elim, flash, _, _ = _compute_states_at_progress(sim, 0.78)
+    win_name = sim["winner"]["name"]
+    runner_name = sim["runner_up"]["name"]
+    danger = set(e["name"] for e in (sim.get("first_out") or [])[:10]) | flash | {runner_name}
+    danger.discard(win_name)
+    fc_lon, fc_lat = atlas.cfg["default_center"]
+    center_px = atlas.lonlat_to_px(fc_lon, fc_lat)
+    win_ent = atlas.entities.get(win_name)
+    if win_ent:
+        wx, wy = win_ent["centroid_px"]
+        focus_px = (wx * 0.48 + center_px[0] * 0.52, wy * 0.48 + center_px[1] * 0.52)
+    else:
+        focus_px = center_px
+    frame_bgr, M, _ = render_satellite_map_layer(
+        atlas, map_w, map_h, focus_px, zoom=1.04,
+        alive_set=alive, eliminated_set=elim, flashing_set=danger,
+        winner_name=win_name,
+        highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
+        mechanic=sc.get("mechanic", "collapse"), mech_prog=0.60, scenario=sc, vignette=True,
+    )
+    map_img = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).convert("RGBA")
+    # Slightly unify the map with the editorial palette while preserving data colors.
+    map_tint = Image.new("RGBA", (map_w, map_h), (5, 12, 22, 34))
+    map_img.alpha_composite(map_tint)
+    canvas.alpha_composite(map_img, (map_x, map_y))
+    draw.rectangle((map_x, map_y, map_x + map_w, map_y + map_h), outline=paper, width=5)
+
+    draw.rectangle((map_x + 24, map_y + 24, map_x + 246, map_y + 72), fill=signal)
+    f_label = get_font(FONT_BLACK, 24)
+    draw.text((map_x + 135, map_y + 48), "LIVE SCENARIO", font=f_label, fill=(255, 255, 255, 255), anchor="mm")
+    draw.text((map_x + map_w - 24, map_y + 48), "DATA / NOT A PREDICTION", font=f_meta,
+              fill=paper, stroke_width=3, stroke_fill=(8, 12, 20, 230), anchor="rm")
+
+    # Minimal survivor target annotation, integrated into the data plate.
+    if win_ent:
+        tx, ty = project_pt(win_ent["centroid_px"], M)
+        tx = int(max(52, min(map_w - 52, tx))) + map_x
+        ty = int(max(100, min(map_h - 80, ty))) + map_y
+        draw.ellipse((tx - 22, ty - 22, tx + 22, ty + 22), outline=yellow, width=7)
+        draw.ellipse((tx - 5, ty - 5, tx + 5, ty + 5), fill=yellow)
+        side = -1 if tx > W * 0.57 else 1
+        lx = tx + side * 210
+        ly = max(map_y + 120, min(map_y + map_h - 110, ty - 86))
+        draw.line((tx + side * 26, ty, lx, ly), fill=yellow, width=5)
+        tag_w = 248
+        x0 = lx - tag_w if side < 0 else lx
+        x0 = max(map_x + 18, min(map_x + map_w - tag_w - 18, x0))
+        draw.rectangle((x0, ly - 28, x0 + tag_w, ly + 34), fill=(11, 17, 26, 232), outline=yellow, width=3)
+        draw.text((x0 + tag_w // 2, ly + 3), "FINAL POSITION?", font=f_label, fill=yellow, anchor="mm")
+
+    # Oversized, clean outcome module in the TikTok-safe lower third.
+    panel = (56, 1430, 1024, 1758)
+    draw.rectangle(panel, fill=paper)
+    draw.rectangle((56, 1430, 72, 1758), fill=signal)
+    draw.text((104, 1480), "SURVIVAL INDEX", font=f_meta, fill=(64, 68, 73, 255), anchor="la")
+    total = int(sim.get("total") or len(sim.get("entities") or []) or 1)
+    f_big = get_font(FONT_BLACK, 126)
+    draw.text((104, 1602), f"1 / {total}", font=f_big, fill=(12, 17, 25, 255), anchor="lm")
+    f_out = get_font(FONT_BLACK, 40)
+    draw.text((104, 1703), "ONLY ONE REGION SURVIVES", font=f_out, fill=signal, anchor="lm")
+
+    # Right-side data key keeps the cover informative without revealing the winner.
+    key_x = 690
+    draw.text((key_x, 1480), "READING THE MAP", font=f_meta, fill=(64, 68, 73, 255), anchor="la")
+    keys = [(signal, "ELIMINATED"), (yellow, "FINAL TARGET"), (cyan, "ACTIVE DATA")]
+    for i, (color, label) in enumerate(keys):
+        yy = 1546 + i * 57
+        draw.rectangle((key_x, yy - 11, key_x + 28, yy + 17), fill=color)
+        draw.text((key_x + 48, yy + 4), label, font=f_meta, fill=(24, 29, 35, 255), anchor="lm")
+
+    # Footer states the +60-second format; all essential content remains above TikTok UI.
+    draw.text((56, 1804), "WATCH THE MAP COLLAPSE", font=get_font(FONT_BLACK, 31), fill=paper, anchor="lm")
+    draw.rectangle((787, 1772, 1024, 1834), fill=signal)
+    draw.text((905, 1803), "FORMAT  60+ SEC", font=get_font(FONT_BLACK, 25), fill=(255, 255, 255, 255), anchor="mm")
+    return canvas
+
+
 # =====================================================================
 # 3) FACEBOOK 3-SLIDE SATELLITE PHOTO CAROUSEL (1080x1080)
 # =====================================================================
@@ -506,8 +649,9 @@ def render_short_9x16(
     for i, ph in enumerate(photos):
         polaroids.append(make_polaroid_card(ph, target_w=340, angle_deg=angles[i % len(angles)], label=labels[i % len(labels)]))
 
-    # Pre-build exact Viral Cover Poster for Frame 0.00s -> 0.45s (locks TikTok/Reels/Shorts miniature!)
-    hook_poster_rgba = _build_short_cover_rgba(sim, photos=photos[:1])
+    # Pre-build the exact Behance-inspired editorial cover for Frame 0.00s -> 0.60s.
+    # Buffer captures it at thumbnailOffset=100ms, so TikTok displays the same designed miniature.
+    hook_poster_rgba = _build_behance_editorial_short_cover_rgba(sim)
     hook_poster_bgr = cv2.cvtColor(np.array(hook_poster_rgba.convert("RGB")), cv2.COLOR_RGB2BGR)
 
     # Key focal GPS waypoints for smooth cinematic camera flight!
@@ -544,7 +688,7 @@ def render_short_9x16(
         return cam_keys[-1][1], cam_keys[-1][2]
 
     # Timeline milestones
-    t_hook_end = 0.45
+    t_hook_end = 0.60
     t_broll_start = total_dur * 0.34 if photos else -99.0
     t_broll_end = t_broll_start + 2.25 if photos else -99.0
     t_broll2_start = total_dur * 0.66 if len(photos) >= 2 else -99.0
@@ -576,7 +720,7 @@ def render_short_9x16(
             t = fidx / float(fps)
             u = min(1.0, t / max(0.1, total_dur))
 
-            # --- PHASE 0: INSTANT-HOOK VIRAL SATELLITE COVER (0.00s -> 0.45s) ---
+            # --- PHASE 0: EDITORIAL COVER HOLD (0.00s -> 0.60s) ---
             # Guarantees TikTok (thumbnailOffset=100ms), FB Reels, & YT Shorts lock the viral miniature!
             if t < t_hook_end:
                 hu = t / t_hook_end

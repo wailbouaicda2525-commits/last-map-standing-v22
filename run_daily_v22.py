@@ -555,6 +555,12 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
         cta_label="NEXT MAP TOMORROW  •  FOLLOW",
     )
     print(f"{tag} Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
+    actual_duration = get_audio_duration(out_mp4)
+    if actual_duration <= 60.0:
+        raise RuntimeError(
+            f"{tag} TikTok +60s QA failed: rendered duration is {actual_duration:.2f}s"
+        )
+    print(f"{tag} TikTok +60s QA PASS: rendered duration={actual_duration:.2f}s", flush=True)
 
     # Write convenient Copy-Paste Caption into GitHub Actions Step Summary when running in CI
     gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
