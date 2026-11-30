@@ -1,9 +1,8 @@
-name: Last Map Standing — YouTube Daily Long-Form Lane
+name: Last Map Standing — YouTube Long-Form Daily (No Shorts)
 
 on:
   # cron-job.org is the only automatic trigger authority.
-  # Permanent owner policy: exactly one long-form YouTube video/day.
-  # The separate social workflow also cross-posts three owner-approved Shorts/day.
+  # Permanent owner policy: exactly one long-form YouTube video/day; zero YouTube Shorts.
   workflow_dispatch:
     inputs:
       external_cron:
@@ -60,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Enforce the dedicated daily long-form lane
+      - name: Enforce owner long-form-only YouTube policy
         id: policy
         shell: python3 {0}
         env:
@@ -97,7 +96,7 @@ jobs:
           else:
               phase = 'HOLD — manual live dispatch requires owner Publish Now confirmation'
 
-          print(f'[LMS YOUTUBE DAILY LONG-FORM LANE] {now:%Y-%m-%d %H:%M UTC} | {phase} -> run={run_now}')
+          print(f'[LMS YOUTUBE LONG-FORM ONLY] {now:%Y-%m-%d %H:%M UTC} | {phase} -> run={run_now}')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write(f"run={str(run_now).lower()}\n")
               out.write(f"immediate={str(immediate).lower()}\n")
@@ -106,7 +105,7 @@ jobs:
               summary.write('### Last Map Standing — YouTube policy\n')
               summary.write(f'- **Phase:** `{phase}`\n- **Run:** `{str(run_now).lower()}`\n')
               summary.write('- **Daily target:** `1 long-form video`\n')
-              summary.write('- **Social Shorts:** `handled only by the approved three-platform workflow`\n- **Duration:** `indefinite`\n')
+              summary.write('- **YouTube Shorts:** `permanently blocked`\n- **Duration:** `indefinite`\n')
 
       - name: Organic daily start variation (120s-660s)
         if: steps.policy.outputs.run == 'true' && github.event.inputs.dry_run != 'true' && steps.policy.outputs.immediate != 'true'

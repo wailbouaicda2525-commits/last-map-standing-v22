@@ -119,8 +119,7 @@ def pick_us_prime_publish_at(channel_key: str, now_utc=None):
 
 
 def upload_video_to_youtube(mp4_path, title, description, tags, privacy="public", thumbnail_path=None, category_id="27", wait_for_processing=False, publish_at=None):
-    # LMS keeps its daily YouTube long-form. Shorts are allowed only inside the
-    # owner-approved three-platform social cross-post, never from legacy workflows.
+    # Permanent Last Map Standing policy: YouTube accepts long-form only, never Shorts.
     if os.environ.get("LMS_YOUTUBE_LONGFORM_ONLY", "true").strip().lower() in ("1", "true", "yes", "on"):
         short_markers = (
             "#shorts" in str(title or "").lower()
@@ -128,13 +127,8 @@ def upload_video_to_youtube(mp4_path, title, description, tags, privacy="public"
             or "short" in os.path.basename(str(mp4_path)).lower()
             or bool(wait_for_processing)
         )
-        social_short_allowed = (
-            os.environ.get("LMS_SOCIAL_YOUTUBE_SHORTS_ENABLED", "0").strip().lower() in {"1", "true", "yes", "on"}
-            and os.environ.get("LMS_SOCIAL_YOUTUBE_APPROVAL_TOKEN", "").strip()
-            == "OWNER-APPROVED-LMS-THREE-PLATFORM-SHORTS-2026-12-01"
-        )
-        if short_markers and not social_short_allowed:
-            raise RuntimeError("[LMS YOUTUBE POLICY] Shorts are allowed only in the approved three-platform social workflow")
+        if short_markers:
+            raise RuntimeError("[LMS YOUTUBE LONG-FORM ONLY] YouTube Shorts upload blocked permanently")
     # Date floor plus explicit owner SUPERNOVA lock. Both must pass.
     assert_upload_allowed()
     assert_publish_unlocked("YouTube video upload")

@@ -630,7 +630,6 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
         return out_mp4, None
 
     social_crosspost = os.environ.get("SOCIAL_CROSSPOST_FACEBOOK", "0").strip().lower() in {"1", "true", "yes", "on"}
-    youtube_crosspost = os.environ.get("SOCIAL_CROSSPOST_YOUTUBE", "0").strip().lower() in {"1", "true", "yes", "on"}
     if social_crosspost and not _facebook_reels_warmup_slot_available(False):
         raise RuntimeError("[SOCIAL SLOT GUARD] Facebook slot is already used; TikTok cross-post was not attempted")
 
@@ -686,54 +685,6 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
             json.dump(receipt, fh, indent=2, ensure_ascii=False)
         print(f"[LMS SOCIAL CROSS-POST LIVE] TikTok={pub_id} Facebook={fb_vid}", flush=True)
 
-    yt_short_id = None
-    if youtube_crosspost:
-        if not pub_id:
-            raise RuntimeError("[SOCIAL CROSS-POST] TikTok was not accepted; YouTube publication is blocked")
-        short_title = str(sc.get("title_short") or sc.get("title_long") or "Last Map Standing")
-        if "#shorts" not in short_title.lower():
-            short_title = f"{short_title} #Shorts"
-        short_desc = f"{caption}\n\n{cfg.get('short_hashtags', '#Shorts #LastMapStanding')}"
-        yt_short_id = upload_video_to_youtube(
-            out_mp4,
-            title=short_title,
-            description=short_desc,
-            tags=list(cfg.get("default_tags") or []) + ["shorts", "youtube shorts"],
-            privacy="public",
-            thumbnail_path=cover_jpg,
-            category_id=cfg.get("category_id", "27"),
-            wait_for_processing=True,
-            publish_at=None,
-        )
-        receipt_path = os.path.join(BASE_DIR, "state", "social_release_receipt.json")
-        receipt = json.load(open(receipt_path, encoding="utf-8")) if os.path.exists(receipt_path) else {
-            "brand": "Last Map Standing",
-            "scenario_id": sc["id"],
-            "tiktok_post_id": str(pub_id),
-            "miniature_sha256": miniature_sha256,
-            "miniature_unique": True,
-        }
-        receipt["youtube_short_id"] = str(yt_short_id)
-        receipt["youtube_url"] = f"https://www.youtube.com/shorts/{yt_short_id}"
-        receipt["crossposted_same_asset"] = True
-        receipt["system"] = "LMS unified YouTube + Facebook + TikTok social episode"
-        with open(receipt_path, "w", encoding="utf-8") as fh:
-            json.dump(receipt, fh, indent=2, ensure_ascii=False)
-        hist_path = os.path.join(BASE_DIR, "published_history.json")
-        hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
-        for item in reversed(hist.get("tiktok_warmup", [])):
-            if str(item.get("post_id") or "") == str(pub_id):
-                item["youtube_short_id"] = str(yt_short_id)
-                item["facebook_reel_id"] = str(fb_vid or "")
-                item["miniature_sha256"] = miniature_sha256
-                item["crossposted_same_asset"] = True
-                break
-        with open(hist_path, "w", encoding="utf-8") as fh:
-            json.dump(hist, fh, indent=2)
-        print(
-            f"[LMS THREE-PLATFORM LIVE] YouTube={yt_short_id} Facebook={fb_vid} TikTok={pub_id}",
-            flush=True,
-        )
     return out_mp4, pub_id
 
 
