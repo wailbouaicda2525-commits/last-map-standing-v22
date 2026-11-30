@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Upsert cron-job.org daily triggers for the two TikTok GitHub workflows.
+
+Secrets are read only from GitHub Actions and are never printed or persisted.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import time
+from pathlib import Path
+
+import requests
+
+CRON_API = "https://api.cron-job.org"
+GITHUB_API = "https://api.github.com"
+OWNER = "wailbouaicda2525-commits"
+
+JOBS = [
+    {
+        "title": "Arena • LMS TikTok Daily GitHub Trigger",
+        "repo": "last-map-standing-v22",
+        "workflow": "tiktok_autopilot.yml",
+        "hour": 6,
+        "minute": 11,
+        "inputs": {"external_cron": "true", "count": "auto", "publish_now": "false"},
+    },
+    {
+        "title": "Arena • BTC V41 Character TikTok Daily GitHub Trigger",
+        "repo": "behind-the-curtain-v15",
+        "workflow": "v41_napoleon_character_tiktok_60s.yml",
+        "hour": 7,
+        "minute": 17,
+        "inputs": {"external_cron": "true", "publish_now": "false"},
+    },
+]
+
+
+def require(name: str) -> str:
+    value = os.environ.get(name, "").strip()
+    if not value:
+        raise RuntimeError(f"{name} is not configured")
+    return value
+
+
+def check(resp: requests.Response, label: str) -> dict:
+    try:
+        body = resp.json() if resp.content else {}
+    except Exception:
+        body = {"raw": resp.text[:300]}
+    if resp.status_code >= 400:
+        raise RuntimeError(f"{label} failed ({resp.status_code}): {body}")
+    return body
+
+
+def target_url(spec: dict) -> str:
+    return f"{GITHUB_API}/repos/{OWNER}/{spec['repo']}/actions/workflows/{spec['workflow']}/dispatches"
+
+
+def cron_payload(spec: dict, github_pat: str) -> dict:
+    body = json.dumps({"ref": "main", "inputs": spec["inputs"]}, separators=(",", ":"))
+    return {
+        "job": {
+            "enabled": True,
+            "title": spec["title"],
+            "url": target_url(spec),
+            "saveResponses": True,
+            "requestTimeout": 60,
+            "redirectSuccess": False,
+            "requestMethod": 1,
+            "schedule": {
+                "timezone": "UTC",
+                "expiresAt": 0,
+                "hours": [spec["hour"]],
+                "mdays": [-1],
+                "minutes": [spec["minute"]],
+                "months": [-1],
+                "wdays": [-1],
+            },
+            "notification": {
+                "onFailure": True,
+                "onFailureCount": 1,
+                "onSuccess": False,
+                "onDisable": True,
+                "onSslCertExpiry": False,
+            },
+            "extendedData": {
+                "headers": {
+                    "Accept": "application/vnd.github+json",
+                    "Authorization": f"Bearer {github_pat}",
+                    "Content-Type": "application/json",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                },
+                "body": body,
+            },
+        }
+    }
+
+
+def verify_github_routes(github_pat: str) -> None:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {github_pat}",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    for spec in JOBS:
+        url = f"{GITHUB_API}/repos/{OWNER}/{spec['repo']}/actions/workflows/{spec['workflow']}"
+        data = check(requests.get(url, headers=headers, timeout=30), f"GitHub workflow route {spec['repo']}")
+        if str(data.get("state") or "").lower() != "active":
+            raise RuntimeError(f"GitHub workflow is not active: {spec['repo']}/{spec['workflow']}")
+
+
+def main() -> int:
+    cron_key = require("CRONJOB_API_KEY")
+    github_pat = require("GH_MONITOR_PAT")
+    verify_github_routes(github_pat)
+
+    headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
+    listing = check(requests.get(f"{CRON_API}/jobs", headers=headers, timeout=30), "cron-job.org list")
+    current = list(listing.get("jobs") or [])
+    receipt_jobs = []
+
+    for spec in JOBS:
+        url = target_url(spec)
+        matches = [job for job in current if str(job.get("url") or "").rstrip("/") == url.rstrip("/")]
+        payload = cron_payload(spec, github_pat)
+        if matches:
+            primary = sorted(matches, key=lambda row: (not bool(row.get("enabled")), int(row.get("jobId") or 0)))[0]
+            job_id = int(primary["jobId"])
+            check(requests.patch(f"{CRON_API}/jobs/{job_id}", headers=headers, json=payload, timeout=30), f"update {spec['title']}")
+            action = "updated"
+            for duplicate in matches[1:]:
+                duplicate_id = int(duplicate["jobId"])
+                check(
+                    requests.patch(
+                        f"{CRON_API}/jobs/{duplicate_id}", headers=headers,
+                        json={"job": {"enabled": False, "title": f"DISABLED DUPLICATE • {spec['title']}"}}, timeout=30,
+                    ),
+                    f"disable duplicate {duplicate_id}",
+                )
+                time.sleep(0.25)
+        else:
+            created = check(requests.put(f"{CRON_API}/jobs", headers=headers, json=payload, timeout=30), f"create {spec['title']}")
+            job_id = int(created.get("jobId") or created.get("id") or 0)
+            if not job_id:
+                # Re-list below and resolve by exact dispatch URL.
+                action = "created"
+            else:
+                action = "created"
+        time.sleep(0.3)
+
+        refreshed = check(requests.get(f"{CRON_API}/jobs", headers=headers, timeout=30), "cron-job.org verify list")
+        exact = [job for job in refreshed.get("jobs") or [] if str(job.get("url") or "").rstrip("/") == url.rstrip("/") and job.get("enabled")]
+        if len(exact) != 1:
+            raise RuntimeError(f"Expected exactly one enabled cron job for {spec['repo']}, found {len(exact)}")
+        verified = exact[0]
+        job_id = int(verified["jobId"])
+        receipt_jobs.append({
+            "job_id": job_id,
+            "action": action,
+            "title": spec["title"],
+            "repository": spec["repo"],
+            "workflow": spec["workflow"],
+            "enabled": bool(verified.get("enabled")),
+            "schedule_utc": f"{spec['hour']:02d}:{spec['minute']:02d}",
+            "next_execution": verified.get("nextExecution"),
+            "notifications_on_failure": True,
+        })
+        current = list(refreshed.get("jobs") or [])
+
+    receipt = {
+        "synced_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "provider": "cron-job.org",
+        "github_trigger_mode": "workflow_dispatch",
+        "jobs": receipt_jobs,
+        "secrets_persisted_in_receipt": False,
+    }
+    out = Path("state/cronjob_org_tiktok_sync_receipt.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(receipt, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
