@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from satellite_engine_v23 import compute_camera_matrix, get_satellite_atlas
+from renderer_v23_geocine import _longform_hybrid_overview_reason
 
 
 class MobileMapFramingTests(unittest.TestCase):
@@ -54,6 +55,17 @@ class MobileMapFramingTests(unittest.TestCase):
         self.assertAlmostEqual(scale, expected, places=7)
         self.assertAlmostEqual(matrix[0, 0], expected, places=7)
         self.assertAlmostEqual(matrix[1, 1], expected, places=7)
+
+
+class LongformHybridCameraTests(unittest.TestCase):
+    def test_hybrid_overview_beats_are_short_and_explicit(self):
+        map_act = {"act_id": 2, "start": 100.0, "end": 160.0, "dur": 60.0, "scene_type": "map"}
+        final_act = {"act_id": 5, "start": 200.0, "end": 300.0, "dur": 100.0, "scene_type": "vs_and_winner"}
+        self.assertEqual(_longform_hybrid_overview_reason(2.0, 300.0, map_act), "OPENING OVERVIEW")
+        self.assertEqual(_longform_hybrid_overview_reason(101.0, 300.0, map_act), "CHAPTER MAP RESET")
+        self.assertEqual(_longform_hybrid_overview_reason(110.0, 300.0, map_act), "")
+        self.assertEqual(_longform_hybrid_overview_reason(253.0, 300.0, final_act), "FINALISTS OVERVIEW")
+        self.assertEqual(_longform_hybrid_overview_reason(294.0, 300.0, final_act), "FINAL MAP RECAP")
 
 
 if __name__ == "__main__":

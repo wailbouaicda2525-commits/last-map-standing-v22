@@ -846,8 +846,30 @@ def render_short_9x16(
 
 
 # =====================================================================
-# 5) V23 FULL-BLEED GEO-CINEMA SATELLITE 16:9 LONG-FORM RENDERER (1920x1080)
+# 5) V23 HYBRID GEO-CINEMA SATELLITE 16:9 LONG-FORM RENDERER (1920x1080)
 # =====================================================================
+def _longform_hybrid_overview_reason(t: float, total_dur: float, act: dict) -> str:
+    """Return the short overview beat active at ``t``; otherwise an empty string.
+
+    The complete arena is shown only at orientation beats. The rest of the
+    long-form retains its original cinematic camera flight and detail zooms.
+    """
+    if t < min(6.0, total_dur):
+        return "OPENING OVERVIEW"
+    if total_dur >= 16.0 and t >= total_dur - 8.0:
+        return "FINAL MAP RECAP"
+    act_start = float(act.get("start") or 0.0)
+    act_dur = max(0.1, float(act.get("dur") or (float(act.get("end") or act_start) - act_start)))
+    act_elapsed = t - act_start
+    if int(act.get("act_id") or 0) > 0 and 0.0 <= act_elapsed < 2.2:
+        return "CHAPTER MAP RESET"
+    if str(act.get("scene_type") or "") == "vs_and_winner":
+        reveal_t = act_start + act_dur * 0.56
+        if reveal_t - 4.0 <= t < reveal_t:
+            return "FINALISTS OVERVIEW"
+    return ""
+
+
 def render_longform_16x9(
     sim: dict,
     act_spans: list,
@@ -928,9 +950,11 @@ def render_longform_16x9(
                     break
             st = cur_act.get("scene_type", "map")
             act_u = min(1.0, max(0.0, (t - cur_act["start"]) / max(0.1, cur_act["dur"])))
+            overview_reason = _longform_hybrid_overview_reason(t, total_dur, cur_act)
+            is_overview = bool(overview_reason)
 
             # V41: Three bespoke 8K FLUX.1 real-world disaster cutaways across Acts 1, 2, and 3!
-            if photos and cur_act["act_id"] in (1, 2, 3) and 0.36 <= act_u <= 0.56:
+            if not is_overview and photos and cur_act["act_id"] in (1, 2, 3) and 0.36 <= act_u <= 0.56:
                 _p_idx = min(len(photos) - 1, cur_act["act_id"] - 1)
                 bu = (act_u - 0.36) / 0.20
                 br = render_broll_cutaway_frame(photos[_p_idx], W, H, bu, ticker_label=f"ON THE GROUND  •  {cur_act['label']}")
@@ -942,17 +966,25 @@ def render_longform_16x9(
             sim_prog = 1.0 if is_winner_phase else min(0.98, u * 1.08)
             alive, elim, flash, n_alive, day_num = _compute_states_at_progress(sim, sim_prog)
 
-            # Smooth camera flight across acts
-            if is_winner_phase:
+            # Hybrid camera: short complete-map orientation beats plus the
+            # original cinematic detail flight for the body of every chapter.
+            if is_overview:
+                focus_px, zoom = (atlas.W * 0.5, atlas.H * 0.5), 1.0
+                camera_fit, camera_margin = "contain", 36
+            elif is_winner_phase:
                 focus_px, zoom = win_px, base_z * (1.72 + 0.18 * act_u)
+                camera_fit, camera_margin = "cover", 0
             elif cur_act["act_id"] == 1:
                 focus_px = (home_px[0] + (f1_px[0] - home_px[0]) * act_u, home_px[1] + (f1_px[1] - home_px[1]) * act_u)
                 zoom = base_z * (1.08 + 0.28 * act_u)
+                camera_fit, camera_margin = "cover", 0
             elif cur_act["act_id"] == 4:
                 focus_px = (home_px[0] + (ru_px[0] - home_px[0]) * act_u, home_px[1] + (ru_px[1] - home_px[1]) * act_u)
                 zoom = base_z * (1.18 + 0.25 * act_u)
+                camera_fit, camera_margin = "cover", 0
             else:
                 focus_px, zoom = home_px, base_z * (1.02 + 0.08 * math.sin(u * math.pi))
+                camera_fit, camera_margin = "cover", 0
 
             frame_bgr, M, _ = render_satellite_map_layer(
                 atlas, W, H, focus_px, zoom,
@@ -960,12 +992,13 @@ def render_longform_16x9(
                 winner_name=win_name if is_winner_phase else "",
                 highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
                 mechanic=sc.get("mechanic", "collapse"), mech_prog=sim_prog, scenario=sc, vignette=True,
+                fit_mode=camera_fit, safe_margin_px=camera_margin,
             )
             canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
             d = ImageDraw.Draw(canvas, "RGBA")
 
-            # Animated dashed real city routes
-            if key_cities:
+            # Animated routes belong to detail shots; overview beats stay clean.
+            if key_cities and not is_overview:
                 scr_c = [(nm, *project_pt((px, py), M)) for nm, px, py in key_cities]
                 scr_c = [(nm, sx, sy) for nm, sx, sy in scr_c if 80 <= sx <= W - 360 and 120 <= sy <= H - 140]
                 if scr_c:
@@ -976,6 +1009,12 @@ def render_longform_16x9(
             d.rectangle((36, 30, 42, 76), fill=(246, 191, 58, 255))
             d.text((58, 53), "SUPERNOVA  •  SATELLITE / PUBLIC DATA", font=f_side, fill=(238, 243, 247, 240), anchor="lm")
             d.text((42, 104), cur_act["label"][:42], font=f_act, fill=(246, 191, 58, 225), anchor="lm")
+            if is_overview:
+                ov_txt = f"FULL ARENA  •  {overview_reason}"
+                ov_w = int(d.textlength(ov_txt, font=f_act)) + 58
+                d.rounded_rectangle((W // 2 - ov_w // 2, 34, W // 2 + ov_w // 2, 92), radius=28,
+                                    fill=(7, 13, 23, 224), outline=(0, 212, 255, 255), width=3)
+                d.text((W // 2, 63), ov_txt, font=f_act, fill=(255, 255, 255, 255), anchor="mm")
 
             hud_txt = f"DAY {day_num}  •  {n_alive} / {sim['total']} LEFT"
             hb = d.textbbox((0, 0), hud_txt, font=f_hud)
@@ -984,8 +1023,8 @@ def render_longform_16x9(
                                 outline=(255, 212, 18, 255) if is_winner_phase else (235, 52, 68, 255), width=3)
             d.text((W - 36 - hw // 2, 61), hud_txt, font=f_hud, fill=(255, 255, 255, 255), anchor="mm")
 
-            # Sleek Right-Side Translucent Top-5 Survivors Live Tracker (during map acts)
-            if st == "map" and not is_winner_phase:
+            # Sleek tracker appears only during detail shots, never over a full-map reset.
+            if st == "map" and not is_winner_phase and not is_overview:
                 d.rounded_rectangle((W - 320, 120, W - 36, 405), radius=22, fill=(10, 15, 28, 195), outline=(56, 189, 248, 180), width=2)
                 d.text((W - 178, 150), "TOP SURVIVORS", font=f_act, fill=(255, 224, 27, 255), anchor="mm")
                 for ti, te in enumerate((sim.get("top5") or [])[:5]):
@@ -999,12 +1038,12 @@ def render_longform_16x9(
                     pol = polaroids[cur_act["act_id"] % len(polaroids)]
                     canvas.paste(pol, (40, H - pol.height - 135), pol)
 
-            # Chart overlays (Act III & Act IV)
-            if st == "chart1":
+            # Data panels pause during overview beats so the complete map remains readable.
+            if st == "chart1" and not is_overview:
                 draw_glass_chart(d, sim["chart1"], (W - 960) // 2, 190, 960, 580, min(1.0, act_u * 2.5))
-            elif st == "map_and_chart2" and act_u >= 0.40:
+            elif st == "map_and_chart2" and act_u >= 0.40 and not is_overview:
                 draw_glass_chart(d, sim["chart2"], (W - 960) // 2, 190, 960, 580, min(1.0, (act_u - 0.40) * 3.0))
-            elif st == "vs_and_winner" and not is_winner_phase:
+            elif st == "vs_and_winner" and not is_winner_phase and not is_overview:
                 # Glassmorphic Final 2 VS comparison panel
                 vu = min(1.0, act_u * 3.0)
                 vx0, vy0, vw, vh = (W - 1040) // 2, 190, 1040, 590
