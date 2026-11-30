@@ -1,17 +1,30 @@
 {
-  "synced_at_utc": "2026-11-30T13:39:10.075360+00:00",
+  "synced_at_utc": "2026-11-30T13:46:05.455686+00:00",
   "provider": "cron-job.org",
   "repository": "wailbouaicda2525-commits/blockville-3d-autopilot",
-  "policy": "Exactly 2 YouTube Shorts/day indefinitely; no long-form publishing",
-  "shorts_job": {
+  "policy": "YouTube: 2 Shorts/day; Facebook: 2 Reels/day; 8h separation on both; indefinite; no long-form",
+  "youtube_shorts_job": {
     "job_id": 8962968,
     "action": "updated",
-    "title": "Arena • Watch Block Ville YouTube Shorts — Permanent 2/Day",
+    "title": "Arena • Watch Block Ville YouTube Shorts — Permanent 2/Day, 8h Gap",
     "workflow": "blockville_youtube_autopilot.yml",
     "enabled": true,
-    "schedule_utc": "14:17",
-    "dispatch_count": 2,
+    "schedule_utc": "14:17 daily trigger; publishAt slots remain 8h apart",
+    "daily_count": 2,
+    "separation_hours": 8,
     "next_execution": 1796048220,
+    "notifications_on_failure": true
+  },
+  "facebook_reels_job": {
+    "job_id": 8977331,
+    "action": "created",
+    "title": "Arena • Watch Block Ville Facebook Reels — Permanent 2/Day, 8h Gap",
+    "workflow": "blockville_fb_reels_warmup.yml",
+    "enabled": true,
+    "schedule_utc": "15:05 and 23:05",
+    "daily_count": 2,
+    "separation_hours": 8,
+    "next_execution": 1796051100,
     "notifications_on_failure": true
   },
   "disabled_longform_jobs": [
