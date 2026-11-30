@@ -1,13 +1,13 @@
 """
-renderer_v23_geocine.py — Last Map Standing V23 GEO-CINEMA SATELLITE EDITION.
-Drop-in upgrade for renderer_v22_saul_bass.py featuring:
-  - @geomapstories-grade full-bleed Esri Satellite Earth + multi-pass Neon Bloom glow
-  - Animated white dashed curved city routes + pulsing GPS pins + 3D city labels
-  - Tilted real documentary Polaroid photo cards + 2.4s full-screen B-Roll cutaway (Pixabay / Wikimedia $0/mo)
-  - High-CTR Satellite Miniatures for ALL 3 PLATFORMS:
-      * YouTube Long-Form (1280x720 16:9) & Facebook Long-Form Video (1280x720 16:9)
-      * TikTok Cover + Frame-0 Hook Lock (1080x1920 9:16), YouTube Shorts (9:16), Facebook Reels (9:16)
-      * Facebook 3-Slide Satellite Photo Carousel (1080x1080 1:1)
+renderer_v23_geocine.py — Last Map Standing GEO-CINEMA SATELLITE EDITION.
+
+Current publication-specific treatments:
+  - YouTube long-form keeps the established hybrid overview/detail camera.
+  - TikTok and Facebook Reels use clean full-bleed satellite storytelling:
+    smooth geographic pans, restrained outlined/hatched territories, large dates,
+    place labels, compact subtitles, and occasional city pins.
+  - LMS does not render or publish YouTube Shorts.
+  - Every social episode receives a matching fresh 9:16 satellite miniature.
 """
 import math
 import os
@@ -279,17 +279,13 @@ def render_thumbnail_16x9(sim: dict, out_jpg: str, photos=None) -> str:
     return str(out_p)
 
 # =====================================================================
-# 2) VIRAL SATELLITE COVER 9:16 — TIKTOK + YOUTUBE SHORTS + FACEBOOK REELS!
+# 2) CLEAN SATELLITE COVER 9:16 — TIKTOK + FACEBOOK REELS ONLY
 # =====================================================================
 def render_short_thumbnail_9x16(sim: dict, out_jpg: str, photos=None) -> str:
-    """
-    Renders a jaw-dropping 1080x1920 Satellite Cinema Cover AND returns the PIL RGBA image
-    (also baked cleanly into Frame 0.00..0.60s so TikTok thumbnailOffset=0 captures
-    the exact profile-grid-safe designed miniature).
-    """
-    img = _build_behance_editorial_short_cover_rgba(sim)
+    """Render the clean full-bleed satellite miniature used by TikTok and Facebook."""
+    img = _build_clean_satellite_short_cover_rgba(sim)
     os.makedirs(os.path.dirname(os.path.abspath(out_jpg)), exist_ok=True)
-    img.convert("RGB").save(out_jpg, "JPEG", quality=93, optimize=True)
+    img.convert("RGB").save(out_jpg, "JPEG", quality=94, optimize=True)
     return out_jpg
 
 
@@ -615,8 +611,151 @@ def render_fb_carousel_slides_v23(sim: dict, out_dir: str) -> list:
 
 
 # =====================================================================
-# 4) V23 FULL-BLEED GEO-CINEMA SATELLITE 9:16 RENDERER (SHORTS / REELS / TIKTOK 65s!)
+# 4) CLEAN SATELLITE STORYTELLING — 9:16 TIKTOK + FACEBOOK REELS
 # =====================================================================
+def _short_story_base_zoom(arena: str) -> float:
+    """Local-geography zoom that still leaves enough context to read the terrain."""
+    return {
+        "world": 1.82,
+        "us_states": 1.38,
+        "europe": 1.62,
+        "americas": 1.52,
+    }.get(arena, 1.60)
+
+
+def _build_short_story_camera(atlas: SatelliteAtlas, sim: dict) -> list:
+    """Build smooth geographic pans around real episode entities.
+
+    Every subject is placed at the phone-safe center; the motion happens beneath
+    the labels rather than pushing important geography into TikTok's edge UI.
+    """
+    sc = sim["scenario"]
+    fc_lon, fc_lat = atlas.cfg["default_center"]
+    home = atlas.lonlat_to_px(fc_lon, fc_lat)
+    first = list(sim.get("first_out") or [])
+    names = [
+        first[0]["name"] if first else "",
+        first[min(2, len(first) - 1)]["name"] if first else "",
+        first[-1]["name"] if first else "",
+        sim["runner_up"]["name"],
+        sim["winner"]["name"],
+    ]
+    points = [atlas.entities.get(n, {}).get("centroid_px", home) for n in names]
+    base = _short_story_base_zoom(sc.get("arena", "world"))
+    return [
+        (0.00, home, max(1.0, base * 0.68), ""),
+        (0.14, points[0], base * 0.96, names[0]),
+        (0.32, points[1], base * 1.04, names[1]),
+        (0.52, points[2], base * 0.98, names[2]),
+        (0.74, points[3], base * 1.06, names[3]),
+        (0.90, points[4], base * 1.12, names[4]),
+        (1.00, points[4], base * 1.22, names[4]),
+    ]
+
+
+def _sample_short_story_camera(keys: list, u: float):
+    u = max(0.0, min(1.0, float(u)))
+    for i in range(len(keys) - 1):
+        u0, p0, z0, label0 = keys[i]
+        u1, p1, z1, label1 = keys[i + 1]
+        if u0 <= u <= u1:
+            raw = (u - u0) / max(1e-5, u1 - u0)
+            a = _ease_in_out(raw)
+            focus = (p0[0] + (p1[0] - p0[0]) * a,
+                     p0[1] + (p1[1] - p0[1]) * a)
+            label = label0 if raw < 0.48 else label1
+            return focus, z0 + (z1 - z0) * a, label
+    return keys[-1][1], keys[-1][2], keys[-1][3]
+
+
+def _draw_short_story_scrims(canvas: Image.Image) -> None:
+    """Very light edge gradients for typography; the map remains the picture."""
+    W, H = canvas.size
+    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    for y in range(290):
+        a = int(142 * ((1.0 - y / 290.0) ** 1.7))
+        gd.line((0, y, W, y), fill=(3, 7, 10, a))
+    for y in range(430):
+        a = int(158 * ((y / 430.0) ** 1.55))
+        gd.line((0, H - 430 + y, W, H - 430 + y), fill=(3, 7, 10, a))
+    canvas.alpha_composite(grad)
+
+
+def _draw_short_story_place_tag(draw: ImageDraw.ImageDraw, x: int, y: int,
+                                name: str, status: str = "",
+                                accent=(255, 215, 42, 255)) -> None:
+    """Reference-style place label: crisp type, tiny marker, no oversized HUD."""
+    if not name:
+        return
+    x = int(max(150, min(930, x)))
+    y = int(max(440, min(1280, y)))
+    label = short_name(name).upper()
+    f_name = get_font(FONT_BLACK, 43)
+    tw = draw.textlength(label, font=f_name)
+    draw.text((x, y), label, font=f_name, fill=(255, 255, 255, 255),
+              stroke_width=8, stroke_fill=(4, 8, 12, 238), anchor="mb")
+    draw.rounded_rectangle((x - tw * 0.5, y + 8, x + tw * 0.5, y + 15),
+                           radius=4, fill=accent)
+    draw.ellipse((x - 10, y + 31, x + 10, y + 51),
+                 fill=accent, outline=(4, 8, 12, 255), width=4)
+    if status:
+        f_status = get_font(FONT_BOLD, 25)
+        draw.text((x, y + 80), status.upper(), font=f_status,
+                  fill=(255, 255, 255, 250), stroke_width=5,
+                  stroke_fill=(4, 8, 12, 235), anchor="mm")
+
+
+def _build_clean_satellite_short_cover_rgba(sim: dict) -> Image.Image:
+    """Full-bleed satellite miniature in the same visual language as the video."""
+    W, H = 1080, 1920
+    sc = sim["scenario"]
+    atlas = get_satellite_atlas(sc.get("arena", "world"))
+    win_name = sim["winner"]["name"]
+    runner_name = sim["runner_up"]["name"]
+    win_px = atlas.entities.get(win_name, {}).get("centroid_px", (atlas.W * 0.5, atlas.H * 0.5))
+    alive, elim, _flash, _, _ = _compute_states_at_progress(sim, 0.78)
+
+    frame_bgr, M, _ = render_satellite_map_layer(
+        atlas, W, H, win_px, zoom=_short_story_base_zoom(sc.get("arena", "world")) * 0.92,
+        alive_set=set(), eliminated_set=elim, flashing_set={runner_name},
+        winner_name=win_name,
+        highlight_color_bgr=(255, 224, 40), danger_color_bgr=(58, 55, 226),
+        winner_color_bgr=(42, 211, 255),
+        mechanic=sc.get("mechanic", "collapse"), mech_prog=0.62,
+        scenario=sc, vignette=False, fit_mode="cover", visual_style="clean_story",
+    )
+    canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).convert("RGBA")
+    _draw_short_story_scrims(canvas)
+    d = ImageDraw.Draw(canvas, "RGBA")
+
+    # Large date/round marker and a concise two-line premise, like the reference.
+    max_day = int(sc.get("max_day", 365))
+    date_txt = f"DAY 0  →  DAY {max_day}"
+    d.text((W // 2, 154), date_txt, font=get_font(FONT_BLACK, 67),
+           fill=(255, 218, 40, 255), stroke_width=9,
+           stroke_fill=(4, 8, 12, 238), anchor="mm")
+    lines = _split_thumb_lines(sc)[:2]
+    y = 248
+    for line in lines:
+        f = _fit_editorial_font(d, line, W - 110, 76, 44)
+        d.text((W // 2, y), line, font=f, fill=(255, 255, 255, 255),
+               stroke_width=9, stroke_fill=(4, 8, 12, 240), anchor="ma")
+        y += int(getattr(f, "size", 64) * 1.04)
+
+    wx, wy = project_pt(win_px, M)
+    wx = int(max(170, min(W - 170, wx)))
+    wy = int(max(650, min(1220, wy)))
+    _draw_short_story_place_tag(d, wx, wy - 54, win_name, "FINAL POSITION?",
+                                accent=(255, 218, 40, 255))
+
+    f_bottom = get_font(FONT_BLACK, 38)
+    bottom = f"{sim['total']} TERRITORIES.  ONLY ONE REMAINS."
+    d.text((W // 2, 1585), bottom, font=f_bottom, fill=(255, 255, 255, 255),
+           stroke_width=8, stroke_fill=(4, 8, 12, 240), anchor="mm")
+    return canvas
+
+
 def render_short_9x16(
     sim: dict,
     words: list,
@@ -625,47 +764,23 @@ def render_short_9x16(
     out_mp4: str,
     fps: int = 30,
     show_vs_showdown: bool = False,
-    cta_label: str = "NEXT MAP TOMORROW  •  SUBSCRIBE",
+    cta_label: str = "NEXT MAP TOMORROW  •  FOLLOW",
 ):
+    """Render a clean full-screen satellite geography story for social verticals."""
     t0_wall = time.time()
     W, H = 1080, 1920
     sc = sim["scenario"]
     atlas = get_satellite_atlas(sc.get("arena", "world"))
-    c_alive, c_danger, c_win = _pick_neon_palette(sc)
-
-    # V41: Fetch bespoke 8K FLUX.1 vertical real-world disaster scenes (Polaroids + TWO full-screen cutaways!)
-    photos = fetch_scenario_photos(sim, max_photos=3, vertical=True)
-    polaroids = []
-    angles = [-8.5, 7.5, -6.0, 9.0]
-    labels = [sc.get("elim_tag", "IMPACT"), "REAL FOOTAGE", "INFRASTRUCTURE", "SURVIVAL ZONE"]
-    for i, ph in enumerate(photos):
-        polaroids.append(make_polaroid_card(ph, target_w=340, angle_deg=angles[i % len(angles)], label=labels[i % len(labels)]))
-
-    # Pre-build the exact Behance-inspired profile-safe cover for Frame 0.00s -> 0.60s.
-    # Buffer captures frame zero exactly, matching the Behind The Curtain publication method.
-    hook_poster_rgba = _build_behance_editorial_short_cover_rgba(sim)
-    hook_poster_bgr = cv2.cvtColor(np.array(hook_poster_rgba.convert("RGB")), cv2.COLOR_RGB2BGR)
-
-    ru_name = sim["runner_up"]["name"]
+    camera_keys = _build_short_story_camera(atlas, sim)
     win_name = sim["winner"]["name"]
-    key_cities = _pick_key_cities(atlas, sim, max_n=4)
+    ru_name = sim["runner_up"]["name"]
 
-    # Phone-safe overview camera. The former cover-fit flight zoomed up to 2.02x;
-    # on a 9:16 screen that cropped roughly two thirds of the world map. Shorts
-    # now keep every arena edge visible and let neon state changes provide motion.
-    overview_px = (atlas.W * 0.5, atlas.H * 0.5)
-
-    def sample_camera(_u: float):
-        return overview_px, 1.0
-
-    # Timeline milestones
-    t_hook_end = 0.60
-    t_broll_start = total_dur * 0.34 if photos else -99.0
-    t_broll_end = t_broll_start + 2.25 if photos else -99.0
-    t_broll2_start = total_dur * 0.66 if len(photos) >= 2 else -99.0
-    t_broll2_end = t_broll2_start + 2.25 if len(photos) >= 2 else -99.0
-    t_vs_start = total_dur - 12.2 if show_vs_showdown else total_dur + 99.0
-    t_win_start = total_dur - 5.2
+    # The uploaded miniature and frame zero are the same clean satellite design.
+    hook_poster_rgba = _build_clean_satellite_short_cover_rgba(sim)
+    hook_poster_bgr = cv2.cvtColor(np.array(hook_poster_rgba.convert("RGB")), cv2.COLOR_RGB2BGR)
+    t_hook_end = 0.55
+    t_win_start = max(t_hook_end + 1.0, total_dur - 5.2)
+    t_final_two = max(t_hook_end + 1.0, total_dur - 11.5) if show_vs_showdown else total_dur + 99.0
 
     total_frames = int(round(total_dur * fps))
     os.makedirs(os.path.dirname(os.path.abspath(out_mp4)), exist_ok=True)
@@ -675,173 +790,117 @@ def render_short_9x16(
         "-s", f"{W}x{H}", "-r", str(fps), "-i", "pipe:0",
         "-i", mixed_audio_path,
         "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
-        "-c:a", "copy", "-map_metadata", "-1", "-fflags", "+bitexact", "-shortest", "-movflags", "+faststart",
-        out_mp4,
+        "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1",
+        "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-c:a", "copy", "-map_metadata", "-1", "-fflags", "+bitexact",
+        "-shortest", "-movflags", "+faststart", out_mp4,
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-
-    f_hud = get_font(FONT_BLACK, 32)
-    f_cta = get_font(FONT_BLACK, 34)
-    f_vs_h = get_font(FONT_BLACK, 44)
-    f_vs_row = get_font(FONT_BLACK, 28)
 
     try:
         for fidx in range(total_frames):
             t = fidx / float(fps)
-            u = min(1.0, t / max(0.1, total_dur))
-
-            # --- PHASE 0: EDITORIAL COVER HOLD (0.00s -> 0.60s) ---
-            # Guarantees TikTok (thumbnailOffset=100ms), FB Reels, & YT Shorts lock the viral miniature!
             if t < t_hook_end:
+                # Barely perceptible push keeps the miniature cinematic, not static.
                 hu = t / t_hook_end
-                sc_z = 1.0 + 0.05 * hu
-                nh, nw = int(round(H * sc_z)), int(round(W * sc_z))
+                scale = 1.0 + 0.018 * hu
+                nh, nw = int(round(H * scale)), int(round(W * scale))
                 zoomed = cv2.resize(hook_poster_bgr, (nw, nh), interpolation=cv2.INTER_LINEAR)
                 y0, x0 = (nh - H) // 2, (nw - W) // 2
-                proc.stdin.write(zoomed[y0 : y0 + H, x0 : x0 + W].tobytes())
+                proc.stdin.write(zoomed[y0:y0 + H, x0:x0 + W].tobytes())
                 continue
 
-            # --- V41 PHASE B-ROLL #1 (DAY 1 SHOCK) & #2 (FINAL COLLAPSE): 8K FLUX.1 REAL-WORLD CUTAWAYS ---
-            if t_broll_start <= t <= t_broll_end and photos:
-                bu = (t - t_broll_start) / max(0.1, t_broll_end - t_broll_start)
-                broll_rgba = render_broll_cutaway_frame(
-                    photos[0], W, H, bu,
-                    ticker_label=f"DAY 1 SHOCKWAVE  •  {sc.get('elim_tag', 'CRISIS').upper()}",
-                )
-                bd = ImageDraw.Draw(broll_rgba)
-                draw_floating_cinema_captions(bd, words, t, W // 2, 1365, max_width=940, font_size=62)
-                proc.stdin.write(cv2.cvtColor(np.array(broll_rgba.convert("RGB")), cv2.COLOR_RGB2BGR).tobytes())
-                continue
-            if t_broll2_start <= t <= t_broll2_end and len(photos) >= 2:
-                bu = (t - t_broll2_start) / max(0.1, t_broll2_end - t_broll2_start)
-                broll_rgba = render_broll_cutaway_frame(
-                    photos[1], W, H, bu,
-                    ticker_label=f"ON THE GROUND  •  {sc.get('elim_tag', 'COLLAPSE').upper()}",
-                )
-                bd = ImageDraw.Draw(broll_rgba)
-                draw_floating_cinema_captions(bd, words, t, W // 2, 1365, max_width=940, font_size=62)
-                proc.stdin.write(cv2.cvtColor(np.array(broll_rgba.convert("RGB")), cv2.COLOR_RGB2BGR).tobytes())
-                continue
-
-            # --- MAIN PHASE: FULL-BLEED SATELLITE EARTH + NEON GLOW + ROUTES + POLAROIDS ---
             sim_u = min(1.0, max(0.0, (t - t_hook_end) / max(0.1, t_win_start - t_hook_end)))
-            is_winner_phase = (t >= t_win_start)
-            alive, elim, flash, n_alive, day_num = _compute_states_at_progress(sim, 1.0 if is_winner_phase else sim_u)
-            focus_px, zoom = sample_camera(u)
+            is_winner_phase = t >= t_win_start
+            alive, elim, flash, n_alive, day_num = _compute_states_at_progress(
+                sim, 1.0 if is_winner_phase else sim_u
+            )
+            focus_px, zoom, focus_name = _sample_short_story_camera(camera_keys, sim_u)
+            if is_winner_phase:
+                focus_px = atlas.entities.get(win_name, {}).get("centroid_px", focus_px)
+                focus_name = win_name
+                zoom = camera_keys[-1][2]
 
+            # Only the chapter subject receives a bright outline. This keeps dense
+            # world/state borders from overwhelming the satellite terrain.
+            focus_flash = set(flash)
+            if focus_name and focus_name != win_name:
+                focus_flash.add(focus_name)
+            winner_layer = win_name if is_winner_phase else ""
             frame_bgr, M, _ = render_satellite_map_layer(
                 atlas, W, H, focus_px, zoom,
-                alive_set=alive, eliminated_set=elim, flashing_set=flash,
-                winner_name=win_name if is_winner_phase else "",
-                highlight_color_bgr=c_alive, danger_color_bgr=c_danger, winner_color_bgr=c_win,
-                mechanic=sc.get("mechanic", "collapse"), mech_prog=sim_u, scenario=sc, vignette=True,
-                fit_mode="contain", safe_margin_px=48,
+                alive_set=set(), eliminated_set=elim, flashing_set=focus_flash,
+                winner_name=winner_layer,
+                highlight_color_bgr=(255, 224, 40), danger_color_bgr=(58, 55, 226),
+                winner_color_bgr=(42, 211, 255),
+                mechanic=sc.get("mechanic", "collapse"), mech_prog=sim_u,
+                scenario=sc, vignette=False, fit_mode="cover",
+                visual_style="clean_story",
             )
-            canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
+            canvas = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)).convert("RGBA")
+            _draw_short_story_scrims(canvas)
             d = ImageDraw.Draw(canvas, "RGBA")
 
-            # 1) Animated curved dotted routes connecting real cities!
-            if key_cities:
-                scr_c = [(nm, *project_pt((px, py), M)) for nm, px, py in key_cities]
-                scr_c = [(nm, sx, sy) for nm, sx, sy in scr_c if 55 <= sx <= W - 55 and 220 <= sy <= 1480]
-                if scr_c:
-                    route_p = min(1.0, max(0.0, (sim_u - 0.06) / 0.55))
-                    draw_city_routes_and_pins(d, scr_c, progress=route_p,
-                                              pin_color=(255, 224, 27, 255), pulse_t=t)
+            # One large date/round marker replaces the old HUD, cards, and stat panels.
+            top_txt = "LAST MAP STANDING" if is_winner_phase else f"DAY {day_num}"
+            top_color = (255, 218, 40, 255) if is_winner_phase else (255, 255, 255, 255)
+            d.text((W // 2, 156), top_txt, font=get_font(FONT_BLACK, 72),
+                   fill=top_color, stroke_width=10,
+                   stroke_fill=(4, 8, 12, 238), anchor="mm")
 
-            # 2) Pattern-Interrupt Tilted Polaroid Documentary Photo Cards popping smoothly over map!
-            if polaroids and not is_winner_phase and t < t_vs_start:
-                # Show Polaroid #0 at 14%..26%, Polaroid #2 at 56%..66% (never overlaps 74% stat badge!)
-                pol_windows = [
-                    (total_dur * 0.14, total_dur * 0.25, 0, (66, 350)),
-                    (total_dur * 0.55, total_dur * 0.65, min(2, len(polaroids) - 1), (W - 430, 350)),
-                ]
-                for ps, pe, pidx, (px, py) in pol_windows:
-                    if ps <= t <= pe:
-                        age = t - ps
-                        rem = pe - t
-                        sc_pop = _ease_out_back(age / 0.28) if age < 0.28 else (max(0.01, rem / 0.22) if rem < 0.22 else 1.0)
-                        pol = polaroids[pidx]
-                        nw = max(8, int(round(pol.width * sc_pop)))
-                        nh = max(8, int(round(pol.height * sc_pop)))
-                        pr = pol.resize((nw, nh), Image.BILINEAR)
-                        cx_p = px + pol.width // 2
-                        cy_p = py + pol.height // 2
-                        canvas.paste(pr, (cx_p - nw // 2, cy_p - nh // 2), pr)
+            if focus_name and focus_name in atlas.entities:
+                px, py = project_pt(atlas.entities[focus_name]["centroid_px"], M)
+                status = "WINNER" if is_winner_phase else (
+                    f"FINAL 2  •  {n_alive} LEFT" if t >= t_final_two else
+                    (sc.get("elim_tag", "ELIMINATED") if focus_name in elim else f"{n_alive} LEFT")
+                )
+                _draw_short_story_place_tag(
+                    d, px, py - 70, focus_name, status,
+                    accent=(255, 218, 40, 255) if is_winner_phase else (255, 92, 76, 255),
+                )
 
-            # 3) Giant Glowing @geomapstories Stat Callouts at dramatic beats!
-            if not is_winner_phase and t < t_vs_start:
-                elim_count = max(0, sim["total"] - n_alive)
-                if 0.28 <= sim_u <= 0.38 and elim_count > 0:
-                    pop = _ease_out_back((sim_u - 0.28) / 0.03)
-                    draw_giant_stat_badge(d, W // 2, 520, f"{elim_count} FALL",
-                                          sc.get("elim_tag", "ELIMINATED").upper(),
-                                          accent=(255, 76, 86, 255), scale=min(1.0, pop))
-                elif 0.74 <= sim_u <= 0.84:
-                    pop = _ease_out_back((sim_u - 0.74) / 0.03)
-                    draw_giant_stat_badge(d, W // 2, 520, f"{n_alive} LEFT",
-                                          f"OUT OF {sim['total']} TERRITORIES",
-                                          accent=(255, 224, 27, 255), scale=min(1.0, pop))
+                # A restrained city pin provides the occasional explanatory icon.
+                cities = atlas.get_entity_city_points(focus_name)
+                if cities:
+                    city_name, city_x, city_y = cities[0]
+                    sx, sy = project_pt((city_x, city_y), M)
+                    if 90 <= sx <= W - 90 and 330 <= sy <= 1390:
+                        draw_city_routes_and_pins(
+                            d, [(city_name, sx, sy)], progress=1.0,
+                            pin_color=(255, 218, 40, 255), pulse_t=t,
+                        )
 
-            # 4) Sleek Floating Glass Top Pill (minimal — leaves 96% of satellite Earth completely visible!)
-            hud_txt = f"DAY {day_num}   •   {n_alive} LEFT" if not is_winner_phase else f"WINNER  •  {short_name(win_name).upper()} SURVIVES"
-            hb = d.textbbox((0, 0), hud_txt, font=f_hud)
-            hw = min(W - 80, hb[2] - hb[0] + 64)
-            hx0 = (W - hw) // 2
-            d.rounded_rectangle((hx0, 148, hx0 + hw, 212), radius=32,
-                                fill=(10, 15, 28, 215),
-                                outline=(255, 212, 18, 255) if is_winner_phase else (0, 212, 255, 255), width=3)
-            d.text((W // 2, 180), hud_txt, font=f_hud,
-                   fill=(255, 224, 27, 255) if is_winner_phase else (255, 255, 255, 255), anchor="mm")
+            if t_final_two <= t < t_win_start:
+                d.text((W // 2, 300),
+                       f"{short_name(ru_name).upper()}  vs  {short_name(win_name).upper()}",
+                       font=get_font(FONT_BLACK, 40), fill=(255, 218, 40, 255),
+                       stroke_width=7, stroke_fill=(4, 8, 12, 235), anchor="mm")
 
-            # 5) Optional Glassmorphic FINAL 2 VS SHOWDOWN overlay (TikTok 65s retention hook!)
-            if show_vs_showdown and t_vs_start <= t < t_win_start:
-                vu = min(1.0, (t - t_vs_start) / 0.35)
-                cx0, cy0, cx1, cy1 = 68, 460, W - 68, 1080
-                d.rounded_rectangle((cx0, cy0, cx1, cy1), radius=32,
-                                    fill=(10, 16, 30, int(224 * vu)), outline=(0, 212, 255, 255), width=4)
-                d.text((W // 2, cy0 + 52), f"{short_name(ru_name).upper()}   VS   {short_name(win_name).upper()}",
-                       font=f_vs_h, fill=(255, 224, 27, 255), anchor="mm")
-                for ri, row in enumerate((sim.get("vs_metrics") or [])[:4]):
-                    ry = cy0 + 132 + ri * 116
-                    d.text((W // 2, ry), row["label"], font=f_vs_row, fill=(210, 232, 248, 255), anchor="mm")
-                    lv, rv = float(row["left_val"]), float(row["right_val"])
-                    mx = max(100.0, lv, rv)
-                    bw_max = 360
-                    lw_bar = int((lv / mx) * bw_max * vu)
-                    rw_bar = int((rv / mx) * bw_max * vu)
-                    # Left bar (Runner-up — Crimson)
-                    d.rounded_rectangle((W // 2 - 20 - lw_bar, ry + 26, W // 2 - 20, ry + 62), radius=10, fill=(235, 58, 72, 255))
-                    d.text((W // 2 - 32 - lw_bar, ry + 44), f"{int(lv)}", font=f_vs_row, fill=(255, 255, 255, 255), anchor="rm")
-                    # Right bar (Winner — Radiant Cyan/Gold)
-                    d.rounded_rectangle((W // 2 + 20, ry + 26, W // 2 + 20 + rw_bar, ry + 62), radius=10, fill=(0, 212, 255, 255))
-                    d.text((W // 2 + 32 + rw_bar, ry + 44), f"{int(rv)}", font=f_vs_row, fill=(255, 224, 27, 255), anchor="lm")
+            # Smaller reference-style subtitles; no glass box or giant callout.
+            draw_floating_cinema_captions(
+                d, words, t, W // 2, 1510, max_width=860, font_size=46
+            )
 
-            # 6) Winner Crown Badge + Follow/Subscribe CTA Pill in final 5 seconds
             if is_winner_phase:
-                wu = min(1.0, (t - t_win_start) / 0.35)
-                pop = _ease_out_back(wu)
-                draw_giant_stat_badge(d, W // 2, 430, short_name(win_name).upper(),
-                                      "LAST MAP STANDING", accent=(255, 218, 28, 255), scale=min(0.86, 0.86 * pop))
-                cb = d.textbbox((0, 0), cta_label, font=f_cta)
-                cw = min(W - 80, cb[2] - cb[0] + 72)
-                d.rounded_rectangle(((W - cw) // 2, 1520, (W + cw) // 2, 1592), radius=36,
-                                    fill=(235, 34, 56, 245), outline=(255, 255, 255, 255), width=4)
-                d.text((W // 2, 1556), cta_label, font=f_cta, fill=(255, 255, 255, 255), anchor="mm")
+                clean_cta = cta_label.replace("SUBSCRIBE", "FOLLOW")
+                d.text((W // 2, 1690), clean_cta, font=get_font(FONT_BLACK, 32),
+                       fill=(255, 255, 255, 255), stroke_width=7,
+                       stroke_fill=(4, 8, 12, 238), anchor="mm")
 
-            # 7) Clean Floating @geomapstories Word-Synced Captions (NO black box!)
-            draw_floating_cinema_captions(d, words, t, W // 2, 1365, max_width=940, font_size=62)
-
-            proc.stdin.write(cv2.cvtColor(np.array(canvas), cv2.COLOR_RGB2BGR).tobytes())
+            proc.stdin.write(cv2.cvtColor(np.array(canvas.convert("RGB")), cv2.COLOR_RGB2BGR).tobytes())
     finally:
-        proc.stdin.close()
+        if proc.stdin:
+            proc.stdin.close()
 
     rc = proc.wait()
     if rc != 0:
-        raise RuntimeError(f"FFmpeg V23 Short failed with rc={rc}")
+        raise RuntimeError(f"FFmpeg clean satellite Short failed with rc={rc}")
     dt_s = time.time() - t0_wall
-    print(f"[V23 SHORT] Rendered {total_frames}f ({total_dur:.1f}s) in {dt_s:.1f}s ({total_frames/max(0.1,dt_s):.1f} f/s) -> {out_mp4}", flush=True)
+    print(
+        f"[CLEAN SATELLITE SHORT] Rendered {total_frames}f ({total_dur:.1f}s) "
+        f"in {dt_s:.1f}s ({total_frames/max(0.1, dt_s):.1f} f/s) -> {out_mp4}",
+        flush=True,
+    )
     return out_mp4
 
 

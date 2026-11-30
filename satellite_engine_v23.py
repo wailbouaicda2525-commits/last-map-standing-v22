@@ -572,6 +572,20 @@ def project_pt(pt_px: tuple, M: np.ndarray):
 
 _VIG_CACHE = {}
 _CONTAIN_BG_CACHE = {}
+_STORY_HATCH_CACHE = {}
+
+
+def _get_story_hatch_u8(out_w: int, out_h: int, spacing: int = 24) -> np.ndarray:
+    """Return a cached diagonal hatch used by the clean satellite story style."""
+    key = (out_w, out_h, spacing)
+    hatch = _STORY_HATCH_CACHE.get(key)
+    if hatch is None:
+        hatch = np.zeros((out_h, out_w), dtype=np.uint8)
+        # A restrained cartographic hatch, similar to historical map overlays.
+        for x0 in range(-out_h, out_w + spacing, spacing):
+            cv2.line(hatch, (x0, 0), (x0 + out_h, out_h), 255, 2, cv2.LINE_AA)
+        _STORY_HATCH_CACHE[key] = hatch
+    return hatch
 
 
 def _get_mobile_overview_background(out_w: int, out_h: int) -> np.ndarray:
@@ -625,13 +639,19 @@ def render_satellite_map_layer(
     vignette: bool = True,
     fit_mode: str = "cover",
     safe_margin_px: int = 0,
+    visual_style: str = "neon",
 ):
     """
-    Ultra-fast C++/SIMD OpenCV Esri Satellite renderer with multi-pass neon glow.
-    ``cover`` stays full-bleed for long-form; ``contain`` keeps the complete
-    arena visible on phone screens and places it on a designed mobile backdrop.
+    Ultra-fast C++/SIMD OpenCV Esri Satellite renderer.
+
+    ``visual_style='neon'`` preserves the established long-form treatment.
+    ``visual_style='clean_story'`` keeps the terrain natural and uses restrained
+    outlined/hatched territories for the MapLad-inspired vertical storytelling.
+    ``cover`` stays full-bleed; ``contain`` keeps the complete arena visible.
     Returns (frame_bgr, M_matrix, scale).
     """
+    if visual_style not in {"neon", "clean_story"}:
+        raise ValueError(f"Unknown satellite visual_style={visual_style!r}")
     M, s, _clamped = compute_camera_matrix(
         atlas, out_w, out_h, focus_px, zoom,
         fit_mode=fit_mode, safe_margin_px=safe_margin_px,
@@ -687,47 +707,70 @@ def render_satellite_map_layer(
             cv2.fillPoly(elim_mask, proj_polys, 255)
             border_polys_elim.extend(proj_polys)
 
-    # 2) Pure OpenCV uint8 desaturation & darkening for eliminated territories (zero float32 copies!)
-    if border_polys_elim:
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        dark_gray = cv2.convertScaleAbs(gray, alpha=0.28)
-        dark_bgr = cv2.merge([dark_gray, dark_gray, dark_gray])
-        blended = cv2.addWeighted(frame, 0.34, dark_bgr, 0.66, 0)
-        cv2.copyTo(blended, elim_mask, frame)
-        cv2.polylines(frame, border_polys_elim, True, (42, 46, 54), 1, cv2.LINE_AA)
-
-    # 3) Pure OpenCV C++ SIMD Multi-Pass Neon Bloom (6x faster than float32 NumPy!)
-    sw, sh = max(16, out_w // 4), max(16, out_h // 4)
     solid_buf = np.empty_like(frame)
 
-    def apply_neon_layer_fast(mask_u8, color_bgr, fill_alpha, glow_strength, border_polys, border_bgr, border_w=2):
-        if not border_polys:
-            return
-        # Soft luminous bloom computed at 1/4 res in C++ uint8!
-        small = cv2.resize(mask_u8, (sw, sh), interpolation=cv2.INTER_AREA)
-        blur = cv2.GaussianBlur(small, (0, 0), sigmaX=7.0, sigmaY=7.0)
-        b_small = cv2.merge([
-            cv2.convertScaleAbs(blur, alpha=(color_bgr[0] / 255.0) * glow_strength),
-            cv2.convertScaleAbs(blur, alpha=(color_bgr[1] / 255.0) * glow_strength),
-            cv2.convertScaleAbs(blur, alpha=(color_bgr[2] / 255.0) * glow_strength),
-        ])
-        bloom_u8 = cv2.resize(b_small, (out_w, out_h), interpolation=cv2.INTER_LINEAR)
-        cv2.add(frame, bloom_u8, dst=frame)
+    if visual_style == "clean_story":
+        # Natural satellite terrain first; translucent color and diagonal hatching
+        # explain state changes without burying roads, coastlines, or relief.
+        def apply_story_layer(mask_u8, color_bgr, fill_alpha, border_polys,
+                              border_bgr, border_w=3, hatch=False):
+            if not border_polys:
+                return
+            solid_buf[:, :] = color_bgr
+            blended = cv2.addWeighted(frame, 1.0 - fill_alpha, solid_buf, fill_alpha, 0)
+            cv2.copyTo(blended, mask_u8, frame)
+            if hatch:
+                hatch_mask = cv2.bitwise_and(mask_u8, _get_story_hatch_u8(out_w, out_h))
+                stripe = cv2.addWeighted(frame, 0.28, solid_buf, 0.72, 0)
+                cv2.copyTo(stripe, hatch_mask, frame)
+            # Dark keyline plus a bright cartographic core stays crisp on phones.
+            cv2.polylines(frame, border_polys, True, (8, 12, 18), border_w + 4, cv2.LINE_AA)
+            cv2.polylines(frame, border_polys, True, border_bgr, border_w, cv2.LINE_AA)
 
-        # Translucent neon fill letting real satellite terrain breathe underneath!
-        solid_buf[:, :] = color_bgr
-        blended = cv2.addWeighted(frame, 1.0 - fill_alpha, solid_buf, fill_alpha, 0)
-        cv2.copyTo(blended, mask_u8, frame)
+        apply_story_layer(elim_mask, (54, 58, 156), 0.18, border_polys_elim,
+                          (205, 214, 242), border_w=1, hatch=True)
+        apply_story_layer(alive_mask, (80, 168, 214), 0.08, border_polys_alive,
+                          (242, 246, 250), border_w=2, hatch=False)
+        apply_story_layer(flash_mask, danger_color_bgr, 0.34, border_polys_flash,
+                          (244, 247, 255), border_w=4, hatch=True)
+        apply_story_layer(win_mask, winner_color_bgr, 0.30, border_polys_win,
+                          (92, 238, 255), border_w=4, hatch=True)
+    else:
+        # Established long-form neon treatment remains unchanged.
+        if border_polys_elim:
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            dark_gray = cv2.convertScaleAbs(gray, alpha=0.28)
+            dark_bgr = cv2.merge([dark_gray, dark_gray, dark_gray])
+            blended = cv2.addWeighted(frame, 0.34, dark_bgr, 0.66, 0)
+            cv2.copyTo(blended, elim_mask, frame)
+            cv2.polylines(frame, border_polys_elim, True, (42, 46, 54), 1, cv2.LINE_AA)
 
-        # Crisp glowing outline border
-        cv2.polylines(frame, border_polys, True, border_bgr, border_w, cv2.LINE_AA)
+        # Pure OpenCV C++ SIMD multi-pass neon bloom.
+        sw, sh = max(16, out_w // 4), max(16, out_h // 4)
 
-    apply_neon_layer_fast(alive_mask, highlight_color_bgr, fill_alpha=0.46, glow_strength=0.48,
-                          border_polys=border_polys_alive, border_bgr=(255, 248, 220), border_w=2)
-    apply_neon_layer_fast(flash_mask, danger_color_bgr, fill_alpha=0.62, glow_strength=0.72,
-                          border_polys=border_polys_flash, border_bgr=(210, 225, 255), border_w=3)
-    apply_neon_layer_fast(win_mask, winner_color_bgr, fill_alpha=0.58, glow_strength=0.82,
-                          border_polys=border_polys_win, border_bgr=(230, 252, 255), border_w=3)
+        def apply_neon_layer_fast(mask_u8, color_bgr, fill_alpha, glow_strength, border_polys, border_bgr, border_w=2):
+            if not border_polys:
+                return
+            small = cv2.resize(mask_u8, (sw, sh), interpolation=cv2.INTER_AREA)
+            blur = cv2.GaussianBlur(small, (0, 0), sigmaX=7.0, sigmaY=7.0)
+            b_small = cv2.merge([
+                cv2.convertScaleAbs(blur, alpha=(color_bgr[0] / 255.0) * glow_strength),
+                cv2.convertScaleAbs(blur, alpha=(color_bgr[1] / 255.0) * glow_strength),
+                cv2.convertScaleAbs(blur, alpha=(color_bgr[2] / 255.0) * glow_strength),
+            ])
+            bloom_u8 = cv2.resize(b_small, (out_w, out_h), interpolation=cv2.INTER_LINEAR)
+            cv2.add(frame, bloom_u8, dst=frame)
+            solid_buf[:, :] = color_bgr
+            blended = cv2.addWeighted(frame, 1.0 - fill_alpha, solid_buf, fill_alpha, 0)
+            cv2.copyTo(blended, mask_u8, frame)
+            cv2.polylines(frame, border_polys, True, border_bgr, border_w, cv2.LINE_AA)
+
+        apply_neon_layer_fast(alive_mask, highlight_color_bgr, fill_alpha=0.46, glow_strength=0.48,
+                              border_polys=border_polys_alive, border_bgr=(255, 248, 220), border_w=2)
+        apply_neon_layer_fast(flash_mask, danger_color_bgr, fill_alpha=0.62, glow_strength=0.72,
+                              border_polys=border_polys_flash, border_bgr=(210, 225, 255), border_w=3)
+        apply_neon_layer_fast(win_mask, winner_color_bgr, fill_alpha=0.58, glow_strength=0.82,
+                              border_polys=border_polys_win, border_bgr=(230, 252, 255), border_w=3)
 
     # 4) Mechanic-specific glowing visual FX right over the satellite world!
     if mechanic == "laser_line" and mech_prog > 0.01:

@@ -2,8 +2,17 @@ import unittest
 
 import numpy as np
 
-from satellite_engine_v23 import compute_camera_matrix, get_satellite_atlas
-from renderer_v23_geocine import _longform_hybrid_overview_reason
+from satellite_engine_v23 import (
+    compute_camera_matrix,
+    get_satellite_atlas,
+    render_satellite_map_layer,
+)
+from renderer_v23_geocine import (
+    _build_short_story_camera,
+    _longform_hybrid_overview_reason,
+    _sample_short_story_camera,
+)
+from scenario_engine_v22 import CURATED_SCENARIOS, simulate_scenario
 
 
 class MobileMapFramingTests(unittest.TestCase):
@@ -55,6 +64,37 @@ class MobileMapFramingTests(unittest.TestCase):
         self.assertAlmostEqual(scale, expected, places=7)
         self.assertAlmostEqual(matrix[0, 0], expected, places=7)
         self.assertAlmostEqual(matrix[1, 1], expected, places=7)
+
+
+class CleanSatelliteShortTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.scenario = next(s for s in CURATED_SCENARIOS if s["id"] == "europe_zero_gas")
+        cls.sim = simulate_scenario(cls.scenario)
+        cls.atlas = get_satellite_atlas("europe")
+
+    def test_story_camera_ends_on_episode_winner(self):
+        keys = _build_short_story_camera(self.atlas, self.sim)
+        focus, zoom, label = _sample_short_story_camera(keys, 1.0)
+        expected = self.atlas.entities[self.sim["winner"]["name"]]["centroid_px"]
+        self.assertEqual(label, self.sim["winner"]["name"])
+        self.assertAlmostEqual(focus[0], expected[0], places=3)
+        self.assertAlmostEqual(focus[1], expected[1], places=3)
+        self.assertGreater(zoom, 1.0)
+
+    def test_clean_story_cartography_renders_without_changing_neon_default(self):
+        winner = self.sim["winner"]["name"]
+        focus = self.atlas.entities[winner]["centroid_px"]
+        frame, matrix, scale = render_satellite_map_layer(
+            self.atlas, 180, 320, focus, 1.4,
+            alive_set=set(), eliminated_set={self.sim["first_out"][0]["name"]},
+            flashing_set={self.sim["runner_up"]["name"]}, winner_name=winner,
+            visual_style="clean_story", vignette=False,
+        )
+        self.assertEqual(frame.shape, (320, 180, 3))
+        self.assertEqual(matrix.shape, (2, 3))
+        self.assertGreater(scale, 0.0)
+        self.assertGreater(float(frame.std()), 8.0)
 
 
 class LongformHybridCameraTests(unittest.TestCase):
