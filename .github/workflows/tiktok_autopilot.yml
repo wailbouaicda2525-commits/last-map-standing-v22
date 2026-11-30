@@ -95,35 +95,11 @@ jobs:
                   raise SystemExit("Owner Share Now confirmation is missing or invalid")
               cnt, delays = 1, [0]
               phase = "OWNER-AUTHORIZED FIRST VIDEO — SHARE NOW (one video maximum)"
-          elif req != "auto" and req.isdigit():
-              cnt = max(1, min(4, int(req)))
-              phase = f"MANUAL OVERRIDE (count={cnt})"
-          elif external_cron or event == "schedule":
-              if campaign_day <= 0:
-                  cnt = 0
-                  phase = "Day 0 already published manually"
-              elif 1 <= campaign_day <= 4:
-                  windows = {
-                      1: (879, 909), 2: (639, 669), 3: (789, 819), 4: (589, 619),
-                  }
-                  lo, hi = windows[campaign_day]
-                  cnt, delays = 1, [rng.randint(lo, hi)]
-                  phase = f"five-day warm-up: one/day (remaining day {campaign_day}/4)"
-              else:
-                  if 5 <= campaign_day <= 8:
-                      cnt, phase, bases = 2, f"two videos/day stage ({campaign_day - 4}/4)", [594, 894]
-                  elif 9 <= campaign_day <= 13:
-                      cnt, phase, bases = 3, f"three videos/day stage ({campaign_day - 8}/5)", [539, 749, 959]
-                  else:
-                      cnt, phase, bases = 4, "four videos/day permanent cruise", [519, 679, 839, 999]
-                  day_shift = (-30, 0, 30)[today.toordinal() % 3]
-                  delays = [base + day_shift + rng.randint(-7, 7) for base in bases]
-          elif 1 <= campaign_day <= 4:
-              cnt = 0
-              phase = "Legacy trigger suppressed; managed cron-job.org driver owns today"
           else:
+              # Superseded by social_autopilot.yml, which renders one unique episode
+              # and cross-posts that same asset to TikTok + Facebook per random slot.
               cnt = 0
-              phase = "Manual auto request held; cron-job.org is the publication authority"
+              phase = "LEGACY TIKTOK DRIVER DISABLED — unified social ramp owns all automatic slots"
 
           targets = [now + datetime.timedelta(minutes=value) for value in delays]
           planned_utc = ' | '.join(x.strftime('%Y-%m-%d %H:%M UTC') for x in targets) if delays else 'renderer-selected'

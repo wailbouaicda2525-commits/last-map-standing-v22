@@ -1,14 +1,8 @@
 name: Last Map Standing — Facebook Reels 65s+ ONLY (Owner-Approved Warm-Up 1->2->3/Day)
 
 on:
-  schedule:
-    # Universal cautious Facebook warm-up, anchored 2026-11-30:
-    #   Days 1-7   (Nov 30-Dec 06): 1 Reel/day at 19:19 UTC (20:19 Algeria)
-    #   Days 8-14  (Dec 07-Dec 13): 2 Reels/day at 19:19 & 22:19 UTC
-    #   Day 15+    (Dec 14 onward): 3 Reels/day at 14:19, 19:19 & 22:19 UTC maximum
-    - cron: '19 14 * * *'
-    - cron: '19 19 * * *'
-    - cron: '19 22 * * *'
+  # Automatic Facebook publishing moved to social_autopilot.yml so each unique
+  # LMS episode is cross-posted once to TikTok and Facebook without duplication.
   workflow_dispatch:
     inputs:
       scenario_id:

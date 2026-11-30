@@ -7,6 +7,7 @@ Usage:
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import random
@@ -162,6 +163,43 @@ def _record_tiktok_warmup_post(post_id: str, scenario_id: str) -> None:
     rows = hist.setdefault("tiktok_warmup", [])
     if not any(str(existing.get("post_id") or "") == str(post_id) for existing in rows if isinstance(existing, dict)):
         rows.append(row)
+    with open(hist_path, "w", encoding="utf-8") as fh:
+        json.dump(hist, fh, indent=2)
+
+
+def _miniature_digest(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _assert_unique_episode_miniature(digest: str, scenario_id: str) -> None:
+    """Every LMS episode must carry a newly rendered miniature, never a reused file."""
+    hist_path = os.path.join(BASE_DIR, "published_history.json")
+    hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
+    rows = hist.get("episode_miniatures") or []
+    duplicate = next((row for row in rows if str(row.get("sha256") or "") == digest), None)
+    if duplicate:
+        raise RuntimeError(
+            f"[MINIATURE UNIQUENESS] Refusing reused cover for {scenario_id}; "
+            f"already assigned to {duplicate.get('scenario_id')}"
+        )
+
+
+def _record_episode_miniature(digest: str, scenario_id: str, cover_path: str) -> None:
+    hist_path = os.path.join(BASE_DIR, "published_history.json")
+    hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
+    rows = hist.setdefault("episode_miniatures", [])
+    if not any(str(row.get("sha256") or "") == digest for row in rows):
+        rows.append({
+            "scenario_id": str(scenario_id),
+            "sha256": digest,
+            "cover_file": os.path.basename(cover_path),
+            "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+            "recorded_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        })
     with open(hist_path, "w", encoding="utf-8") as fh:
         json.dump(hist, fh, indent=2)
 
@@ -519,6 +557,9 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
     caption_txt = os.path.join(out_dir, f"{prefix}LMS_TIKTOK_CAPTION_{sc['id']}.txt")
 
     render_short_thumbnail_9x16(sim, cover_jpg)
+    miniature_sha256 = _miniature_digest(cover_jpg)
+    _assert_unique_episode_miniature(miniature_sha256, sc["id"])
+    print(f"{tag} Unique episode miniature locked: sha256={miniature_sha256[:16]}…")
     caption = build_tiktok_seo_caption(sim)
     with open(caption_txt, "w", encoding="utf-8") as cf:
         cf.write(caption + "\n")
@@ -582,6 +623,10 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
     if dry_run:
         return out_mp4, None
 
+    social_crosspost = os.environ.get("SOCIAL_CROSSPOST_FACEBOOK", "0").strip().lower() in {"1", "true", "yes", "on"}
+    if social_crosspost and not _facebook_reels_warmup_slot_available(False):
+        raise RuntimeError("[SOCIAL SLOT GUARD] Facebook slot is already used; TikTok cross-post was not attempted")
+
     pub_id = ""
     if buffer_is_configured():
         # Same frame-zero publication method as Behind The Curtain: the profile-safe cover is
@@ -606,6 +651,33 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
     mark_published(sc, mode="tiktok", video_id=pub_id or f"artifact_{sc['id']}")
     if pub_id:
         _record_tiktok_warmup_post(str(pub_id), sc["id"])
+        _record_episode_miniature(miniature_sha256, sc["id"], cover_jpg)
+
+    fb_vid = None
+    if social_crosspost:
+        if not pub_id:
+            raise RuntimeError("[SOCIAL CROSS-POST] TikTok was not accepted; Facebook publication is blocked")
+        if not fb_is_configured():
+            raise RuntimeError("[SOCIAL CROSS-POST] FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN are missing")
+        fb_vid = upload_fb_reel(out_mp4, caption, thumb_path=cover_jpg)
+        if not fb_vid:
+            raise RuntimeError("[SOCIAL CROSS-POST] Facebook Reel returned no video id")
+        _record_facebook_reels_warmup_slot(str(fb_vid), sc["id"])
+        receipt = {
+            "brand": "Last Map Standing",
+            "scenario_id": sc["id"],
+            "slot": os.environ.get("FB_WARMUP_SLOT", "").strip(),
+            "tiktok_post_id": str(pub_id),
+            "facebook_reel_id": str(fb_vid),
+            "miniature_sha256": miniature_sha256,
+            "miniature_unique": True,
+            "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+            "published_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }
+        os.makedirs(os.path.join(BASE_DIR, "state"), exist_ok=True)
+        with open(os.path.join(BASE_DIR, "state", "social_release_receipt.json"), "w", encoding="utf-8") as fh:
+            json.dump(receipt, fh, indent=2, ensure_ascii=False)
+        print(f"[LMS SOCIAL CROSS-POST LIVE] TikTok={pub_id} Facebook={fb_vid}", flush=True)
     return out_mp4, pub_id
 
 
