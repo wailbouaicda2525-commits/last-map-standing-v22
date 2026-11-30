@@ -130,9 +130,13 @@ def main() -> int:
     parser.add_argument("--out", default="state/lms_social_release_receipt.json")
     args = parser.parse_args()
     tiktok = wait_tiktok(args.tiktok_post_id)
-    facebook = wait_facebook(args.facebook_video_id)
+    fb_arg = str(args.facebook_video_id or "").strip().lower()
+    if fb_arg in {"skip", "none", "tiktok-only"}:
+        facebook = {"skipped": True, "reason": "owner-authorized TikTok-only preview release"}
+    else:
+        facebook = wait_facebook(args.facebook_video_id)
     receipt = {
-        "system": "Last Map Standing social warm-up",
+        "system": "Last Map Standing social release verification",
         "verified_at_utc": iso_now(),
         "tiktok": tiktok,
         "facebook": facebook,
