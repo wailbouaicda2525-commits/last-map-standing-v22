@@ -64,16 +64,16 @@ def _buffer_gql(query, variables=None):
 
 
 def get_buffer_tiktok_channel_id():
-    """Auto-discover your connected TikTok channelId in Buffer (zero manual ID hunting!)."""
+    """Discover and verify the exact Last Map Standing TikTok channel before every write."""
     override = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
-    if override:
-        return override
+    expected_name = os.environ.get("BUFFER_EXPECTED_TIKTOK_CHANNEL_NAME", "lastmapstanding").strip().lower()
 
     org_data = _buffer_gql("query { account { organizations { id name } } }")
     orgs = ((org_data.get("account") or {}).get("organizations")) or []
     if not orgs:
         raise RuntimeError("No Buffer organizations found for this BUFFER_API_KEY.")
 
+    tiktok_channels = []
     for org in orgs:
         ch_data = _buffer_gql(
             """
@@ -87,15 +87,29 @@ def get_buffer_tiktok_channel_id():
             """,
             {"orgId": org["id"]},
         )
-        channels = ch_data.get("channels") or []
-        for ch in channels:
+        for ch in ch_data.get("channels") or []:
             if str(ch.get("service", "")).lower() == "tiktok":
-                print(f"[BUFFER] Auto-discovered TikTok channel: {ch.get('name')} (id={ch['id']})")
-                return ch["id"]
+                tiktok_channels.append(ch)
 
-    raise RuntimeError(
-        "No connected TikTok channel found in Buffer! Open https://publish.buffer.com -> Connect Channel -> TikTok."
-    )
+    if override:
+        selected = next((ch for ch in tiktok_channels if str(ch.get("id")) == override), None)
+        if not selected:
+            raise RuntimeError("BUFFER_TIKTOK_CHANNEL_ID is not a connected TikTok channel in this Buffer account")
+    else:
+        matches = [ch for ch in tiktok_channels if expected_name in str(ch.get("name", "")).lower()]
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"Expected exactly one Buffer TikTok channel matching {expected_name!r}; found {len(matches)}"
+            )
+        selected = matches[0]
+
+    selected_name = str(selected.get("name") or "")
+    if expected_name and expected_name not in selected_name.lower():
+        raise RuntimeError(
+            f"Buffer channel safety mismatch: expected {expected_name!r}, received {selected_name!r}"
+        )
+    print(f"[BUFFER SAFETY] Verified TikTok channel: {selected_name} (id={selected['id']})")
+    return selected["id"]
 
 
 def upload_video_to_github_release(video_path):

@@ -1,8 +1,9 @@
 """SUPERNOVA — shared visual policy, scoped publication locks, and safety.
 
-General publishing remains fail-closed. The only scoped exception is the owner-approved
-Facebook Reels warm-up beginning 2026-11-30; non-Reel Facebook formats stay blocked.
-Every publisher must call assert_publish_unlocked() before its first network write.
+General publishing remains fail-closed. The scoped exceptions are the owner-approved
+Facebook Reels warm-up and the owner-approved Last Map Standing TikTok anti-block warm-up;
+non-Reel Facebook formats and all unrelated surfaces stay blocked. Every publisher must call
+assert_publish_unlocked() before its first network write.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ SYSTEM_NAME = "SUPERNOVA"
 SYSTEM_VERSION = "1.0-build"
 UNLOCK_TOKEN = "OWNER-APPROVED-SUPERNOVA-GO-LIVE"
 FB_REELS_UNLOCK_TOKEN = "OWNER-APPROVED-FACEBOOK-REELS-WARMUP-2026-11-30"
+TIKTOK_WARMUP_UNLOCK_TOKEN = "OWNER-APPROVED-LMS-TIKTOK-ANTI-BLOCK-WARMUP-2026-11-30"
 
 DESIGN: Dict[str, Any] = {
     "language": "en",
@@ -51,37 +53,59 @@ def facebook_reels_publishing_enabled() -> bool:
     return flag in {"1", "true", "yes", "on"} and token == FB_REELS_UNLOCK_TOKEN
 
 
+def tiktok_warmup_publishing_enabled() -> bool:
+    """Scoped owner unlock: LMS TikTok anti-block warm-up only."""
+    flag = os.environ.get("TIKTOK_WARMUP_PUBLISH_ENABLED", "0").strip().lower()
+    token = os.environ.get("TIKTOK_WARMUP_APPROVAL_TOKEN", "").strip()
+    return flag in {"1", "true", "yes", "on"} and token == TIKTOK_WARMUP_UNLOCK_TOKEN
+
+
 def _is_facebook_reel_surface(surface: str) -> bool:
     return str(surface or "").strip().lower().startswith("facebook reel")
 
 
+def _is_tiktok_surface(surface: str) -> bool:
+    return str(surface or "").strip().lower().startswith("tiktok")
+
+
 def assert_publish_unlocked(surface: str = "video") -> None:
-    """Fail closed; Facebook is permanently Reels-only and uses a scoped warm-up unlock."""
+    """Fail closed; only explicitly scoped Facebook Reels and LMS TikTok warm-ups may bypass the lock."""
     normalized = str(surface or "").strip().lower()
     if normalized.startswith("facebook") and not _is_facebook_reel_surface(surface):
         raise RuntimeError(f"[FACEBOOK REELS-ONLY POLICY] {surface} is disabled; only Reels may publish")
     if _is_facebook_reel_surface(surface) and facebook_reels_publishing_enabled():
         return
+    if _is_tiktok_surface(surface) and tiktok_warmup_publishing_enabled():
+        return
     if not publishing_enabled():
         raise RuntimeError(
             f"[SUPERNOVA PUBLISH LOCK] {surface} is blocked. Only the owner-approved "
-            "Facebook Reels warm-up is unlocked; all other publication surfaces remain locked."
+            "Facebook Reels and LMS TikTok anti-block warm-ups are unlocked; all other "
+            "publication surfaces remain locked."
         )
 
 
 def force_dry_run(requested_dry_run: bool = False) -> bool:
-    """Keep every surface dry-run except an explicitly scoped Facebook Reels job."""
-    is_fb_job = os.environ.get("FACEBOOK_REELS_JOB", "0").strip().lower() in {"1", "true", "yes", "on"}
+    """Keep every surface dry-run except an explicitly scoped warm-up job."""
+    truthy = {"1", "true", "yes", "on"}
+    is_fb_job = os.environ.get("FACEBOOK_REELS_JOB", "0").strip().lower() in truthy
+    is_tiktok_job = os.environ.get("TIKTOK_WARMUP_JOB", "0").strip().lower() in truthy
     if is_fb_job and facebook_reels_publishing_enabled():
+        return bool(requested_dry_run)
+    if is_tiktok_job and tiktok_warmup_publishing_enabled():
         return bool(requested_dry_run)
     return bool(requested_dry_run) or not publishing_enabled()
 
 
 def scheduled_build_is_held(event_name: str | None = None) -> bool:
-    """Hold locked scheduled builds, except the owner-approved Facebook Reels warm-up."""
+    """Hold locked scheduled builds, except explicitly scoped warm-up jobs."""
     event = (event_name if event_name is not None else os.environ.get("GITHUB_EVENT_NAME", "")).strip()
-    is_fb_job = os.environ.get("FACEBOOK_REELS_JOB", "0").strip().lower() in {"1", "true", "yes", "on"}
+    truthy = {"1", "true", "yes", "on"}
+    is_fb_job = os.environ.get("FACEBOOK_REELS_JOB", "0").strip().lower() in truthy
+    is_tiktok_job = os.environ.get("TIKTOK_WARMUP_JOB", "0").strip().lower() in truthy
     if is_fb_job and facebook_reels_publishing_enabled():
+        return False
+    if is_tiktok_job and tiktok_warmup_publishing_enabled():
         return False
     return event == "schedule" and not publishing_enabled()
 

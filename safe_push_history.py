@@ -81,6 +81,22 @@ def main():
         if merged_fb:
             rem["facebook_reels_warmup"] = merged_fb[-3000:]
 
+        # Preserve the TikTok anti-block warm-up ledger across retries and concurrent jobs.
+        merged_tt = list(rem.get("tiktok_warmup", []))
+        seen_tt = {
+            str(r.get("post_id", "")) for r in merged_tt
+            if isinstance(r, dict) and str(r.get("post_id", ""))
+        }
+        for row in loc.get("tiktok_warmup", []):
+            if not isinstance(row, dict):
+                continue
+            post_id = str(row.get("post_id", ""))
+            if post_id and post_id not in seen_tt:
+                merged_tt.append(row)
+                seen_tt.add(post_id)
+        if merged_tt:
+            rem["tiktok_warmup"] = merged_tt[-3000:]
+
         with open(hist_path, "w", encoding="utf-8") as f:
             json.dump(rem, f, indent=2)
 

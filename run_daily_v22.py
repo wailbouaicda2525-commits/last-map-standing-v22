@@ -121,6 +121,51 @@ def _record_facebook_reels_warmup_slot(video_id: str, scenario_id: str) -> None:
         json.dump(hist, fh, indent=2)
 
 
+def _tiktok_warmup_remaining(requested_count: int, dry_run: bool) -> int:
+    """Enforce the UTC daily cap even if the external trigger retries."""
+    if dry_run:
+        return requested_count
+    hist_path = os.path.join(BASE_DIR, "published_history.json")
+    hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    rows = [
+        row for row in hist.get("tiktok_warmup", [])
+        if isinstance(row, dict) and str(row.get("date") or "") == today
+    ]
+    try:
+        daily_cap = max(0, int(os.environ.get("TIKTOK_WARMUP_DAILY_CAP", str(requested_count))))
+    except ValueError as exc:
+        raise RuntimeError("TIKTOK_WARMUP_DAILY_CAP must be an integer") from exc
+    remaining = max(0, daily_cap - len(rows))
+    allowed = min(requested_count, remaining)
+    print(
+        f"[TIKTOK WARM-UP GUARD] date={today} cap={daily_cap} already_accepted={len(rows)} "
+        f"requested={requested_count} allowed={allowed}",
+        flush=True,
+    )
+    return allowed
+
+
+def _record_tiktok_warmup_post(post_id: str, scenario_id: str) -> None:
+    """Record each accepted Buffer write so retries cannot exceed the warm-up cap."""
+    hist_path = os.path.join(BASE_DIR, "published_history.json")
+    hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    row = {
+        "date": now.strftime("%Y-%m-%d"),
+        "utc": now.strftime("%H:%M:%S"),
+        "post_id": str(post_id),
+        "scenario_id": str(scenario_id),
+        "status": "accepted_by_buffer",
+    }
+    rows = hist.setdefault("tiktok_warmup", [])
+    if not any(str(existing.get("post_id") or "") == str(post_id) for existing in rows if isinstance(existing, dict)):
+        rows.append(row)
+    with open(hist_path, "w", encoding="utf-8") as fh:
+        json.dump(hist, fh, indent=2)
+
+
 def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
     if not _facebook_reels_warmup_slot_available(dry_run):
         return None, None
@@ -548,6 +593,8 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
         print(f"{tag} Add BUFFER_API_KEY secret for 100% AUTOMATIC PUBLIC publishing ($0/mo unlimited via Buffer Free)!")
 
     mark_published(sc, mode="tiktok", video_id=pub_id or f"artifact_{sc['id']}")
+    if pub_id:
+        _record_tiktok_warmup_post(str(pub_id), sc["id"])
     return out_mp4, pub_id
 
 
@@ -575,6 +622,10 @@ def main():
 
     if args.mode == "tiktok":
         n_batch = max(1, min(5, int(args.count or 1)))
+        n_batch = _tiktok_warmup_remaining(n_batch, args.dry_run)
+        if n_batch <= 0:
+            print("[TIKTOK WARM-UP GUARD] Daily cap already reached — clean no-op.", flush=True)
+            return
         if n_batch > 1 and args.scenario_id:
             print("[TIKTOK] --scenario-id supplied -> using it for Video 1 and auto-picking fresh scenarios for the rest.")
 

@@ -30,6 +30,17 @@ on:
 permissions:
   contents: write
 
+env:
+  # Owner-approved, TikTok-only exception. It does not unlock YouTube, long-form, or other surfaces.
+  TIKTOK_WARMUP_JOB: "1"
+  TIKTOK_WARMUP_PUBLISH_ENABLED: "1"
+  TIKTOK_WARMUP_APPROVAL_TOKEN: "OWNER-APPROVED-LMS-TIKTOK-ANTI-BLOCK-WARMUP-2026-11-30"
+  BUFFER_EXPECTED_TIKTOK_CHANNEL_NAME: "lastmapstanding"
+
+concurrency:
+  group: last-map-standing-tiktok-anti-block-warmup
+  cancel-in-progress: false
+
 jobs:
   publish_tiktok_public_batch:
     runs-on: ubuntu-latest
@@ -122,6 +133,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIKTOK_WARMUP_DAILY_CAP: ${{ steps.warmup.outputs.count }}
         run: |
           CNT="${{ steps.warmup.outputs.count }}"
           EXTRA=""
