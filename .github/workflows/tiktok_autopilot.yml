@@ -99,7 +99,10 @@ jobs:
               cnt = max(1, min(4, int(req)))
               phase = f"MANUAL OVERRIDE (count={cnt})"
           elif external_cron or event == "schedule":
-              if 1 <= campaign_day <= 4:
+              if campaign_day <= 0:
+                  cnt = 0
+                  phase = "Day 0 already published manually"
+              elif 1 <= campaign_day <= 4:
                   windows = {
                       1: (879, 909), 2: (639, 669), 3: (789, 819), 4: (589, 619),
                   }
