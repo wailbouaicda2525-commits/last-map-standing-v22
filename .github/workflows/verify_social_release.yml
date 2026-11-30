@@ -1,0 +1,66 @@
+name: Last Map Standing — Verify TikTok & Facebook Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tiktok_post_id:
+        description: 'Accepted Buffer TikTok post ID'
+        required: true
+        type: string
+      facebook_video_id:
+        description: 'Accepted Facebook Reel video ID'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lms-social-release-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install verification runtime
+        run: pip install --no-cache-dir requests
+
+      - name: Verify both live platform states and public links
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ secrets.BUFFER_TIKTOK_CHANNEL_ID }}
+          BUFFER_EXPECTED_TIKTOK_CHANNEL_NAME: 'lastmapstanding'
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: |
+          python3 verify_lms_social_release.py \
+            --tiktok-post-id '${{ inputs.tiktok_post_id }}' \
+            --facebook-video-id '${{ inputs.facebook_video_id }}'
+
+      - name: Persist verified release receipt
+        run: |
+          git config user.name 'LastMapStanding Bot'
+          git config user.email 'bot@lastmapstanding.local'
+          git add state/lms_social_release_receipt.json
+          git commit -m 'chore(lms): persist verified social release [skip ci]'
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Upload verification receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: lms-social-release-${{ github.run_id }}
+          path: state/lms_social_release_receipt.json
+          retention-days: 30
