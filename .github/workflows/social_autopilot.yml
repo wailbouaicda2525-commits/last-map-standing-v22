@@ -157,6 +157,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TIKTOK_WARMUP_JOB: '1'
           TIKTOK_WARMUP_PUBLISH_ENABLED: '1'
+          TIKTOK_WARMUP_APPROVAL_TOKEN: 'OWNER-APPROVED-LMS-TIKTOK-ANTI-BLOCK-WARMUP-2026-11-30'
           TIKTOK_ENDLESS_RANDOM_MODE: '1'
           TIKTOK_DELAY_MIN: ${{ needs.policy.outputs.tt_delay_min }}
           TIKTOK_DELAY_MAX: ${{ needs.policy.outputs.tt_delay_max }}
