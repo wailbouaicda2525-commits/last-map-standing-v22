@@ -24,7 +24,8 @@
     "tiktok:world_shrinking_zone_atlantic",
     "tiktok:us_shrinking_zone_heartland",
     "tiktok:hitler_rise_collapse_1933_1945",
-    "tiktok:napoleon_rise_waterloo_1799_1815"
+    "tiktok:napoleon_rise_waterloo_1799_1815",
+    "longform:europe_zero_gas"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -46,11 +47,12 @@
     "Outside the Circle = Erased: Watch 195 Countries Shrink to 1",
     "Outside the Shrinking Zone = Gone: Which U.S. State Wins?",
     "How Propaganda Built a Dictatorship \u2014 And How One Blunder Ended It",
-    "From Unknown Artillery Officer to Emperor of Europe \u2014 And His Fatal Mistake"
+    "From Unknown Artillery Officer to Emperor of Europe \u2014 And His Fatal Mistake",
+    "Zero External Energy in Europe: Which Nation Keeps the Lights On All Winter?"
   ],
-  "count": 25,
-  "last_updated_utc": "2026-12-01T11:39:31.253903+00:00",
-  "last_video_id": "6b0eb1f2f3186855007ff54b",
+  "count": 26,
+  "last_updated_utc": "2026-12-01T15:32:02.511650+00:00",
+  "last_video_id": "pW8mDAIi278",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -146,6 +148,13 @@
       "cover_file": "HX_TIKTOK_65S_napoleon_rise_waterloo_1799_1815.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-01T11:39:31.255335+00:00"
+    },
+    {
+      "scenario_id": "longform:europe_zero_gas",
+      "sha256": "82035fc25cdea4587aa21768291c645c3caeee2b09107e39f43fdc309b2ce5b2",
+      "cover_file": "LMS_THUMB_europe_zero_gas.jpg",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-01T15:32:02.512414+00:00"
     }
   ]
 }
