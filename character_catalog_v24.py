@@ -511,6 +511,10 @@ CURATED_CHARACTERS: List[Dict[str, Any]] = [
     },
 ]
 
+from character_catalog_extra_v24 import EXTRA_CURATED_CHARACTERS
+
+CURATED_CHARACTERS.extend(EXTRA_CURATED_CHARACTERS)
+
 
 def _load_history() -> Dict[str, Any]:
     if os.path.exists(HISTORY_PATH):
