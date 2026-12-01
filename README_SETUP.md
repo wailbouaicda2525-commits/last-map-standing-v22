@@ -5,10 +5,8 @@
 2. Unzip `LastMapStanding-V22-SAUL-BASS-ENGINE.zip` on your PC.
 3. Click **Add file -> Upload files** on GitHub and drag-and-drop all files and folders (`*.py`, `channel_config.json`, `published_history.json`, `requirements.txt`, `maps/`, `fonts/`).
 4. **IMPORTANT (GitHub Web UI hides `.github` folders on drag-and-drop!):**
-   - Click **Add file -> Create new file**
-   - Type: `.github/workflows/short_autopilot.yml` and paste the contents from `workflows_copy/short_autopilot.yml` -> Commit.
-   - Click **Add file -> Create new file**
-   - Type: `.github/workflows/longform_autopilot.yml` and paste the contents from `workflows_copy/longform_autopilot.yml` -> Commit.
+   - `.github/workflows/social_autopilot.yml` runs **History Unsealed Archives** (TikTok endless ~4–5h random historical figure dossiers) and **Last Map Standing** (Facebook Reels 65s+).
+   - `.github/workflows/longform_autopilot.yml` runs **Last Map Standing** YouTube Long-Form (zero YouTube Shorts).
 
 ## 2) Add GitHub Secrets (`Settings -> Secrets and variables -> Actions`)
 - `YOUTUBE_CLIENT_ID` — From Google Cloud Console (set OAuth Publishing Status to **In Production** so your refresh token NEVER expires!)
@@ -18,7 +16,8 @@
 - `GEMINI_API_KEY` — Free Gemini backup key (optional)
 - `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` — Optional live upload alerts
 
-## 3) Automatic 5+ Year Publishing Schedule ($0/month)
-- **3 Vertical Shorts / day** (`19 11,16,21 * * *` UTC — off-peak odd minutes, zero queue lag)
-- **1 Full 10-14 Minute Documentary / 2 days** (`47 17 1-31/2 * *` UTC — with custom Saul Bass Poster Thumbnail + Auto-Chapters)
-- **Auto-commits `published_history.json`** after every upload so GitHub Actions NEVER disables cron workflows even after 5+ years!
+## 3) Automatic Publishing Schedule ($0/month)
+- **TikTok (`History Unsealed Archives`):** 5 staggered UTC triggers/day (~4–5h random spacing, endless, zero static miniature).
+- **Facebook Reels (`Last Map Standing`):** 65s+ vertical map simulations via `social_autopilot.yml`.
+- **YouTube (`Last Map Standing`):** Daily 10–14 minute Long-Form Documentary (zero YouTube Shorts).
+- **Auto-commits `published_history.json`** after every upload so GitHub Actions stays active indefinitely.

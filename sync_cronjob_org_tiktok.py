@@ -19,14 +19,6 @@ OWNER = "wailbouaicda2525-commits"
 
 JOBS = [
     {
-        "title": "Arena • LMS TikTok Daily GitHub Trigger",
-        "repo": "last-map-standing-v22",
-        "workflow": "tiktok_autopilot.yml",
-        "hour": 6,
-        "minute": 11,
-        "inputs": {"external_cron": "true", "count": "auto", "publish_now": "false"},
-    },
-    {
         "title": "Arena • BTC V41 Character TikTok Daily GitHub Trigger",
         "repo": "behind-the-curtain-v15",
         "workflow": "v41_napoleon_character_tiktok_60s.yml",
