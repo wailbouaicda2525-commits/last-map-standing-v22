@@ -563,7 +563,7 @@ def _build_minimal_grid_cover_rgba(char: Dict[str, Any], hero_plate: Image.Image
     max_tw = W - 210
     if len(name_lines) == 1:
         fn = _fit_font(d, name_lines[0], FONT_ANTON, max_tw, 138, 70)
-        cy = 1485
+        cy = 1455
         d.text((W // 2, cy + 5), name_lines[0], font=fn, fill=(0, 0, 0, 225),
                stroke_width=8, stroke_fill=(0, 0, 0, 225), anchor="mm")
         d.text((W // 2, cy), name_lines[0], font=fn, fill=(255, 255, 255, 255),
@@ -574,7 +574,7 @@ def _build_minimal_grid_cover_rgba(char: Dict[str, Any], hero_plate: Image.Image
         f_min_sz = min(getattr(f1, "size", 96), getattr(f2, "size", 96))
         f_both = get_font(FONT_ANTON, f_min_sz)
         line_h = int(f_min_sz * 1.06)
-        y0 = 1480 - line_h // 2
+        y0 = 1435 - line_h // 2
         for li, nl in enumerate(name_lines):
             cy = y0 + li * line_h
             d.text((W // 2, cy + 5), nl, font=f_both, fill=(0, 0, 0, 225),
