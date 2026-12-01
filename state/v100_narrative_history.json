@@ -12,5 +12,12 @@
     "architecture_id": "geographic_chain_reaction",
     "architecture_name": "Geographic Chain Reaction",
     "created_at_utc": "2026-11-30T13:54:32.798690+00:00"
+  },
+  {
+    "topic": "Zero External Energy in Europe: Which Nation Keeps the Lights On All Winter?",
+    "year": 365,
+    "architecture_id": "reverse_model",
+    "architecture_name": "Reverse Model",
+    "created_at_utc": "2026-12-01T14:21:32.484173+00:00"
   }
 ]

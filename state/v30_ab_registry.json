@@ -102,5 +102,31 @@
     "active_variant": 0,
     "debate_comment_posted": true,
     "swap_history": []
+  },
+  "pW8mDAIi278": {
+    "brand": "last_map_standing",
+    "published_utc": "2026-12-01T22:08:00Z",
+    "scheduled_publish_at": "2026-12-01T22:08:00Z",
+    "original_title": "Zero External Energy in Europe: Which Nation Keeps the Lights On All Winter?",
+    "titles": [
+      "Zero External Energy in Europe: Which Nation Keeps the Lights On All Winter?",
+      "Which Country Keeps the Lights On All Winter?",
+      "Europe’s Secret Power Survivor Revealed"
+    ],
+    "thumbs": {
+      "A": "state/v30_ab/pW8mDAIi278/thumb_A.jpg",
+      "B": "state/v30_ab/pW8mDAIi278/thumb_B_v31.jpg",
+      "C": "state/v30_ab/pW8mDAIi278/thumb_C_v31.jpg"
+    },
+    "locked_v40": false,
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "variant_started_utc": "2026-12-01T22:08:00Z",
+    "variant_start_views": 0,
+    "ab_results": {},
+    "active_variant": 0,
+    "debate_comment_posted": false,
+    "swap_history": [],
+    "pending_debate_comment": "If Europe can survive a winter without any imports, should other regions aim for total energy independence or is that just unrealistic idealism?"
   }
 }
