@@ -1,11 +1,11 @@
 {
   "brand": "Last Map Standing",
-  "scenario_id": "us_ocean_rise_100m",
-  "slot": "owner-after-2h",
-  "tiktok_post_id": "6b0dbc9c1905b1dabbca28a9",
-  "facebook_reel_id": "1664995758701787",
-  "miniature_sha256": "71795c326f66e20ece09e986b81fe24477b7e7b22e8dd008f77324c62f7036ad",
+  "scenario_id": "us_shrinking_zone_heartland",
+  "slot": "peak-b",
+  "tiktok_post_id": "6b0e8c08b4f5393b0ca8a2c5",
+  "facebook_reel_id": "1154829867529458",
+  "miniature_sha256": "97f829c3fd7e179feacbdbd1ff166c0f3db11332c2c650f23cffa9b9ebc9d518",
   "miniature_unique": true,
   "visual_identity": "LMS GEO-DATA SATELLITE MAP",
-  "published_at_utc": "2026-11-30T18:13:10.015113+00:00"
+  "published_at_utc": "2026-12-01T08:58:09.237719+00:00"
 }
