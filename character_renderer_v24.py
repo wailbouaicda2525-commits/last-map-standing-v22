@@ -527,6 +527,64 @@ def _draw_edge_scrims(canvas: Image.Image) -> None:
     canvas.alpha_composite(grad)
 
 
+def _build_minimal_grid_cover_rgba(char: Dict[str, Any], hero_plate: Image.Image) -> Image.Image:
+    """
+    Build a 1080x1920 Sunny-Day-inspired minimalist TikTok Grid Cover for Frame 0 ONLY (0.033s).
+    Features full-bleed archival portrait, clean nested thin white frames inside the 3:4 grid
+    safe area, and bold centered figure title near the bottom with zero extra clutter.
+    """
+    W, H = 1080, 1920
+    bg_crop = _crop_cover_ken_burns(hero_plate, W, H, zoom=1.05, pan_x=0.0, pan_y=-0.06)
+    canvas = bg_crop.convert("RGBA")
+
+    # Subtle bottom gradient scrim so white title pops over any archival tone
+    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad, "RGBA")
+    for y in range(620):
+        a = int(215 * ((y / 620.0) ** 1.35))
+        gd.line((0, H - 620 + y, W, H - 620 + y), fill=(6, 7, 10, a))
+    canvas.alpha_composite(grad)
+
+    d = ImageDraw.Draw(canvas, "RGBA")
+
+    # Double nested thin white frames (placed inside TikTok 3:4 profile grid crop: y=260..1660)
+    d.rounded_rectangle((56, 260, W - 56, H - 260), radius=26, outline=(255, 255, 255, 200), width=3)
+    d.rounded_rectangle((78, 282, W - 78, H - 282), radius=20, outline=(255, 255, 255, 135), width=2)
+
+    # Bold centered figure name only (bottom-center inside the nested frame)
+    name = str(char.get("name", "ARCHIVE")).upper()
+    name_parts = name.split()
+    if len(name_parts) >= 2 and len(name) > 10:
+        mid = len(name_parts) // 2
+        name_lines = [" ".join(name_parts[:mid]), " ".join(name_parts[mid:])]
+    else:
+        name_lines = [name]
+
+    max_tw = W - 210
+    if len(name_lines) == 1:
+        fn = _fit_font(d, name_lines[0], FONT_ANTON, max_tw, 138, 70)
+        cy = 1485
+        d.text((W // 2, cy + 5), name_lines[0], font=fn, fill=(0, 0, 0, 225),
+               stroke_width=8, stroke_fill=(0, 0, 0, 225), anchor="mm")
+        d.text((W // 2, cy), name_lines[0], font=fn, fill=(255, 255, 255, 255),
+               stroke_width=4, stroke_fill=(10, 10, 14, 240), anchor="mm")
+    else:
+        f1 = _fit_font(d, name_lines[0], FONT_ANTON, max_tw, 124, 62)
+        f2 = _fit_font(d, name_lines[1], FONT_ANTON, max_tw, 124, 62)
+        f_min_sz = min(getattr(f1, "size", 96), getattr(f2, "size", 96))
+        f_both = get_font(FONT_ANTON, f_min_sz)
+        line_h = int(f_min_sz * 1.06)
+        y0 = 1480 - line_h // 2
+        for li, nl in enumerate(name_lines):
+            cy = y0 + li * line_h
+            d.text((W // 2, cy + 5), nl, font=f_both, fill=(0, 0, 0, 225),
+                   stroke_width=8, stroke_fill=(0, 0, 0, 225), anchor="mm")
+            d.text((W // 2, cy), nl, font=f_both, fill=(255, 255, 255, 255),
+                   stroke_width=4, stroke_fill=(10, 10, 14, 240), anchor="mm")
+
+    return canvas
+
+
 def _build_poster_cover_rgba(char: Dict[str, Any], hero_plate: Image.Image) -> Image.Image:
     """
     Build the flagship 1080x1920 Behance Swiss Editorial Noir Poster Cover.
@@ -797,6 +855,10 @@ def render_character_9x16(
         blurred_bgs.append(bg)
 
     grain_tiles = _build_grain_tiles(seed=sum(ord(c) for c in char["id"]) % 9999)
+    frame0_cover_bgr = cv2.cvtColor(
+        np.array(_build_minimal_grid_cover_rgba(char, cover_portrait).convert("RGB")),
+        cv2.COLOR_RGB2BGR,
+    )
 
     t_hook_end = 0.0
     beat_starts, t_verdict_start = compute_synced_beat_schedule(char, words, t_hook_end, total_dur)
@@ -828,6 +890,11 @@ def render_character_9x16(
 
     try:
         for fidx in range(total_frames):
+            # Single Frame 0 (0.033s) minimalist TikTok Grid Cover for Buffer thumbnailOffset=0
+            if fidx == 0:
+                proc.stdin.write(frame0_cover_bgr.tobytes())
+                continue
+
             t = fidx / float(fps)
 
             is_verdict = t >= t_verdict_start
