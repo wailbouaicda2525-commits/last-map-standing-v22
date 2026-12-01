@@ -154,7 +154,7 @@ jobs:
         if: steps.warmup.outputs.count != '0'
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Generate V23 Geo-Cinema Satellite 64-70s Videos & Schedule Randomly in US Peak Hours
+      - name: Generate Behance Swiss Editorial Noir Historical Character 64-70s Videos
         if: steps.warmup.outputs.count != '0'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
@@ -184,9 +184,9 @@ jobs:
         with:
           name: tiktok-public-batch-${{ github.run_number }}
           path: |
-            tiktok_out/*LMS_TIKTOK_65S_*.mp4
-            tiktok_out/*LMS_TIKTOK_COVER_*.jpg
-            tiktok_out/*LMS_TIKTOK_CAPTION_*.txt
+            tiktok_out/*_TIKTOK_65S_*.mp4
+            tiktok_out/*_TIKTOK_COVER_*.jpg
+            tiktok_out/*_TIKTOK_CAPTION_*.txt
             tiktok_out/ALL_TIKTOK_CAPTIONS.txt
           retention-days: 7
 

@@ -1,32 +1,42 @@
-name: Last Map Standing — TikTok + Facebook Unified Social Ramp (3→4/Day)
+name: Social Autopilot — History Unsealed Archives (TikTok Endless ~4-5h Random) + Facebook LMS Reels
 
 on:
   schedule:
-    # US/EU peak windows. Each run adds an OS-random 2–42 minute offset.
-    # 2026-12-01..2026-12-10: slots A/B/C (3 episodes/day).
-    # 2026-12-11 onward: slots X/A/B/C (4 episodes/day forever).
-    - cron: '35 9 * * *'   # X — permanent fourth slot from day 11
-    - cron: '5 13 * * *'   # A — EU afternoon / US morning
-    - cron: '5 18 * * *'   # B — EU evening / US midday
-    - cron: '5 22 * * *'   # C — US afternoon/evening
+    # History Unsealed Archives (TikTok): endless ~4-5h staggered UTC triggers + random 6..56m Buffer offset
+    # -> real publish gaps organically wander between ~3h55m and ~5h25m at irregular human minutes/seconds.
+    # Facebook (Last Map Standing Reels): 3/day (days 1-10) -> 4/day (day 11+) on slots X/A/B/C.
+    - cron: '17 0 * * *'   # TikTok endless slot 1
+    - cron: '43 4 * * *'   # TikTok endless slot 2 (~4h26m + random jitter)
+    - cron: '29 9 * * *'   # TikTok endless slot 3 (~4h46m + random jitter) + FB peak-x (day 11+)
+    - cron: '5 13 * * *'   # FB peak-a
+    - cron: '11 14 * * *'  # TikTok endless slot 4 (~4h42m + random jitter)
+    - cron: '5 18 * * *'   # FB peak-b
+    - cron: '53 18 * * *'  # TikTok endless slot 5 (~4h42m + random jitter; next 00:17 is ~5h24m)
+    - cron: '5 22 * * *'   # FB peak-c
   workflow_dispatch:
     inputs:
+      target:
+        description: 'Platform(s) to run'
+        required: false
+        default: 'tiktok_only'
+        type: choice
+        options: ['tiktok_only', 'both', 'facebook_only']
+      wait_minutes:
+        description: 'Initial delay in minutes before first post (default 20 = ~20 min from launch)'
+        required: false
+        default: '20'
       publish_owner_release:
-        description: 'Owner-authorized one episode cross-post to TikTok + Facebook'
+        description: 'Optional Facebook LMS owner release override'
         required: false
         default: 'false'
         type: choice
         options: ['false', 'true']
       confirm:
-        description: 'Enter PUBLISH_LMS_SOCIAL_EPISODE_NOW'
+        description: 'Required only if publish_owner_release=true (PUBLISH_LMS_SOCIAL_EPISODE_NOW)'
         required: false
         default: ''
-      wait_minutes:
-        description: 'Optional wait before build (used for the owner two-hour release)'
-        required: false
-        default: '0'
       scenario_id:
-        description: 'Optional scenario override'
+        description: 'Optional character_id (TikTok) or scenario_id (Facebook)'
         required: false
         default: ''
 
@@ -38,11 +48,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  crosspost-one-episode:
+  policy:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    outputs:
+      run_tiktok: ${{ steps.policy.outputs.run_tiktok }}
+      run_facebook: ${{ steps.policy.outputs.run_facebook }}
+      slot: ${{ steps.policy.outputs.slot }}
+      cap: ${{ steps.policy.outputs.cap }}
+      owner: ${{ steps.policy.outputs.owner }}
+      tt_delay_min: ${{ steps.policy.outputs.tt_delay_min }}
+      tt_delay_max: ${{ steps.policy.outputs.tt_delay_max }}
+      phase: ${{ steps.policy.outputs.phase }}
     steps:
-      - name: Evaluate 10-day 3/day then permanent 4/day policy
+      - name: Evaluate endless ~4-5h random TikTok + Facebook LMS policy
         id: policy
         shell: python3 {0}
         env:
@@ -50,61 +68,165 @@ jobs:
           SCHEDULE_EXPR: ${{ github.event.schedule || '' }}
           OWNER_RELEASE: ${{ inputs.publish_owner_release || 'false' }}
           CONFIRM: ${{ inputs.confirm || '' }}
+          TARGET: ${{ inputs.target || 'tiktok_only' }}
+          WAIT_MINUTES: ${{ inputs.wait_minutes || '20' }}
         run: |
           import datetime as dt, os
           now = dt.datetime.now(dt.timezone.utc)
           today = now.date()
           start = dt.date(2026, 12, 1)
           day = (today - start).days + 1
-          owner = os.environ.get('OWNER_RELEASE','false').lower() == 'true'
-          if owner:
-              if os.environ.get('CONFIRM') != 'PUBLISH_LMS_SOCIAL_EPISODE_NOW':
-                  raise SystemExit('Owner confirmation is missing or invalid')
-              run, slot, cap, phase = True, 'owner-after-2h', 2, 'owner one-time cross-post'
-          else:
-              slot = {
-                  '35 9 * * *': 'peak-x', '5 13 * * *': 'peak-a',
-                  '5 18 * * *': 'peak-b', '5 22 * * *': 'peak-c',
-              }.get(os.environ.get('SCHEDULE_EXPR',''), 'unknown')
-              cap = 3 if 1 <= day <= 10 else (4 if day >= 11 else 0)
-              allowed = {'peak-a','peak-b','peak-c'} if cap == 3 else ({'peak-x','peak-a','peak-b','peak-c'} if cap == 4 else set())
-              run = os.environ.get('EVENT_NAME') == 'schedule' and slot in allowed
-              phase = f'day {day}: {cap}/day' if day >= 1 else 'not started'
-          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-              out.write(f"run={str(run).lower()}\nslot={slot}\ncap={cap}\nowner={str(owner).lower()}\nphase={phase}\n")
-          print(f'[LMS SOCIAL POLICY] {today} {phase} slot={slot} run={run}')
+          event = os.environ.get('EVENT_NAME', '')
+          owner = os.environ.get('OWNER_RELEASE', 'false').lower() == 'true'
+          target = os.environ.get('TARGET', 'tiktok_only').strip().lower()
+          wait_m = max(0, min(180, int(os.environ.get('WAIT_MINUTES', '20') or '20')))
 
+          if event == 'workflow_dispatch':
+              if owner and os.environ.get('CONFIRM') != 'PUBLISH_LMS_SOCIAL_EPISODE_NOW':
+                  raise SystemExit('Facebook owner confirmation is missing or invalid')
+              run_tt_base = target in ('tiktok_only', 'both')
+              run_fb_base = owner and target in ('facebook_only', 'both')
+              slot = 'manual-20m-start'
+              cap = 4
+              # Schedule first TikTok video ~20 min after launch (organic 18..23m range, never robotic exact)
+              tt_dmin = max(0, wait_m - 2) if wait_m >= 5 else 0
+              tt_dmax = wait_m + 3 if wait_m >= 5 else 0
+              phase = f'manual start (first video ~{wait_m}m)'
+          else:
+              sched = os.environ.get('SCHEDULE_EXPR', '')
+              tt_slots = {
+                  '17 0 * * *': 'hua-00',
+                  '43 4 * * *': 'hua-04',
+                  '29 9 * * *': 'hua-09',
+                  '11 14 * * *': 'hua-14',
+                  '53 18 * * *': 'hua-18',
+              }
+              fb_slots = {
+                  '29 9 * * *': 'peak-x',
+                  '5 13 * * *': 'peak-a',
+                  '5 18 * * *': 'peak-b',
+                  '5 22 * * *': 'peak-c',
+              }
+              cap = 3 if 1 <= day <= 10 else (4 if day >= 11 else 0)
+              fb_allowed = {'peak-a', 'peak-b', 'peak-c'} if cap == 3 else ({'peak-x', 'peak-a', 'peak-b', 'peak-c'} if cap == 4 else set())
+              run_tt_base = (event == 'schedule') and (sched in tt_slots)
+              fb_slot = fb_slots.get(sched, 'unknown')
+              run_fb_base = (event == 'schedule') and (fb_slot in fb_allowed)
+              slot = tt_slots.get(sched, fb_slot)
+              # Random 6..56 min Buffer offset so gaps naturally vary ~4h..5h+ without robotic regularity
+              tt_dmin, tt_dmax = 6, 56
+              phase = f'endless ~4-5h random (slot={slot})'
+
+          run_tt = run_tt_base and target in ('both', 'tiktok_only')
+          run_fb = run_fb_base and target in ('both', 'facebook_only')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"run_tiktok={str(run_tt).lower()}\n")
+              out.write(f"run_facebook={str(run_fb).lower()}\n")
+              out.write(f"slot={slot}\ncap={cap}\nowner={str(owner).lower()}\n")
+              out.write(f"tt_delay_min={tt_dmin}\ntt_delay_max={tt_dmax}\nphase={phase}\n")
+          print(f'[SOCIAL POLICY] {today} {phase} tiktok={run_tt} facebook={run_fb} tt_jitter={tt_dmin}..{tt_dmax}m')
+
+  tiktok-historical-character:
+    needs: policy
+    if: needs.policy.outputs.run_tiktok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install production dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Render & schedule History Unsealed Archives 65s+ video (No miniature, random ~4-5h Buffer dueAt)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ secrets.BUFFER_TIKTOK_CHANNEL_ID }}
+          BUFFER_EXPECTED_TIKTOK_CHANNEL_NAME: 'lastmapstanding,history unsealed archives,historyunsealedarchives'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIKTOK_WARMUP_JOB: '1'
+          TIKTOK_WARMUP_PUBLISH_ENABLED: '1'
+          TIKTOK_ENDLESS_RANDOM_MODE: '1'
+          TIKTOK_DELAY_MIN: ${{ needs.policy.outputs.tt_delay_min }}
+          TIKTOK_DELAY_MAX: ${{ needs.policy.outputs.tt_delay_max }}
+        run: |
+          EXTRA=()
+          if [ -n "${{ inputs.scenario_id || '' }}" ]; then EXTRA+=(--scenario-id "${{ inputs.scenario_id }}"); fi
+          python3 run_daily_v22.py --mode tiktok --count 1 --out-dir tiktok_out "${EXTRA[@]}"
+
+      - name: Persist TikTok character history cleanly
+        if: always()
+        run: |
+          python3 safe_push_history.py "chore(tiktok): log History Unsealed Archives episode [skip ci]"
+          if [ -f state/tiktok_character_release_receipt.json ]; then
+            git config user.name 'History Unsealed Archives Bot'
+            git config user.email 'bot@lastmapstanding.local'
+            git add state/tiktok_character_release_receipt.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'chore(tiktok): save character release receipt [skip ci]'
+              git pull --rebase --autostash origin main
+              git push origin HEAD:main
+            fi
+          fi
+
+      - name: Upload TikTok Character artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hua-tiktok-${{ github.run_id }}
+          path: |
+            tiktok_out/*.mp4
+            tiktok_out/*CAPTION*.txt
+            state/tiktok_character_release_receipt.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  facebook-lms-reel:
+    needs: policy
+    if: needs.policy.outputs.run_facebook == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
       - name: Owner release wait
-        if: steps.policy.outputs.run == 'true' && steps.policy.outputs.owner == 'true'
+        if: needs.policy.outputs.owner == 'true'
         shell: python3 {0}
         env:
           WAIT_MINUTES: ${{ inputs.wait_minutes || '0' }}
         run: |
           import os, time
-          minutes = max(0, min(130, int(os.environ.get('WAIT_MINUTES','0'))))
+          minutes = max(0, min(130, int(os.environ.get('WAIT_MINUTES', '0'))))
           if minutes:
               print(f'[OWNER RELEASE WAIT] sleeping {minutes} minutes before build', flush=True)
               time.sleep(minutes * 60)
 
-      - name: Random US/EU peak offset
-        if: steps.policy.outputs.run == 'true' && steps.policy.outputs.owner != 'true'
+      - name: Random US/EU peak offset (Facebook Reels)
+        if: needs.policy.outputs.owner != 'true'
         shell: python3 {0}
         run: |
           import random, time
           delay = random.SystemRandom().randint(120, 2520)
-          print(f'[RANDOM PEAK OFFSET] {delay}s ({delay/60:.1f} min)', flush=True)
+          print(f'[FB REELS RANDOM PEAK OFFSET] {delay}s ({delay/60:.1f} min)', flush=True)
           time.sleep(delay)
 
       - name: Checkout repository
-        if: steps.policy.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Reject duplicate daily slot
-        if: steps.policy.outputs.run == 'true'
+      - name: Reject duplicate daily Facebook slot
         env:
-          SOCIAL_SLOT: ${{ steps.policy.outputs.slot }}
+          SOCIAL_SLOT: ${{ needs.policy.outputs.slot }}
         run: |
           python3 - <<'PY'
           import datetime as dt, json, os
@@ -112,71 +234,48 @@ jobs:
           p=Path('published_history.json'); h=json.loads(p.read_text()) if p.exists() else {}
           today=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d'); slot=os.environ['SOCIAL_SLOT']
           if any(r.get('date')==today and r.get('slot')==slot for r in h.get('facebook_reels_warmup',[])):
-              raise SystemExit(f'Duplicate social slot blocked: {today}/{slot}')
+              raise SystemExit(f'Duplicate Facebook slot blocked: {today}/{slot}')
           PY
 
       - name: Set up Python 3.11
-        if: steps.policy.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
 
       - name: Install production dependencies
-        if: steps.policy.outputs.run == 'true'
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Render one unique episode and cross-post the same asset to TikTok and Facebook
-        if: steps.policy.outputs.run == 'true'
+      - name: Render & publish 65s+ Last Map Standing Reel (Facebook ONLY)
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          BUFFER_TIKTOK_CHANNEL_ID: ${{ secrets.BUFFER_TIKTOK_CHANNEL_ID }}
-          BUFFER_EXPECTED_TIKTOK_CHANNEL_NAME: 'lastmapstanding'
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          TIKTOK_WARMUP_JOB: '1'
-          TIKTOK_WARMUP_PUBLISH_ENABLED: '1'
-          TIKTOK_WARMUP_APPROVAL_TOKEN: 'OWNER-APPROVED-LMS-TIKTOK-ANTI-BLOCK-WARMUP-2026-11-30'
-          TIKTOK_WARMUP_DAILY_CAP: ${{ steps.policy.outputs.cap }}
-          TIKTOK_PUBLISH_NOW: 'true'
           FACEBOOK_REELS_JOB: '1'
           FACEBOOK_REELS_PUBLISH_ENABLED: 'true'
           FACEBOOK_REELS_APPROVAL_TOKEN: 'OWNER-APPROVED-FACEBOOK-REELS-WARMUP-2026-11-30'
           FACEBOOK_REELS_FIRST_DATE_UTC: '2026-11-30'
-          FB_WARMUP_SLOT: ${{ steps.policy.outputs.slot }}
-          FB_WARMUP_DAILY_CAP: ${{ steps.policy.outputs.cap }}
-          SOCIAL_CROSSPOST_FACEBOOK: '1'
+          FB_WARMUP_SLOT: ${{ needs.policy.outputs.slot }}
+          FB_WARMUP_DAILY_CAP: ${{ needs.policy.outputs.cap }}
         run: |
           EXTRA=()
           if [ -n "${{ inputs.scenario_id || '' }}" ]; then EXTRA+=(--scenario-id "${{ inputs.scenario_id }}"); fi
-          python3 run_daily_v22.py --mode tiktok --count 1 --out-dir social_out "${EXTRA[@]}"
+          python3 run_daily_v22.py --mode short --out-dir fb_out "${EXTRA[@]}"
 
-      - name: Persist social histories even if one platform reports an error
-        if: always() && steps.policy.outputs.run == 'true'
+      - name: Persist Facebook Reels history cleanly
+        if: always()
         run: |
-          git config user.name 'Last Map Standing Social Bot'
-          git config user.email 'bot@lastmapstanding.local'
-          git add published_history.json state/social_release_receipt.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m 'chore(lms): persist unified TikTok/Facebook social slot [skip ci]'
-            git pull --rebase --autostash origin main
-            git push origin HEAD:main
-          fi
+          python3 safe_push_history.py "chore(fb): log Last Map Standing Reel [skip ci]"
 
-      - name: Upload cross-post evidence
-        if: always() && steps.policy.outputs.run == 'true'
+      - name: Upload Facebook Reel artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lms-social-${{ github.run_id }}
+          name: lms-facebook-reel-${{ github.run_id }}
           path: |
-            social_out/*.mp4
-            social_out/*COVER*.jpg
-            social_out/*CAPTION*.txt
-            state/social_release_receipt.json
+            fb_out/*.mp4
+            fb_out/*THUMB*.jpg
           if-no-files-found: warn
           retention-days: 7
