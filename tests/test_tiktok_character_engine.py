@@ -29,8 +29,20 @@ class CharacterCatalogTests(unittest.TestCase):
         self.assertEqual(len(ch["timeline_beats"]), 5)
         self.assertEqual(len(ch["stats_dossier"]), 3)
 
+    def test_catalog_has_50_unique_valid_characters(self):
+        self.assertEqual(len(CURATED_CHARACTERS), 50)
+        ids = [ch["id"] for ch in CURATED_CHARACTERS]
+        self.assertEqual(len(set(ids)), 50)
+        for ch in CURATED_CHARACTERS:
+            with self.subTest(char=ch["id"]):
+                self.assertEqual(len(ch["timeline_beats"]), 5)
+                self.assertEqual(len(ch["stats_dossier"]), 3)
+                self.assertTrue(ch.get("wikipedia_title"))
+                self.assertTrue(ch.get("portrait_query"))
+                self.assertEqual(len(ch.get("wikimedia_queries", [])), 5)
+
     def test_script_word_count_and_clean_format(self):
-        for ch in CURATED_CHARACTERS[:3]:
+        for ch in CURATED_CHARACTERS:
             with self.subTest(char=ch["id"]):
                 script = generate_character_65s_script(ch)
                 words = script.split()
