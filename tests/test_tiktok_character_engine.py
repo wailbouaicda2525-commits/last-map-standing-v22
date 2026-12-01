@@ -103,6 +103,7 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         self.assertIn("run_daily_v22.py --mode tiktok", yml)
         self.assertIn("run_daily_v22.py --mode short", yml)
         self.assertIn("TIKTOK_ENDLESS_RANDOM_MODE: '1'", yml)
+        self.assertIn("TIKTOK_WARMUP_APPROVAL_TOKEN:", yml)
         self.assertIn("tt_dmin, tt_dmax = 6, 56", yml)
         self.assertIn("default: '20'", yml)
         self.assertNotIn("SOCIAL_CROSSPOST_FACEBOOK: '1'", yml)

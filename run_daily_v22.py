@@ -879,7 +879,10 @@ def main():
     if scheduled_build_is_held():
         print("[SUPERNOVA BUILD LOCK] Scheduled LMS video jobs are paused; no render and no publish.", flush=True)
         return
+    explicit_dry = bool(args.dry_run)
     args.dry_run = force_dry_run(args.dry_run)
+    if (not explicit_dry) and args.dry_run and os.environ.get("TIKTOK_WARMUP_JOB", "0").strip().lower() in {"1", "true", "yes", "on"}:
+        raise RuntimeError("[TIKTOK LIVE GUARD] TIKTOK_WARMUP_JOB=1 but SUPERNOVA force_dry_run locked publishing (check TIKTOK_WARMUP_APPROVAL_TOKEN).")
 
     cfg = load_config()
     if args.out_dir:
