@@ -23,7 +23,8 @@
     "tiktok:us_ocean_rise_100m",
     "tiktok:world_shrinking_zone_atlantic",
     "tiktok:us_shrinking_zone_heartland",
-    "tiktok:hitler_rise_collapse_1933_1945"
+    "tiktok:hitler_rise_collapse_1933_1945",
+    "tiktok:napoleon_rise_waterloo_1799_1815"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -44,11 +45,12 @@
     "If Oceans Rose 100 Meters Across America, Which State Stays Dry?",
     "Outside the Circle = Erased: Watch 195 Countries Shrink to 1",
     "Outside the Shrinking Zone = Gone: Which U.S. State Wins?",
-    "How Propaganda Built a Dictatorship \u2014 And How One Blunder Ended It"
+    "How Propaganda Built a Dictatorship \u2014 And How One Blunder Ended It",
+    "From Unknown Artillery Officer to Emperor of Europe \u2014 And His Fatal Mistake"
   ],
-  "count": 24,
-  "last_updated_utc": "2026-12-01T10:14:07.536258+00:00",
-  "last_video_id": "6b0e9dee419fa75001081b5b",
+  "count": 25,
+  "last_updated_utc": "2026-12-01T11:39:31.253903+00:00",
+  "last_video_id": "6b0eb1f2f3186855007ff54b",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -107,6 +109,13 @@
       "post_id": "6b0e9dee419fa75001081b5b",
       "scenario_id": "hitler_rise_collapse_1933_1945",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-01",
+      "utc": "11:39:31",
+      "post_id": "6b0eb1f2f3186855007ff54b",
+      "scenario_id": "napoleon_rise_waterloo_1799_1815",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -130,6 +139,13 @@
       "cover_file": "HX_TIKTOK_65S_hitler_rise_collapse_1933_1945.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-01T10:14:07.537248+00:00"
+    },
+    {
+      "scenario_id": "napoleon_rise_waterloo_1799_1815",
+      "sha256": "1db2e24f5cf7a27545f60ee54e1edbcff070813fe647802ebb75ceb24c50185c",
+      "cover_file": "HX_TIKTOK_65S_napoleon_rise_waterloo_1799_1815.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-01T11:39:31.255335+00:00"
     }
   ]
 }
