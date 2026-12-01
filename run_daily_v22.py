@@ -27,10 +27,25 @@ from scriptwriter_v22 import (
 )
 from voice_sfx_v22 import (
     synthesize_voice,
+    align_words_to_audio,
     get_audio_duration,
     synthesize_saul_bass_soundscape,
+    synthesize_noir_documentary_soundscape,
     mix_voice_and_sfx,
     mix_supernova_voice_and_sfx,
+)
+from character_catalog_v24 import (
+    pick_next_character,
+    generate_character_65s_script,
+    build_character_tiktok_caption,
+    CURATED_CHARACTERS,
+)
+from character_renderer_v24 import (
+    fetch_character_archive_plates,
+    render_character_cover_9x16,
+    render_character_9x16,
+    get_last_archival_fetch_stats,
+    compute_synced_beat_schedule,
 )
 from renderer_v23_geocine import (
     render_thumbnail_16x9,
@@ -123,8 +138,12 @@ def _record_facebook_reels_warmup_slot(video_id: str, scenario_id: str) -> None:
 
 
 def _tiktok_warmup_remaining(requested_count: int, dry_run: bool) -> int:
-    """Enforce the UTC daily cap while allowing one explicit owner Share Now."""
+    """Enforce the UTC daily cap unless endless History Unsealed Archives mode is enabled."""
     if dry_run:
+        return requested_count
+
+    if os.environ.get("TIKTOK_ENDLESS_RANDOM_MODE", "").strip().lower() in {"1", "true", "yes", "on"}:
+        print(f"[TIKTOK ENDLESS] Endless ~4-5h random schedule active (requested={requested_count}, no daily day-gate).", flush=True)
         return requested_count
 
     owner_share_now = os.environ.get("TIKTOK_PUBLISH_NOW", "false").strip().lower() in {
@@ -704,15 +723,158 @@ def run_tiktok_65s(cfg, sim, out_dir, dry_run=False, batch_idx=1, batch_total=1,
     return out_mp4, pub_id
 
 
+def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False, batch_idx=1, batch_total=1, delay_minutes=0, voice_audio=None):
+    """
+    Generate & publish a Behance-inspired Swiss Editorial Noir 65s+ Historical Character video to TikTok ONLY.
+    Never publishes to Facebook Reels or YouTube (those remain Last Map Standing maps).
+    """
+    ep_voice, ep_fallbacks = pick_episode_voice(cfg, char)
+    prefix = f"{batch_idx:02d}_" if batch_total > 1 else ""
+    tag = f"[TIKTOK CHAR 65s {batch_idx}/{batch_total}]"
+    print(f"{tag} Character: {char['id']} | {char['name']} ({char['era_span']}) | Voice: {ep_voice}")
+
+    if demo_fast:
+        script = f"{char['hook_fact']} {char['cta_question']}"
+    else:
+        script = generate_character_65s_script(char)
+    print(f"{tag} Documentary script ready ({len(script.split())} words)")
+
+    voice_mp3 = os.path.join(out_dir, f"{prefix}char_voice.mp3")
+    sfx_wav = os.path.join(out_dir, f"{prefix}char_sfx.wav")
+    mixed_m4a = os.path.join(out_dir, f"{prefix}char_mixed.m4a")
+    out_mp4 = os.path.join(out_dir, f"{prefix}HX_TIKTOK_65S_{char['id']}.mp4")
+    caption_txt = os.path.join(out_dir, f"{prefix}HX_TIKTOK_CAPTION_{char['id']}.txt")
+    cache_dir = os.path.join(out_dir, f"{prefix}archive_cache_{char['id']}")
+
+    plates_loaded = fetch_character_archive_plates(char, cache_dir=cache_dir, include_portrait=True)
+    fetch_stats = get_last_archival_fetch_stats()
+    print(f"{tag} Archival Photos Loaded: {fetch_stats['real_count']}/{fetch_stats['total_count']} real historical images")
+    if not dry_run and not demo_fast and fetch_stats.get("real_count", 0) < 3:
+        raise RuntimeError(
+            f"{tag} Real historical photo check failed: only {fetch_stats.get('real_count', 0)}/{fetch_stats.get('total_count', 6)} fetched"
+        )
+    h_obj = hashlib.sha256(char["id"].encode("utf-8"))
+    for pl in plates_loaded:
+        h_obj.update(pl.resize((32, 32)).tobytes())
+    miniature_sha256 = h_obj.hexdigest()
+    _assert_unique_episode_miniature(miniature_sha256, char["id"])
+    print(f"{tag} Unique Archival Episode Fingerprint locked (no miniature): sha256={miniature_sha256[:16]}…")
+
+    caption = build_character_tiktok_caption(char)
+    with open(caption_txt, "w", encoding="utf-8") as cf:
+        cf.write(caption + "\n")
+    all_caps = os.path.join(out_dir, "ALL_TIKTOK_CAPTIONS.txt")
+    with open(all_caps, "a", encoding="utf-8") as af:
+        af.write(f"================ DOSSIER {batch_idx}/{batch_total}: {char['id']} ================\n")
+        af.write(caption + "\n\n")
+
+    if voice_audio and os.path.exists(voice_audio):
+        import shutil
+        if os.path.abspath(voice_audio) != os.path.abspath(voice_mp3):
+            shutil.copy2(voice_audio, voice_mp3)
+        words = align_words_to_audio(script, voice_mp3)
+        print(f"{tag} Aligned {len(words)} words to provided voiceover: {voice_audio}")
+    else:
+        words = synthesize_voice(
+            script,
+            voice_mp3,
+            voice=ep_voice,
+            fallbacks=ep_fallbacks,
+            rate=cfg.get("voice_rate_tiktok", "+2%"),
+            pitch=cfg.get("voice_pitch", "-2Hz"),
+        )
+    vdur = get_audio_duration(voice_mp3)
+    total_dur = max(6.0, vdur + 1.0) if demo_fast else max(64.0, vdur + 1.8)
+    print(f"{tag} Voice={vdur:.1f}s -> Final Duration={total_dur:.1f}s")
+
+    beat_starts, t_finale = compute_synced_beat_schedule(char, words, 0.0, total_dur)
+    beat_cues = beat_starts[1:]
+    print(f"{tag} Synced Beat Transitions: {[round(b, 2) for b in beat_starts]} | Verdict: {t_finale:.2f}s")
+    synthesize_noir_documentary_soundscape(total_dur, beat_cues, t_finale, sfx_wav)
+    mix_supernova_voice_and_sfx(voice_mp3, sfx_wav, mixed_m4a, total_dur)
+
+    print(f"{tag} Rendering {total_dur:.1f}s Behance Swiss Editorial Noir Montage (1080x1920 @ 30fps)...")
+    render_character_9x16(
+        char,
+        words,
+        mixed_m4a,
+        total_dur,
+        out_mp4,
+        fps=30,
+        cache_dir=cache_dir,
+        cta_label="NEXT DOSSIER TOMORROW  •  FOLLOW",
+    )
+    print(f"{tag} Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
+    actual_duration = get_audio_duration(out_mp4)
+    if not demo_fast and actual_duration <= 60.0:
+        raise RuntimeError(f"{tag} TikTok +60s QA failed: rendered duration is {actual_duration:.2f}s")
+    print(f"{tag} TikTok duration QA PASS: rendered duration={actual_duration:.2f}s", flush=True)
+
+    gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if gh_summary:
+        try:
+            with open(gh_summary, "a", encoding="utf-8") as sf:
+                sf.write(f"## 🎞️ TikTok Character Dossier {batch_idx}/{batch_total} — `{char['name']}`\n")
+                sf.write(f"- **Duration:** `{actual_duration:.1f}s` ✅ (Behance Swiss Editorial Noir)\n")
+                sf.write(f"- **File:** `{os.path.basename(out_mp4)}`\n\n")
+                sf.write("```text\n" + caption + "\n```\n\n")
+        except Exception:
+            pass
+
+    if dry_run:
+        return out_mp4, None
+
+    pub_id = ""
+    if buffer_is_configured():
+        delay_m = max(0, int(delay_minutes))
+        pub_id = publish_tiktok_via_buffer(out_mp4, caption, delay_minutes=delay_m, thumbnail_offset_ms=0)
+        hrs, mins = divmod(delay_m, 60)
+        slot_note = "LIVE NOW!" if delay_m == 0 else f"SCHEDULED PUBLIC (+{hrs}h {mins:02d}m)"
+        send_telegram(
+            f"🎞️ <b>HISTORY UNSEALED ARCHIVES {batch_idx}/{batch_total} — {char['name']} ({total_dur:.0f}s) {slot_note}</b>\n"
+            f"Buffer post_id={pub_id}\n\n{caption}"
+        )
+    elif tiktok_is_configured():
+        pub_id = upload_tiktok_inbox_draft(out_mp4)
+        send_telegram(
+            f"🎞️ <b>HISTORY UNSEALED ARCHIVES DRAFT — {char['name']} ({total_dur:.0f}s READY!)</b>\n"
+            f"Open TikTok App → Inbox / Drafts & tap Post!\n\n{caption}"
+        )
+    else:
+        print(f"{tag} Add BUFFER_API_KEY secret for 100% AUTOMATIC PUBLIC publishing!")
+
+    mark_published({"id": char["id"], "title_short": char["title_short"], "title_long": char["title_short"]}, mode="tiktok", video_id=pub_id or f"artifact_{char['id']}")
+    if pub_id:
+        _record_tiktok_warmup_post(str(pub_id), char["id"])
+        _record_episode_miniature(miniature_sha256, char["id"], out_mp4)
+        receipt = {
+            "brand": "History Unsealed Archives",
+            "platform": "TikTok Only",
+            "character_id": char["id"],
+            "character_name": char["name"],
+            "tiktok_post_id": str(pub_id),
+            "miniature_sha256": miniature_sha256,
+            "miniature_unique": True,
+            "visual_identity": "HISTORY UNSEALED ARCHIVES // SWISS EDITORIAL NOIR",
+            "published_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }
+        os.makedirs(os.path.join(BASE_DIR, "state"), exist_ok=True)
+        with open(os.path.join(BASE_DIR, "state", "tiktok_character_release_receipt.json"), "w", encoding="utf-8") as fh:
+            json.dump(receipt, fh, indent=2, ensure_ascii=False)
+
+    return out_mp4, pub_id
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Last Map Standing V22 Autopilot (YouTube + Facebook + TikTok)")
-    parser.add_argument("--mode", choices=["short", "longform", "fb_versus_ab", "fb_before_after_whatif", "fb_before_after", "fb_what_if", "fb_carousel", "fb_text", "tiktok"], default="short")
+    parser = argparse.ArgumentParser(description="Last Map Standing V22 Autopilot (YouTube + Facebook + TikTok Characters)")
+    parser.add_argument("--mode", choices=["short", "longform", "fb_versus_ab", "fb_before_after_whatif", "fb_before_after", "fb_what_if", "fb_carousel", "fb_text", "tiktok", "lms_tiktok"], default="short")
     parser.add_argument("--scenario-id", default=None)
     parser.add_argument("--count", type=int, default=1, help="Number of Drafts to generate in one batch (TikTok mode: 1-5, default 3 in CI)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--demo-fast", action="store_true")
     parser.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     parser.add_argument("--out-dir", default=None)
+    parser.add_argument("--voice-audio", default=None, help="Optional pre-synthesized narration audio path for TikTok Character rendering")
     args = parser.parse_args()
     if scheduled_build_is_held():
         print("[SUPERNOVA BUILD LOCK] Scheduled LMS video jobs are paused; no render and no publish.", flush=True)
@@ -726,14 +888,14 @@ def main():
     else:
         out_dir = tempfile.mkdtemp(prefix="lms_v22_")
 
-    if args.mode == "tiktok":
+    if args.mode in ("tiktok", "lms_tiktok"):
         n_batch = max(1, min(5, int(args.count or 1)))
         n_batch = _tiktok_warmup_remaining(n_batch, args.dry_run)
         if n_batch <= 0:
             print("[TIKTOK WARM-UP GUARD] Daily cap already reached — clean no-op.", flush=True)
             return
         if n_batch > 1 and args.scenario_id:
-            print("[TIKTOK] --scenario-id supplied -> using it for Video 1 and auto-picking fresh scenarios for the rest.")
+            print("[TIKTOK] --scenario-id supplied -> using it for Video 1 and auto-picking fresh entries for the rest.")
 
         batch_start_ts = time.time()
         publish_now = os.environ.get("TIKTOK_PUBLISH_NOW", "false").strip().lower() in {"1", "true", "yes", "on"}
@@ -747,12 +909,19 @@ def main():
             raise RuntimeError("Managed TikTok delays must be strictly increasing")
         if managed_delays and any((b - a) < 60 for a, b in zip(managed_delays, managed_delays[1:])):
             raise RuntimeError("Managed TikTok videos require at least 60 minutes spacing")
+        dmin_raw = os.environ.get("TIKTOK_DELAY_MIN", "").strip()
+        dmax_raw = os.environ.get("TIKTOK_DELAY_MAX", "").strip()
         if publish_now:
             rand_delays = [0]
             schedule_label = "OWNER SHARE NOW"
         elif managed_delays:
             rand_delays = managed_delays
             schedule_label = "OWNER MANAGED SEPARATED US PEAK WINDOWS"
+        elif n_batch == 1 and dmin_raw and dmax_raw:
+            dmin = max(0, int(dmin_raw))
+            dmax = max(dmin, int(dmax_raw))
+            rand_delays = [random.SystemRandom().randint(dmin, dmax)]
+            schedule_label = f"HUMAN ANTI-BOT RANDOM (+{dmin}..{dmax}m)"
         else:
             rand_delays = generate_random_tiktok_delays(n_batch)
             schedule_label = "VARIABLE US/EU PEAK"
@@ -778,28 +947,48 @@ def main():
         dry_used = set()
         for bi in range(1, n_batch + 1):
             force = args.scenario_id if bi == 1 else None
-            sc = pick_next_scenario(mode="tiktok", force_id=force)
-            if args.dry_run and sc["id"] in dry_used:
-                from scenario_engine_v22 import build_infinite_catalog
-                for cand in build_infinite_catalog():
-                    if cand["id"] not in dry_used:
-                        sc = cand
-                        break
-            dry_used.add(sc["id"])
-            sim = simulate_scenario(sc)
-            # Subtract elapsed render minutes so actual publish gaps match the random schedule cleanly
             target_dm = rand_delays[bi - 1]
             elapsed_m = int((time.time() - batch_start_ts) // 60)
             eff_delay = 0 if target_dm == 0 else max(5, target_dm - elapsed_m)
-            run_tiktok_65s(
-                cfg,
-                sim,
-                out_dir,
-                dry_run=args.dry_run,
-                batch_idx=bi,
-                batch_total=n_batch,
-                delay_minutes=eff_delay,
-            )
+
+            if args.mode == "tiktok":
+                char = pick_next_character(force_id=force, mode="tiktok")
+                if args.dry_run and char["id"] in dry_used:
+                    for cand in CURATED_CHARACTERS:
+                        if cand["id"] not in dry_used:
+                            char = cand
+                            break
+                dry_used.add(char["id"])
+                run_tiktok_character_65s(
+                    cfg,
+                    char,
+                    out_dir,
+                    dry_run=args.dry_run,
+                    demo_fast=args.demo_fast,
+                    batch_idx=bi,
+                    batch_total=n_batch,
+                    delay_minutes=eff_delay,
+                    voice_audio=args.voice_audio,
+                )
+            else:
+                sc = pick_next_scenario(mode="tiktok", force_id=force)
+                if args.dry_run and sc["id"] in dry_used:
+                    from scenario_engine_v22 import build_infinite_catalog
+                    for cand in build_infinite_catalog():
+                        if cand["id"] not in dry_used:
+                            sc = cand
+                            break
+                dry_used.add(sc["id"])
+                sim = simulate_scenario(sc)
+                run_tiktok_65s(
+                    cfg,
+                    sim,
+                    out_dir,
+                    dry_run=args.dry_run,
+                    batch_idx=bi,
+                    batch_total=n_batch,
+                    delay_minutes=eff_delay,
+                )
             if bi < n_batch and not args.dry_run and (buffer_is_configured() or tiktok_is_configured()):
                 print("[TIKTOK] Cooling down 6s before next TikTok publish...")
                 time.sleep(6)

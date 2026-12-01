@@ -66,7 +66,8 @@ def _buffer_gql(query, variables=None):
 def get_buffer_tiktok_channel_id():
     """Discover and verify the exact Last Map Standing TikTok channel before every write."""
     override = os.environ.get("BUFFER_TIKTOK_CHANNEL_ID", "").strip()
-    expected_name = os.environ.get("BUFFER_EXPECTED_TIKTOK_CHANNEL_NAME", "lastmapstanding").strip().lower()
+    expected_raw = os.environ.get("BUFFER_EXPECTED_TIKTOK_CHANNEL_NAME", "lastmapstanding").strip().lower()
+    expected_names = [n.strip() for n in expected_raw.split(",") if n.strip()]
 
     org_data = _buffer_gql("query { account { organizations { id name } } }")
     orgs = ((org_data.get("account") or {}).get("organizations")) or []
@@ -96,17 +97,20 @@ def get_buffer_tiktok_channel_id():
         if not selected:
             raise RuntimeError("BUFFER_TIKTOK_CHANNEL_ID is not a connected TikTok channel in this Buffer account")
     else:
-        matches = [ch for ch in tiktok_channels if expected_name in str(ch.get("name", "")).lower()]
+        matches = [
+            ch for ch in tiktok_channels
+            if not expected_names or any(exp in str(ch.get("name", "")).lower() for exp in expected_names)
+        ]
         if len(matches) != 1:
             raise RuntimeError(
-                f"Expected exactly one Buffer TikTok channel matching {expected_name!r}; found {len(matches)}"
+                f"Expected exactly one Buffer TikTok channel matching {expected_names!r}; found {len(matches)}"
             )
         selected = matches[0]
 
     selected_name = str(selected.get("name") or "")
-    if expected_name and expected_name not in selected_name.lower():
+    if expected_names and not any(exp in selected_name.lower() for exp in expected_names):
         raise RuntimeError(
-            f"Buffer channel safety mismatch: expected {expected_name!r}, received {selected_name!r}"
+            f"Buffer channel safety mismatch: expected one of {expected_names!r}, received {selected_name!r}"
         )
     print(f"[BUFFER SAFETY] Verified TikTok channel: {selected_name} (id={selected['id']})")
     return selected["id"]
@@ -216,7 +220,9 @@ def publish_tiktok_via_buffer(video_path, caption, delay_minutes=0, thumbnail_of
         post_input["mode"] = "shareNow"
         sched_label = "SHARE NOW (LIVE IMMEDIATELY)"
     else:
-        due = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=int(delay_minutes))
+        import random
+        rand_sec = random.SystemRandom().randint(4, 56)
+        due = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=int(delay_minutes), seconds=rand_sec)
         due_iso = due.strftime("%Y-%m-%dT%H:%M:%S.000Z")
         post_input["mode"] = "customScheduled"
         post_input["dueAt"] = due_iso

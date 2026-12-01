@@ -97,6 +97,22 @@ def main():
         if merged_tt:
             rem["tiktok_warmup"] = merged_tt[-3000:]
 
+        # Preserve episode_miniatures SHA-256 uniqueness ledger across concurrent pushes.
+        merged_min = list(rem.get("episode_miniatures", []))
+        seen_min = {
+            str(r.get("sha256", "")) for r in merged_min
+            if isinstance(r, dict) and str(r.get("sha256", ""))
+        }
+        for row in loc.get("episode_miniatures", []):
+            if not isinstance(row, dict):
+                continue
+            sha = str(row.get("sha256", ""))
+            if sha and sha not in seen_min:
+                merged_min.append(row)
+                seen_min.add(sha)
+        if merged_min:
+            rem["episode_miniatures"] = merged_min[-3000:]
+
         with open(hist_path, "w", encoding="utf-8") as f:
             json.dump(rem, f, indent=2)
 
