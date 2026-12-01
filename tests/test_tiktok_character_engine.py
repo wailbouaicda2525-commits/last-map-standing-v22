@@ -120,6 +120,22 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         self.assertIn("default: '20'", yml)
         self.assertNotIn("SOCIAL_CROSSPOST_FACEBOOK: '1'", yml)
 
+    def test_obsolete_map_shorts_workflows_removed(self):
+        removed = [
+            "short_autopilot.yml",
+            "workflows_copy/short_autopilot.yml",
+            ".github/workflows/short_autopilot.yml",
+            ".github/workflows/fix_missing_shorts_covers.yml",
+            "fix_missing_shorts_covers.py",
+            ".github/workflows/tiktok_autopilot.yml",
+        ]
+        for p in removed:
+            self.assertFalse(os.path.exists(p), f"Obsolete map-shorts file still exists: {p}")
+        with open("run_daily_v22.py", "r", encoding="utf-8") as fh:
+            rd = fh.read()
+        self.assertNotIn("def run_tiktok_65s(", rd)
+        self.assertNotIn("lms_tiktok", rd)
+
     def test_compute_synced_beat_schedule_is_strictly_increasing(self):
         ch = pick_next_character(force_id="napoleon_rise_waterloo_1799_1815")
         script = generate_character_65s_script(ch)
