@@ -22,7 +22,8 @@
     "longform:world_cargo_ships_stop",
     "tiktok:us_ocean_rise_100m",
     "tiktok:world_shrinking_zone_atlantic",
-    "tiktok:us_shrinking_zone_heartland"
+    "tiktok:us_shrinking_zone_heartland",
+    "tiktok:hitler_rise_collapse_1933_1945"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -42,11 +43,12 @@
     "We Stopped Every Cargo Ship on Earth \u2014 Which Nation Outlasts Everyone?",
     "If Oceans Rose 100 Meters Across America, Which State Stays Dry?",
     "Outside the Circle = Erased: Watch 195 Countries Shrink to 1",
-    "Outside the Shrinking Zone = Gone: Which U.S. State Wins?"
+    "Outside the Shrinking Zone = Gone: Which U.S. State Wins?",
+    "How Propaganda Built a Dictatorship \u2014 And How One Blunder Ended It"
   ],
-  "count": 23,
-  "last_updated_utc": "2026-12-01T08:57:55.116036+00:00",
-  "last_video_id": "6b0e8c08b4f5393b0ca8a2c5",
+  "count": 24,
+  "last_updated_utc": "2026-12-01T10:14:07.536258+00:00",
+  "last_video_id": "6b0e9dee419fa75001081b5b",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -98,6 +100,13 @@
       "post_id": "6b0e8c08b4f5393b0ca8a2c5",
       "scenario_id": "us_shrinking_zone_heartland",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-01",
+      "utc": "10:14:07",
+      "post_id": "6b0e9dee419fa75001081b5b",
+      "scenario_id": "hitler_rise_collapse_1933_1945",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -114,6 +123,13 @@
       "cover_file": "LMS_TIKTOK_COVER_us_shrinking_zone_heartland.jpg",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-01T08:57:55.116867+00:00"
+    },
+    {
+      "scenario_id": "hitler_rise_collapse_1933_1945",
+      "sha256": "119a46872655aadd7b66e7d0eb2aec82608ef2648649d15b75484bde29dc0784",
+      "cover_file": "HX_TIKTOK_65S_hitler_rise_collapse_1933_1945.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-01T10:14:07.537248+00:00"
     }
   ]
 }
