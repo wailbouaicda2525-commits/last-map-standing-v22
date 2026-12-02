@@ -33,22 +33,22 @@
     "en-US-GuyNeural"
   ],
   "voice_rate_short": "+8%",
-  "voice_rate_long": "+3%",
+  "voice_rate_long": "-3%",
   "voice_pitch": "-2Hz",
   "category_id": "27",
   "short_hashtags": "#Shorts #MapSimulation #Geography #USStates #WorldMap #LastMapStanding #WhatIf",
-  "long_hashtags": "#MapSimulation #Geography #Economics #USStates #WorldMap #LastMapStanding #DataDocumentary",
+  "long_hashtags": "#ForgottenCities #AbandonedCities #LostCivilizations #HistoryDocumentary #ArchivalHistory",
   "default_tags": [
-    "map simulation",
-    "only 1 survives",
-    "50 us states",
-    "world map animation",
-    "geography simulation",
-    "what if simulation",
-    "us states survival",
-    "economics map",
-    "data visualization",
-    "last map standing"
+    "forgotten cities archives",
+    "abandoned cities documentary",
+    "lost civilizations",
+    "vanished cities",
+    "before and after abandoned cities",
+    "historical documentary",
+    "real archival photos",
+    "ancient ruins documentary",
+    "ghost towns history",
+    "calm history documentary"
   ],
-  "description_footer": "🗺️ LAST MAP STANDING runs data-driven geographic, economic, and survival map simulations across all 50 U.S. states and 195 nations — Day 0 to Day 365 — until only one remains.\n\n📊 Every episode uses real public energy, agriculture, elevation, coastline, water, and economic datasets rendered as animated vector cartography.\n\n👇 Drop your state or country in the comments — did it survive this simulation?\n\nSubscribe for daily Map Simulation Shorts and full 10-14 minute documentaries every 2 days."
+  "description_footer": "🏛️ FORGOTTEN CITIES ARCHIVES — Calm, deeply researched visual documentaries uncovering the rise, sudden collapse, and silent remains of abandoned cities and lost civilizations.\n\n📸 Every episode combines verified archival photography, chronological evidence, coordinates, and Before & After visual archives.\n\n👇 Which forgotten city or ancient civilization should we unseal next? Comment below.\n\nSubscribe for a new full-length documentary every day."
 }
