@@ -135,6 +135,13 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         self.assertEqual(len(fb_jobs), 4)
         self.assertEqual({j["inputs"].get("fb_slot") for j in fb_jobs}, {"peak-x", "peak-a", "peak-b", "peak-c"})
 
+    def test_no_github_actions_workflow_uses_schedule_triggers(self):
+        import glob
+        for wf in sorted(glob.glob(".github/workflows/*.yml")):
+            with open(wf, "r", encoding="utf-8") as fh:
+                content = fh.read()
+            self.assertNotIn("\n  schedule:", content, f"Remove GitHub schedule from {wf}; use cron-job.org API cron only")
+
     def test_tiktok_4_to_5h_min_gap_guard_pushes_clustered_posts(self):
         import datetime as dt
         from run_daily_v22 import _enforce_tiktok_min_gap_minutes
