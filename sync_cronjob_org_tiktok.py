@@ -8,6 +8,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -334,5 +335,92 @@ def main() -> int:
     return 0
 
 
+def verify_live_health() -> int:
+    """Verify all 9 cron-job.org jobs, fetch execution history, and test GH_MONITOR_PAT workflow_dispatch."""
+    cron_key = require("CRONJOB_API_KEY")
+    github_pat = require("GH_MONITOR_PAT")
+    headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
+
+    listing = cron_request("GET", "/jobs", headers, "cron-job.org list")
+    all_jobs = list(listing.get("jobs") or [])
+    lms_specs = [j for j in JOBS if j["repo"] == "last-map-standing-v22"]
+
+    verified_jobs = []
+    for spec in lms_specs:
+        exact = [j for j in all_jobs if str(j.get("title") or "").strip() == spec["title"] and j.get("enabled")]
+        if len(exact) != 1:
+            raise RuntimeError(f"Healthcheck failed: expected 1 enabled job for {spec['title']}, found {len(exact)}")
+        j = exact[0]
+        jid = int(j["jobId"])
+        time.sleep(0.9)
+        hist = cron_request("GET", f"/jobs/{jid}/history", headers, f"history {jid}")
+        hist_items = list(hist.get("history") or [])
+        latest = hist_items[0] if hist_items else {}
+        verified_jobs.append({
+            "job_id": jid,
+            "title": spec["title"],
+            "enabled": bool(j.get("enabled")),
+            "schedule_utc": f"{spec['hour']:02d}:{spec['minute']:02d}",
+            "last_status": j.get("lastStatus"),
+            "last_duration_ms": j.get("lastDuration"),
+            "last_execution": j.get("lastExecution"),
+            "next_execution": j.get("nextExecution"),
+            "latest_history": {
+                "status": latest.get("status"),
+                "http_status": latest.get("httpStatus"),
+                "date": latest.get("date"),
+                "date_planned": latest.get("datePlanned"),
+            } if latest else None,
+        })
+
+    # Live test of the exact workflow_dispatch HTTP call that cron-job.org executes (non-publishing peak-x check on day < 11)
+    gh_headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {github_pat}",
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    dispatch_url = f"{GITHUB_API}/repos/{OWNER}/last-map-standing-v22/actions/workflows/social_autopilot.yml/dispatches"
+    # Note: on day 1-10 peak-x evaluates policy cleanly without publishing; if day >= 11 we only verify route + token auth.
+    day_num = (dt.datetime.now(dt.timezone.utc).date() - dt.date(2026, 12, 1)).days + 1
+    if day_num <= 10:
+        r = requests.post(
+            dispatch_url,
+            headers=gh_headers,
+            json={"ref": "main", "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "peak-x"}},
+            timeout=30,
+        )
+        if r.status_code != 204:
+            raise RuntimeError(f"Live GH_MONITOR_PAT workflow_dispatch test failed ({r.status_code}): {r.text[:300]}")
+        dispatch_test = {"mode": "live_dry_policy_dispatch", "http_status": r.status_code, "ok": True}
+    else:
+        r = requests.get(
+            f"{GITHUB_API}/repos/{OWNER}/last-map-standing-v22/actions/workflows/social_autopilot.yml",
+            headers=gh_headers,
+            timeout=30,
+        )
+        if r.status_code != 200:
+            raise RuntimeError(f"Live GH_MONITOR_PAT route check failed ({r.status_code})")
+        dispatch_test = {"mode": "route_auth_check", "http_status": r.status_code, "ok": True}
+
+    report = {
+        "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "provider": "cron-job.org",
+        "all_lms_jobs_enabled": len(verified_jobs) == 9,
+        "tiktok_jobs_count": sum(1 for s in lms_specs if s["inputs"].get("target") == "tiktok_only"),
+        "facebook_jobs_count": sum(1 for s in lms_specs if s["inputs"].get("target") == "facebook_only"),
+        "github_dispatch_test": dispatch_test,
+        "jobs": verified_jobs,
+        "secrets_persisted_in_receipt": False,
+    }
+    out = Path("state/cronjob_org_healthcheck_receipt.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0
+
+
 if __name__ == "__main__":
+    if "--verify-only" in sys.argv:
+        raise SystemExit(verify_live_health())
     raise SystemExit(main())
