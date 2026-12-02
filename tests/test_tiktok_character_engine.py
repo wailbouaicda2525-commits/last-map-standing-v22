@@ -265,5 +265,52 @@ class InfiniteDiscoveryTests(unittest.TestCase):
         self.assertGreaterEqual(len(generate_character_65s_script(second).split()), 145)
 
 
+class VoiceAndTemplateDiversityTests(unittest.TestCase):
+    def test_20_unique_voices_and_20_unique_montage_templates(self):
+        from character_renderer_v24 import MONTAGE_TEMPLATES_20, select_montage_template
+        from run_daily_v22 import load_config, pick_episode_voice
+
+        cfg = load_config()
+        roster = cfg["voice_roster"]
+        self.assertEqual(len(roster), 20)
+        self.assertEqual(len(set(roster)), 20)
+        self.assertEqual(len(MONTAGE_TEMPLATES_20), 20)
+        self.assertEqual(len({t["id"] for t in MONTAGE_TEMPLATES_20}), 20)
+
+        with tempfile.TemporaryDirectory() as td:
+            hp = os.path.join(td, "published_history.json")
+            used_voices = []
+            used_tpls = []
+            for _ in range(10):
+                with open(hp, "w", encoding="utf-8") as fh:
+                    json.dump({"recent_voices": used_voices, "recent_templates": used_tpls}, fh)
+                v, _ = pick_episode_voice(cfg, {"id": "same_seed_test"}, hist_path=hp)
+                tpl = select_montage_template("same_seed_test", recent_templates=used_tpls)
+                self.assertNotIn(v, used_voices)
+                self.assertNotIn(tpl["id"], used_tpls)
+                used_voices.append(v)
+                used_tpls.append(tpl["id"])
+
+    def test_distinct_montage_templates_render_1080x1920_cleanly(self):
+        from character_renderer_v24 import MONTAGE_TEMPLATES_20
+        ch = pick_next_character(force_id="cleopatra_vii_alexandria_51bce_30bce")
+        with tempfile.TemporaryDirectory() as td:
+            wav_path = os.path.join(td, "sfx.wav")
+            m4a_path = os.path.join(td, "mix.m4a")
+            synthesize_noir_documentary_soundscape(3.2, [1.2, 2.0], 2.5, wav_path)
+            mix_supernova_voice_and_sfx(wav_path, wav_path, m4a_path, 3.2)
+            words = [{"word": "CLEOPATRA", "start": 0.2, "end": 0.6}, {"word": "RULED", "start": 0.7, "end": 1.1}]
+            for tidx in (2, 14):
+                out_mp4 = os.path.join(td, f"tpl_{tidx}.mp4")
+                render_character_9x16(
+                    ch, words, m4a_path, 3.2, out_mp4, fps=12, cache_dir=td, montage_template=MONTAGE_TEMPLATES_20[tidx]
+                )
+                cap = cv2.VideoCapture(out_mp4)
+                w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+                h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+                cap.release()
+                self.assertEqual((w, h), (1080, 1920))
+
+
 if __name__ == "__main__":
     unittest.main()

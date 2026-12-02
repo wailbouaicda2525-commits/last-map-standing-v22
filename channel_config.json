@@ -6,12 +6,30 @@
   "voice_roster": [
     "en-US-AndrewNeural",
     "en-US-BrianNeural",
-    "en-US-ChristopherNeural"
+    "en-US-ChristopherNeural",
+    "en-US-EricNeural",
+    "en-US-GuyNeural",
+    "en-US-RogerNeural",
+    "en-US-SteffanNeural",
+    "en-US-DavisNeural",
+    "en-US-TonyNeural",
+    "en-US-JasonNeural",
+    "en-US-AriaNeural",
+    "en-US-AvaNeural",
+    "en-US-EmmaNeural",
+    "en-US-JennyNeural",
+    "en-GB-RyanNeural",
+    "en-GB-ThomasNeural",
+    "en-GB-SoniaNeural",
+    "en-GB-LibbyNeural",
+    "en-AU-WilliamNeural",
+    "en-CA-LiamNeural"
   ],
   "voice_fallbacks": [
     "en-US-AndrewNeural",
     "en-US-BrianNeural",
     "en-US-ChristopherNeural",
+    "en-GB-RyanNeural",
     "en-US-GuyNeural"
   ],
   "voice_rate_short": "+8%",

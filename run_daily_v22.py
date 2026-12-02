@@ -46,6 +46,7 @@ from character_renderer_v24 import (
     render_character_9x16,
     get_last_archival_fetch_stats,
     compute_synced_beat_schedule,
+    select_montage_template,
 )
 from renderer_v23_geocine import (
     render_thumbnail_16x9,
@@ -80,12 +81,50 @@ def load_config():
         return json.load(f)
 
 
-def pick_episode_voice(cfg, sc):
-    """Rotate cleanly across 3 flagship US documentary narrators so episodes feel bespoke."""
-    roster = cfg.get("voice_roster") or [cfg.get("voice", "en-US-AndrewNeural")]
+def _load_recent_style_history(hist_path: str | None = None) -> tuple[list[str], list[str]]:
+    path = hist_path or os.path.join(BASE_DIR, "published_history.json")
+    if not os.path.exists(path):
+        return [], []
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            h = json.load(fh)
+        return list(h.get("recent_voices") or []), list(h.get("recent_templates") or [])
+    except Exception:
+        return [], []
+
+
+def _record_recent_style_history(voice: str | None = None, template_id: str | None = None, hist_path: str | None = None) -> None:
+    path = hist_path or os.path.join(BASE_DIR, "published_history.json")
+    try:
+        h = json.load(open(path, "r", encoding="utf-8")) if os.path.exists(path) else {}
+        if voice:
+            rv = [v for v in (h.get("recent_voices") or []) if v != voice]
+            rv.append(voice)
+            h["recent_voices"] = rv[-20:]
+        if template_id:
+            rt = [t for t in (h.get("recent_templates") or []) if t != template_id]
+            rt.append(template_id)
+            h["recent_templates"] = rt[-20:]
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(h, fh, indent=2)
+    except Exception:
+        pass
+
+
+def pick_episode_voice(cfg, sc, hist_path: str | None = None):
+    """Rotate cleanly across 20 English documentary narrators without repeating recent voices."""
+    roster = list(cfg.get("voice_roster") or [cfg.get("voice", "en-US-AndrewNeural")])
     sid = sc.get("id", "lms")
-    h = sum(ord(c) * (i + 5) for i, c in enumerate(sid))
-    primary = roster[h % len(roster)]
+    h = int(hashlib.sha256(str(sid).encode("utf-8")).hexdigest()[:8], 16)
+    start_idx = h % len(roster)
+    recent_voices, _ = _load_recent_style_history(hist_path)
+    avoid = set(recent_voices[-min(12, max(1, len(roster) - 1)):])
+    primary = roster[start_idx]
+    for offset in range(len(roster)):
+        cand = roster[(start_idx + offset) % len(roster)]
+        if cand not in avoid:
+            primary = cand
+            break
     fallbacks = [v for v in (cfg.get("voice_fallbacks") or roster) if v != primary]
     return primary, fallbacks
 
@@ -659,9 +698,11 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     Never publishes to Facebook Reels or YouTube (those remain Last Map Standing maps).
     """
     ep_voice, ep_fallbacks = pick_episode_voice(cfg, char)
+    _, recent_templates = _load_recent_style_history()
+    montage_tpl = select_montage_template(char["id"], recent_templates=recent_templates)
     prefix = f"{batch_idx:02d}_" if batch_total > 1 else ""
     tag = f"[TIKTOK CHAR 65s {batch_idx}/{batch_total}]"
-    print(f"{tag} Character: {char['id']} | {char['name']} ({char['era_span']}) | Voice: {ep_voice}")
+    print(f"{tag} Character: {char['id']} | {char['name']} ({char['era_span']}) | Voice: {ep_voice} | Template: {montage_tpl['id']}")
 
     if demo_fast:
         script = f"{char['hook_fact']} {char['cta_question']}"
@@ -723,7 +764,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     synthesize_noir_documentary_soundscape(total_dur, beat_cues, t_finale, sfx_wav)
     mix_supernova_voice_and_sfx(voice_mp3, sfx_wav, mixed_m4a, total_dur)
 
-    print(f"{tag} Rendering {total_dur:.1f}s Behance Swiss Editorial Noir Montage (1080x1920 @ 30fps)...")
+    print(f"{tag} Rendering {total_dur:.1f}s Behance Swiss Editorial Noir Montage [{montage_tpl['id']}] (1080x1920 @ 30fps)...")
     render_character_9x16(
         char,
         words,
@@ -733,6 +774,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
         fps=30,
         cache_dir=cache_dir,
         cta_label="NEXT DOSSIER TOMORROW  •  FOLLOW",
+        montage_template=montage_tpl,
     )
     print(f"{tag} Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
     actual_duration = get_audio_duration(out_mp4)
@@ -788,12 +830,15 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     mark_published({"id": char["id"], "title_short": char["title_short"], "title_long": char["title_short"]}, mode="tiktok", video_id=pub_id or f"artifact_{char['id']}")
     if pub_id:
         _record_tiktok_warmup_post(str(pub_id), char["id"], delay_minutes=max(0, int(delay_minutes)), delay_seconds=delay_seconds)
+        _record_recent_style_history(voice=ep_voice, template_id=montage_tpl["id"])
         _record_episode_miniature(miniature_sha256, char["id"], out_mp4)
         receipt = {
             "brand": "History Unsealed Archives",
             "platform": "TikTok Only",
             "character_id": char["id"],
             "character_name": char["name"],
+            "voice_id": ep_voice,
+            "montage_template_id": montage_tpl["id"],
             "tiktok_post_id": str(pub_id),
             "miniature_sha256": miniature_sha256,
             "miniature_unique": True,
