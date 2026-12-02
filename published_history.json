@@ -28,7 +28,8 @@
     "longform:europe_zero_gas",
     "tiktok:julius_caesar_rubicon_ides_49bce_44bce",
     "fb_reel_65s:th_americas_259bf79",
-    "tiktok:genghis_khan_steppe_empire_1206_1227"
+    "tiktok:genghis_khan_steppe_empire_1206_1227",
+    "fb_reel_65s:mx_americas_90_1465d47"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -54,11 +55,12 @@
     "Zero External Energy in Europe: Which Nation Keeps the Lights On All Winter?",
     "One River Crossing Killed a 500-Year Republic \u2014 The Rise & Assassination of Caesar",
     "All Coal Plants Shut Down Tomorrow Across Every Country in the Americas \u2014 Who Makes It to Day 365?",
-    "From Outcast Prisoner to Architect of History's Largest Land Empire"
+    "From Outcast Prisoner to Architect of History's Largest Land Empire",
+    "Global Insurance & Mortgages Stops (90 Days) \u2014 Who Is Left Standing?"
   ],
-  "count": 29,
-  "last_updated_utc": "2026-12-02T09:32:10.509042+00:00",
-  "last_video_id": "6b0fe599e026c1e1e2a6a9fc",
+  "count": 30,
+  "last_updated_utc": "2026-12-02T13:32:15.454142+00:00",
+  "last_video_id": "1748168306970314",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -87,6 +89,13 @@
       "slot": "owner-now",
       "video_id": "4692449594366296",
       "scenario_id": "th_americas_259bf79"
+    },
+    {
+      "date": "2026-12-02",
+      "utc": "13:32",
+      "slot": "peak-a",
+      "video_id": "1748168306970314",
+      "scenario_id": "mx_americas_90_1465d47"
     }
   ],
   "tiktok_warmup": [
