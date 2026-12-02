@@ -194,6 +194,12 @@ def verify_github_routes(github_pat: str) -> None:
             raise RuntimeError(f"GitHub workflow is not active: {spec['repo']}/{spec['workflow']}")
 
 
+def _diag(msg: str) -> None:
+    print(msg, flush=True)
+    with open("/tmp/cron_sync_diag.log", "a", encoding="utf-8") as fh:
+        fh.write(msg + "\n")
+
+
 def main() -> int:
     cron_key = require("CRONJOB_API_KEY")
     github_pat = require("GH_MONITOR_PAT")
@@ -202,41 +208,65 @@ def main() -> int:
     headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
     listing = cron_request("GET", "/jobs", headers, "cron-job.org list")
     current = list(listing.get("jobs") or [])
+    _diag(f"Initial cron-job.org job count: {len(current)}")
+
+    # Delete stale disabled duplicates so free-tier job quota stays clean
+    cleaned: list[dict] = []
+    for job in current:
+        t = str(job.get("title") or "").strip()
+        if t.startswith("DISABLED DUPLICATE") and not job.get("enabled"):
+            jid = int(job["jobId"])
+            try:
+                time.sleep(0.8)
+                cron_request("DELETE", f"/jobs/{jid}", headers, f"delete stale duplicate {jid}")
+                _diag(f"Deleted stale duplicate jobId={jid}")
+                continue
+            except Exception as exc:
+                _diag(f"Warn deleting {jid}: {exc}")
+        cleaned.append(job)
+    current = cleaned
+
     actions_by_title: dict[str, str] = {}
 
-    for spec in JOBS:
-        wanted_titles = {spec["title"], *spec.get("legacy_titles", [])}
-        matches = [
-            job for job in current
-            if str(job.get("title") or "").strip() in wanted_titles
-        ]
-        if not matches and spec.get("legacy_titles"):
+    try:
+        for spec in JOBS:
+            wanted_titles = {spec["title"], *spec.get("legacy_titles", [])}
             matches = [
                 job for job in current
-                if str(job.get("url") or "").rstrip("/").endswith("/tiktok_autopilot.yml/dispatches")
+                if str(job.get("title") or "").strip() in wanted_titles
             ]
-        payload = cron_payload(spec, github_pat)
-        if matches:
-            primary = sorted(matches, key=lambda row: (not bool(row.get("enabled")), int(row.get("jobId") or 0)))[0]
-            job_id = int(primary["jobId"])
-            cron_request("PATCH", f"/jobs/{job_id}", headers, f"update {spec['title']}", json_body=payload)
-            actions_by_title[spec["title"]] = "updated"
-            for duplicate in matches[1:]:
-                duplicate_id = int(duplicate["jobId"])
-                time.sleep(1.1)
-                cron_request(
-                    "PATCH",
-                    f"/jobs/{duplicate_id}",
-                    headers,
-                    f"disable duplicate {duplicate_id}",
-                    json_body={"job": {"enabled": False, "title": f"DISABLED DUPLICATE • {spec['title']}"}},
-                )
-        else:
-            cron_request("PUT", "/jobs", headers, f"create {spec['title']}", json_body=payload)
-            actions_by_title[spec["title"]] = "created"
-        time.sleep(1.1)
+            if not matches and spec.get("legacy_titles"):
+                matches = [
+                    job for job in current
+                    if str(job.get("url") or "").rstrip("/").endswith("/tiktok_autopilot.yml/dispatches")
+                ]
+            payload = cron_payload(spec, github_pat)
+            if matches:
+                primary = sorted(matches, key=lambda row: (not bool(row.get("enabled")), int(row.get("jobId") or 0)))[0]
+                job_id = int(primary["jobId"])
+                cron_request("PATCH", f"/jobs/{job_id}", headers, f"update {spec['title']}", json_body=payload)
+                actions_by_title[spec["title"]] = "updated"
+                _diag(f"Updated jobId={job_id} title={spec['title']}")
+                for duplicate in matches[1:]:
+                    duplicate_id = int(duplicate["jobId"])
+                    time.sleep(1.1)
+                    cron_request(
+                        "DELETE",
+                        f"/jobs/{duplicate_id}",
+                        headers,
+                        f"delete duplicate {duplicate_id}",
+                    )
+                    _diag(f"Deleted duplicate jobId={duplicate_id}")
+            else:
+                created = cron_request("PUT", "/jobs", headers, f"create {spec['title']}", json_body=payload)
+                actions_by_title[spec["title"]] = "created"
+                _diag(f"Created jobId={created.get('jobId')} title={spec['title']}")
+            time.sleep(1.3)
 
-    refreshed = cron_request("GET", "/jobs", headers, "cron-job.org verify list")
+        refreshed = cron_request("GET", "/jobs", headers, "cron-job.org verify list")
+    except Exception as exc:
+        _diag(f"FATAL: {exc}")
+        raise
     all_jobs = list(refreshed.get("jobs") or [])
     receipt_jobs = []
     for spec in JOBS:
