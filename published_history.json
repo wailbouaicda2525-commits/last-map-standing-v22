@@ -32,7 +32,8 @@
     "fb_reel_65s:mx_americas_90_1465d47",
     "tiktok:stalin_iron_curtain_1924_1953",
     "longform:us_extreme_freeze",
-    "tiktok:alexander_the_great_macedon_336bce_323bce"
+    "tiktok:alexander_the_great_macedon_336bce_323bce",
+    "fb_reel_65s:th_europe_111c70f"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -62,11 +63,12 @@
     "Global Insurance & Mortgages Stops (90 Days) \u2014 Who Is Left Standing?",
     "How a Quiet Party Clerk Outmaneuvered Every Rival & Ruled Through Fear",
     "America Drops -25\u00b0C Overnight: Which States Survive a Year of Deep Freeze?",
-    "Undefeated in Battle by Age 30 \u2014 Why His Empire Shattered in Days"
+    "Undefeated in Battle by Age 30 \u2014 Why His Empire Shattered in Days",
+    "Temperatures Drop -20\u00b0C Forever Test \u2014 Does Your European Nation Make the Cut?"
   ],
-  "count": 33,
-  "last_updated_utc": "2026-12-02T19:27:18.580324+00:00",
-  "last_video_id": "6b107115ab56a3562a2ed522",
+  "count": 34,
+  "last_updated_utc": "2026-12-02T20:02:03.770496+00:00",
+  "last_video_id": "41605592402373103",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -102,6 +104,13 @@
       "slot": "peak-a",
       "video_id": "1748168306970314",
       "scenario_id": "mx_americas_90_1465d47"
+    },
+    {
+      "date": "2026-12-02",
+      "utc": "20:02",
+      "slot": "fb-5",
+      "video_id": "41605592402373103",
+      "scenario_id": "th_europe_111c70f"
     }
   ],
   "tiktok_warmup": [
