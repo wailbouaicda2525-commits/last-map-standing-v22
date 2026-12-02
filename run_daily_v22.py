@@ -118,6 +118,28 @@ def _facebook_reels_warmup_slot_available(dry_run: bool) -> bool:
     if cap and len(today_rows) >= cap:
         print(f"[FB WARM-UP GUARD] Daily cap {cap} already reached — clean no-op.", flush=True)
         return False
+    if (
+        os.environ.get("FB_ENDLESS_4_5H_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+        and not slot.startswith("owner-")
+        and rows
+    ):
+        last_ts = None
+        for r in rows:
+            if isinstance(r, dict) and r.get("date") and r.get("utc"):
+                try:
+                    t = datetime.datetime.fromisoformat(f"{r['date']}T{r['utc']}:00+00:00")
+                    if last_ts is None or t > last_ts:
+                        last_ts = t
+                except Exception:
+                    pass
+        if last_ts is not None:
+            elapsed_m = (now - last_ts).total_seconds() / 60.0
+            if elapsed_m < 245.0:
+                print(
+                    f"[FB 4-5H CADENCE GUARD] Last FB Reel was {elapsed_m:.1f}m ago (<245m) — skipping to keep 4-5h cadence.",
+                    flush=True,
+                )
+                return False
     return True
 
 
