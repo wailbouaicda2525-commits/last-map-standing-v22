@@ -58,6 +58,8 @@ jobs:
       owner: ${{ steps.policy.outputs.owner }}
       tt_delay_min: ${{ steps.policy.outputs.tt_delay_min }}
       tt_delay_max: ${{ steps.policy.outputs.tt_delay_max }}
+      tt_sec_min: ${{ steps.policy.outputs.tt_sec_min }}
+      tt_sec_max: ${{ steps.policy.outputs.tt_sec_max }}
       phase: ${{ steps.policy.outputs.phase }}
     steps:
       - name: Evaluate endless ~4-5h random TikTok + Facebook LMS policy
@@ -117,34 +119,30 @@ jobs:
                   slot = f'hua-cron-{now:%H%M}' if external_cron else 'manual-20m-start'
 
               if external_cron and target == 'facebook_only':
-                  tt_dmin, tt_dmax = 6, 26
-                  phase = f'cron-job.org facebook endless ~4-5h random (slot={slot})'
+                  tt_dmin, tt_dmax = 0, 10
+                  tt_smin, tt_smax = 30, 600
+                  phase = f'cron-job.org facebook endless ~4-5h + 30s-10m random (slot={slot})'
               elif external_cron:
                   slot_tt = f'hua-cron-{now:%H%M}'
                   if target == 'tiktok_only':
                       slot = slot_tt
-                  # Random 6..26 min Buffer offset on 4h48m slots + min 4h05m gap guard => strict 4-5h organic cadence
-                  tt_dmin, tt_dmax = 6, 26
-                  phase = f'cron-job.org endless ~4-5h random ({slot})'
+                  # Random 30s..10m (30..600s) micro-jitter on 4h48m slots + min 4h01m gap guard (4:01, 4:05, 4:10...)
+                  tt_dmin, tt_dmax = 0, 10
+                  tt_smin, tt_smax = 30, 600
+                  phase = f'cron-job.org endless ~4-5h + 30s-10m random ({slot})'
               else:
                   # Schedule first TikTok video ~20 min after launch (organic 18..23m range, never robotic exact)
                   tt_dmin = max(0, wait_m - 2) if wait_m >= 5 else 0
                   tt_dmax = wait_m + 3 if wait_m >= 5 else 0
+                  tt_smin, tt_smax = '', ''
                   phase = f'manual start (first video ~{wait_m}m)'
           else:
-              sched = os.environ.get('SCHEDULE_EXPR', '')
-              fb_slots = {
-                  '29 9 * * *': 'peak-x',
-                  '5 13 * * *': 'peak-a',
-                  '5 18 * * *': 'peak-b',
-                  '5 22 * * *': 'peak-c',
-              }
               run_tt_base = False
-              fb_slot = fb_slots.get(sched, 'unknown')
-              run_fb_base = (event == 'schedule') and (fb_slot in fb_allowed)
-              slot = fb_slot
-              tt_dmin, tt_dmax = 6, 56
-              phase = f'facebook scheduled reel (slot={slot})'
+              run_fb_base = False
+              slot = 'unknown'
+              tt_dmin, tt_dmax = 0, 10
+              tt_smin, tt_smax = 30, 600
+              phase = 'disabled-schedule'
 
           run_tt = run_tt_base and target in ('both', 'tiktok_only')
           run_fb = run_fb_base and target in ('both', 'facebook_only')
@@ -152,7 +150,8 @@ jobs:
               out.write(f"run_tiktok={str(run_tt).lower()}\n")
               out.write(f"run_facebook={str(run_fb).lower()}\n")
               out.write(f"slot={slot}\ncap={cap}\nowner={str(owner).lower()}\n")
-              out.write(f"tt_delay_min={tt_dmin}\ntt_delay_max={tt_dmax}\nphase={phase}\n")
+              out.write(f"tt_delay_min={tt_dmin}\ntt_delay_max={tt_dmax}\n")
+              out.write(f"tt_sec_min={tt_smin}\ntt_sec_max={tt_smax}\nphase={phase}\n")
           print(f'[SOCIAL POLICY] {today} {phase} tiktok={run_tt} facebook={run_fb} tt_jitter={tt_dmin}..{tt_dmax}m')
 
   tiktok-historical-character:
@@ -190,6 +189,8 @@ jobs:
           TIKTOK_ENDLESS_RANDOM_MODE: '1'
           TIKTOK_DELAY_MIN: ${{ needs.policy.outputs.tt_delay_min }}
           TIKTOK_DELAY_MAX: ${{ needs.policy.outputs.tt_delay_max }}
+          TIKTOK_DELAY_SEC_MIN: ${{ needs.policy.outputs.tt_sec_min }}
+          TIKTOK_DELAY_SEC_MAX: ${{ needs.policy.outputs.tt_sec_max }}
         run: |
           EXTRA=()
           if [ -n "${{ inputs.scenario_id || '' }}" ]; then EXTRA+=(--scenario-id "${{ inputs.scenario_id }}"); fi
@@ -240,13 +241,13 @@ jobs:
               print(f'[OWNER RELEASE WAIT] sleeping {minutes} minutes before build', flush=True)
               time.sleep(minutes * 60)
 
-      - name: Random US/EU peak offset (Facebook Reels ~4-5h cadence)
+      - name: Random US/EU peak offset (Facebook Reels ~4-5h + 30s-10m random)
         if: needs.policy.outputs.owner != 'true'
         shell: python3 {0}
         run: |
           import random, time
-          delay = random.SystemRandom().randint(120, 1260)
-          print(f'[FB REELS RANDOM 4-5H OFFSET] {delay}s ({delay/60:.1f} min)', flush=True)
+          delay = random.SystemRandom().randint(30, 600)
+          print(f'[FB REELS RANDOM 30s-10m OFFSET] {delay}s ({delay/60:.1f} min)', flush=True)
           time.sleep(delay)
 
       - name: Checkout repository
