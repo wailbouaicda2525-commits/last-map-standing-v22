@@ -439,7 +439,7 @@ def _fetch_wikimedia_url_for_query(query: str) -> str | None:
     return wiki[0] if wiki else None
 
 
-_LAST_FETCH_STATS: Dict[str, int] = {"real_count": 0, "total_count": 6}
+_LAST_FETCH_STATS: Dict[str, int] = {"real_count": 0, "total_count": 30, "real_video_count": 0, "total_video_count": 10}
 
 
 def get_last_archival_fetch_stats() -> Dict[str, int]:
@@ -450,9 +450,10 @@ def fetch_character_archive_plates(
     char: Dict[str, Any],
     cache_dir: str | None = None,
     include_portrait: bool = False,
+    target_count: int = 30,
 ) -> List[Image.Image]:
     """
-    Fetch 5 beat-synchronized authentic archival photographs for `char` (plus optional Cover portrait).
+    Fetch >=30 beat-synchronized authentic archival photographs for `char` (plus optional Cover portrait).
     Uses Wikimedia Commons -> Wikipedia Media/PageImages -> Openverse Public Domain -> Behance fallback.
     Every plate is graded in silver-gelatin monochrome noir.
     """
@@ -461,47 +462,77 @@ def fetch_character_archive_plates(
     beats = list(char.get("timeline_beats") or [])
     wiki_title = char.get("wikipedia_title")
     name = str(char.get("name") or "")
+    loc_tag = str(char.get("location_tag") or "")
+    target_count = max(5, int(target_count))
     seen_urls: set[str] = set()
     plates: List[Image.Image] = []
     real_count = 0
 
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
+        for idx in range(target_count + 5):
+            cf = os.path.join(cache_dir, f"plate_{idx}.jpg")
+            if os.path.exists(cf):
+                try:
+                    plates.append(Image.open(cf).convert("RGB"))
+                    real_count += 1
+                except Exception:
+                    pass
 
-    for idx in range(5):
-        loaded_img = None
-        cache_file = os.path.join(cache_dir, f"plate_{idx}.jpg") if cache_dir else None
-        if cache_file and os.path.exists(cache_file):
+    if len(plates) < target_count:
+        # Collect rich pool of real candidate URLs across Wikipedia gallery, Wikimedia Commons & Openverse
+        candidate_urls: List[str] = []
+        if wiki_title or queries:
+            candidate_urls.extend(_fetch_wikipedia_urls(queries[0] if queries else name, wikipedia_title=wiki_title))
+        expanded_queries = list(queries) + [
+            f"{name} historical",
+            f"{name} archive",
+            f"{name} portrait",
+            f"{loc_tag} historical" if loc_tag else "",
+        ]
+        for b in beats:
+            expanded_queries.append(f"{name} {b.get('phase', '')} {b.get('year', '')}".strip())
+        for q in expanded_queries:
+            if not q or len(candidate_urls) >= target_count + 25:
+                continue
+            for u in _fetch_wikimedia_commons_urls(q, limit=10):
+                if u not in candidate_urls:
+                    candidate_urls.append(u)
+        if queries:
+            for u in _fetch_openverse_urls(queries[0]):
+                if u not in candidate_urls:
+                    candidate_urls.append(u)
+
+        headers = {"User-Agent": _USER_AGENT}
+        seen_hashes: set[str] = set()
+        for url in candidate_urls:
+            if len(plates) >= target_count:
+                break
+            if url in seen_urls:
+                continue
+            seen_urls.add(url)
             try:
-                loaded_img = Image.open(cache_file).convert("RGB")
-                real_count += 1
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=9) as resp:
+                    raw = resp.read()
+                pil = Image.open(io.BytesIO(raw)).convert("RGB")
+                if pil.width >= 320 and pil.height >= 240:
+                    sig = hashlib.md5(pil.resize((20, 20)).tobytes()).hexdigest()
+                    if sig in seen_hashes:
+                        continue
+                    seen_hashes.add(sig)
+                    graded = _grade_archival_noir(pil, accent_rgb=accent)
+                    if cache_dir:
+                        graded.save(os.path.join(cache_dir, f"plate_{len(plates)}.jpg"), "JPEG", quality=90)
+                    plates.append(graded)
+                    real_count += 1
             except Exception:
-                loaded_img = None
+                continue
 
-        if loaded_img is None:
-            q_primary = queries[idx] if idx < len(queries) else ""
-            beat_phase = beats[idx].get("phase", "") if idx < len(beats) else ""
-            beat_year = beats[idx].get("year", "") if idx < len(beats) else ""
-            q_list = [
-                q_primary,
-                f"{name} {beat_phase} historical".strip(),
-                f"{name} {beat_year} history".strip(),
-                f"{name} historical archive".strip(),
-            ]
-            loaded_img = _download_clean_archival_image(
-                q_list,
-                seen_urls=seen_urls,
-                accent_rgb=accent,
-                wikipedia_title=wiki_title if idx == 0 else None,
-            )
-            if loaded_img is not None:
-                real_count += 1
-                if cache_file:
-                    loaded_img.save(cache_file, "JPEG", quality=92)
-
-        if loaded_img is None:
-            loaded_img = _procedural_swiss_noir_plate(char, idx, w=1080, h=1440)
-        plates.append(loaded_img)
+    while len(plates) < target_count:
+        idx = len(plates)
+        fb = plates[idx % len(plates)] if plates else _procedural_swiss_noir_plate(char, idx, w=1080, h=1440)
+        plates.append(fb)
 
     # Fetch dedicated Cover / Verdict archival portrait when requested (falls back to plates[0])
     portrait_img = None
@@ -530,11 +561,86 @@ def fetch_character_archive_plates(
                 portrait_img.save(portrait_cache, "JPEG", quality=92)
 
     _LAST_FETCH_STATS["real_count"] = real_count
-    _LAST_FETCH_STATS["total_count"] = 6 if (portrait_img is not None or portrait_cache) else 5
+    _LAST_FETCH_STATS["total_count"] = len(plates) + (1 if include_portrait else 0)
 
     if include_portrait:
         return plates + [portrait_img if portrait_img is not None else plates[0]]
     return plates
+
+
+def fetch_character_video_clips(
+    char: Dict[str, Any],
+    cache_dir: str | None = None,
+    target_count: int = 10,
+) -> List[str]:
+    """
+    Fetch >=10 real public-domain archival video clips (Wikimedia Commons + Internet Archive)
+    matching the historical figure, era, and regional setting for high-energy short/long documentaries.
+    """
+    from forgotten_cities_renderer import (
+        _wikimedia_video_search_urls,
+        _archive_org_video_urls,
+        _trim_and_verify_video_clip,
+    )
+
+    target_count = max(1, int(target_count))
+    if cache_dir:
+        os.makedirs(cache_dir, exist_ok=True)
+    clips: List[str] = []
+    real_v = 0
+    if cache_dir:
+        for i in range(target_count + 4):
+            cp = os.path.join(cache_dir, f"char_clip_{i:02d}.mp4")
+            if os.path.exists(cp) and os.path.getsize(cp) > 35_000:
+                clips.append(cp)
+                real_v += 1
+        if len(clips) >= target_count:
+            _LAST_FETCH_STATS["real_video_count"] = real_v
+            _LAST_FETCH_STATS["total_video_count"] = len(clips)
+            return clips
+
+    name = str(char.get("name") or "")
+    loc = str(char.get("location_tag") or "")
+    queries = [
+        name,
+        f"{name} documentary",
+        loc,
+        "historical newsreel archive",
+        "ancient monument stone ruins",
+        "vintage black and white crowd street",
+        "archival war troops map",
+        "historic palace architecture",
+        "dramatic dark clouds storm timelapse",
+        "old library books manuscript archive",
+    ]
+    cand_urls: List[str] = []
+    for q in queries:
+        if not q or len(cand_urls) >= target_count + 12:
+            continue
+        for u in _wikimedia_video_search_urls(q, limit=5):
+            if u not in cand_urls:
+                cand_urls.append(u)
+    if len(cand_urls) < target_count + 2:
+        for aq in (name, loc, "historical newsreel"):
+            if not aq:
+                continue
+            for u in _archive_org_video_urls(aq, limit=4):
+                if u not in cand_urls:
+                    cand_urls.append(u)
+
+    clips = []
+    real_v = 0
+    for u in cand_urls:
+        if len(clips) >= target_count:
+            break
+        out_p = os.path.join(cache_dir or "/tmp", f"char_clip_{len(clips):02d}.mp4")
+        if _trim_and_verify_video_clip(u, out_p, max_sec=8.0):
+            clips.append(out_p)
+            real_v += 1
+
+    _LAST_FETCH_STATS["real_video_count"] = real_v
+    _LAST_FETCH_STATS["total_video_count"] = len(clips)
+    return clips
 
 
 def _crop_cover_ken_burns(img: Image.Image, target_w: int, target_h: int, zoom: float = 1.0,
@@ -985,13 +1091,33 @@ def render_character_9x16(
     while len(beats) < 5:
         beats.append({"year": 1900, "phase": "ARCHIVE", "headline": char["name"], "metric": "INDEX", "pct": 50})
 
-    all_plates = fetch_character_archive_plates(char, cache_dir=cache_dir, include_portrait=True)
-    plates = all_plates[:5]
+    all_plates = fetch_character_archive_plates(char, cache_dir=cache_dir, include_portrait=True, target_count=30)
+    plates = all_plates[:-1]
     cover_portrait = all_plates[-1]
-    # Pre-build tinted blurred dark backdrop textures from each plate
+    # Load any available real public-domain archival video clips to interleave dynamically
+    video_clips = fetch_character_video_clips(char, cache_dir=cache_dir, target_count=10)
+    clip_pil_cache: Dict[int, List[Image.Image]] = {}
+    for c_i, vp in enumerate(video_clips[:10]):
+        try:
+            cap_v = cv2.VideoCapture(vp)
+            c_frames: List[Image.Image] = []
+            while len(c_frames) < 90:
+                ok_v, fr_v = cap_v.read()
+                if not ok_v:
+                    break
+                rgb_v = cv2.cvtColor(fr_v, cv2.COLOR_BGR2RGB)
+                c_frames.append(_grade_archival_noir(Image.fromarray(rgb_v), accent_rgb=accent))
+            cap_v.release()
+            if c_frames:
+                clip_pil_cache[c_i] = c_frames
+        except Exception:
+            pass
+
+    # Pre-build tinted blurred dark backdrop textures from 5 representative plates
     tint_overlay = Image.new("RGB", (W, H), bg_tint)
     blurred_bgs = []
-    for pl in plates:
+    for bi_bg in range(5):
+        pl = plates[(bi_bg * max(1, len(plates) // 5)) % len(plates)]
         bg = _crop_cover_ken_burns(pl, W, H, zoom=1.15).filter(ImageFilter.GaussianBlur(radius=22))
         bg = ImageEnhance.Brightness(bg).enhance(0.24)
         bg = Image.blend(bg, tint_overlay, alpha=0.45)
@@ -1050,7 +1176,14 @@ def render_character_9x16(
             b0, b1 = beat_starts[beat_idx], max(beat_starts[beat_idx] + 0.1, beat_ends[beat_idx])
             beat_u = min(1.0, max(0.0, (t - b0) / (b1 - b0)))
             beat = beats[beat_idx]
-            plate = plates[beat_idx % len(plates)]
+            # Rapid dynamic sub-cuts every ~2.1s across all 30+ archival photos & real video clips!
+            sub_cut_idx = int(t / 2.1)
+            if clip_pil_cache and (sub_cut_idx % 3 == 1):
+                c_list = list(clip_pil_cache.values())
+                c_frames = c_list[(sub_cut_idx // 3) % len(c_list)]
+                plate = c_frames[fidx % len(c_frames)]
+            else:
+                plate = plates[sub_cut_idx % len(plates)]
 
             # Base dark atmospheric backdrop
             canvas = blurred_bgs[beat_idx % len(blurred_bgs)].copy().convert("RGBA")

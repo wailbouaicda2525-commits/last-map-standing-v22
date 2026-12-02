@@ -42,6 +42,7 @@ from character_catalog_v24 import (
 )
 from character_renderer_v24 import (
     fetch_character_archive_plates,
+    fetch_character_video_clips,
     render_character_cover_9x16,
     render_character_9x16,
     get_last_archival_fetch_stats,
@@ -507,8 +508,10 @@ def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, pr
     _assert_unique_episode_miniature(longform_miniature_sha256, f"longform:{city['id']}")
     print(f"[FORGOTTEN CITIES 16:9] Unique thumbnail rendered: {thumb_jpg} sha256={longform_miniature_sha256[:16]}…")
 
-    # 3) Generate 12-chapter calm archival documentary script (15-45 min target) & synthesize voice
-    acts = generate_city_longform_acts(city, demo_fast=demo_fast)
+    # 3) Generate 12-chapter calm archival documentary script (15-45 min default, supports shorter >=5m override) & synthesize voice
+    _tgt_min_env = os.environ.get("FORGOTTEN_CITIES_TARGET_MIN", "").strip()
+    _tgt_min = float(_tgt_min_env) if _tgt_min_env else None
+    acts = generate_city_longform_acts(city, demo_fast=demo_fast, target_minutes=_tgt_min)
     act_spans = []
     all_words = []
     act_mp3s = []
@@ -578,11 +581,12 @@ def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, pr
     print(f"[FORGOTTEN CITIES 16:9] Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
     if not dry_run and not demo_fast:
         rendered_dur = get_audio_duration(out_mp4)
-        if rendered_dur < 15 * 60:
+        min_allowed = 4.5 * 60 if _tgt_min is not None else 15.0 * 60
+        if rendered_dur < min_allowed:
             raise RuntimeError(
-                f"[FORGOTTEN CITIES 16:9] Duration QA failed: {rendered_dur / 60.0:.1f} min < 15.0 min minimum"
+                f"[FORGOTTEN CITIES 16:9] Duration QA failed: {rendered_dur / 60.0:.1f} min < {min_allowed / 60.0:.1f} min minimum"
             )
-        if rendered_dur > 45 * 60:
+        if rendered_dur > 45.0 * 60:
             raise RuntimeError(
                 f"[FORGOTTEN CITIES 16:9] Duration QA failed: {rendered_dur / 60.0:.1f} min > 45.0 min maximum"
             )
@@ -758,12 +762,16 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     caption_txt = os.path.join(out_dir, f"{prefix}HX_TIKTOK_CAPTION_{char['id']}.txt")
     cache_dir = os.path.join(out_dir, f"{prefix}archive_cache_{char['id']}")
 
-    plates_loaded = fetch_character_archive_plates(char, cache_dir=cache_dir, include_portrait=True)
+    plates_loaded = fetch_character_archive_plates(char, cache_dir=cache_dir, include_portrait=True, target_count=30)
+    char_clips = fetch_character_video_clips(char, cache_dir=cache_dir, target_count=10)
     fetch_stats = get_last_archival_fetch_stats()
-    print(f"{tag} Archival Photos Loaded: {fetch_stats['real_count']}/{fetch_stats['total_count']} real historical images")
-    if not dry_run and not demo_fast and fetch_stats.get("real_count", 0) < 3:
+    print(
+        f"{tag} Archival Media Loaded: {fetch_stats['real_count']}/{fetch_stats['total_count']} real photos + "
+        f"{fetch_stats.get('real_video_count', 0)}/{fetch_stats.get('total_video_count', 0)} real video clips"
+    )
+    if not dry_run and not demo_fast and fetch_stats.get("real_count", 0) < 15:
         raise RuntimeError(
-            f"{tag} Real historical photo check failed: only {fetch_stats.get('real_count', 0)}/{fetch_stats.get('total_count', 6)} fetched"
+            f"{tag} Real historical photo check failed: only {fetch_stats.get('real_count', 0)}/{fetch_stats.get('total_count', 30)} fetched"
         )
     h_obj = hashlib.sha256(char["id"].encode("utf-8"))
     for pl in plates_loaded:
