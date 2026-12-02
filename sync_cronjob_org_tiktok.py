@@ -68,36 +68,48 @@ JOBS = [
         "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
     },
     {
-        "title": "Arena • LMS Facebook Reels (09:29 UTC • peak-x)",
+        "title": "Arena • LMS Facebook Reels (00:37 UTC)",
+        "legacy_titles": ["Arena • LMS Facebook Reels (09:29 UTC • peak-x)"],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
-        "hour": 9,
-        "minute": 29,
-        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "peak-x"},
+        "hour": 0,
+        "minute": 37,
+        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-1"},
     },
     {
-        "title": "Arena • LMS Facebook Reels (13:05 UTC • peak-a)",
+        "title": "Arena • LMS Facebook Reels (05:25 UTC)",
+        "legacy_titles": ["Arena • LMS Facebook Reels (13:05 UTC • peak-a)"],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
-        "hour": 13,
-        "minute": 5,
-        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "peak-a"},
+        "hour": 5,
+        "minute": 25,
+        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-2"},
     },
     {
-        "title": "Arena • LMS Facebook Reels (18:05 UTC • peak-b)",
+        "title": "Arena • LMS Facebook Reels (10:13 UTC)",
+        "legacy_titles": ["Arena • LMS Facebook Reels (18:05 UTC • peak-b)"],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
-        "hour": 18,
-        "minute": 5,
-        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "peak-b"},
+        "hour": 10,
+        "minute": 13,
+        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-3"},
     },
     {
-        "title": "Arena • LMS Facebook Reels (22:05 UTC • peak-c)",
+        "title": "Arena • LMS Facebook Reels (15:01 UTC)",
+        "legacy_titles": ["Arena • LMS Facebook Reels (22:05 UTC • peak-c)"],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
-        "hour": 22,
-        "minute": 5,
-        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "peak-c"},
+        "hour": 15,
+        "minute": 1,
+        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-4"},
+    },
+    {
+        "title": "Arena • LMS Facebook Reels (19:49 UTC)",
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 19,
+        "minute": 49,
+        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-5"},
     },
     {
         "title": "Arena • EMPIRE V30 Daily Radar (06:30 UTC)",
@@ -404,7 +416,7 @@ def verify_live_health() -> int:
             } if latest else None,
         })
 
-    # Live test of the exact workflow_dispatch HTTP call that cron-job.org executes (non-publishing peak-x check on day < 11)
+    # Live test of the exact workflow_dispatch HTTP call that cron-job.org executes (non-publishing dry-verify slot)
     gh_headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {github_pat}",
@@ -412,27 +424,15 @@ def verify_live_health() -> int:
         "X-GitHub-Api-Version": "2022-11-28",
     }
     dispatch_url = f"{GITHUB_API}/repos/{OWNER}/last-map-standing-v22/actions/workflows/social_autopilot.yml/dispatches"
-    # Note: on day 1-10 peak-x evaluates policy cleanly without publishing; if day >= 11 we only verify route + token auth.
-    day_num = (dt.datetime.now(dt.timezone.utc).date() - dt.date(2026, 12, 1)).days + 1
-    if day_num <= 10:
-        r = requests.post(
-            dispatch_url,
-            headers=gh_headers,
-            json={"ref": "main", "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "peak-x"}},
-            timeout=30,
-        )
-        if r.status_code != 204:
-            raise RuntimeError(f"Live GH_MONITOR_PAT workflow_dispatch test failed ({r.status_code}): {r.text[:300]}")
-        dispatch_test = {"mode": "live_dry_policy_dispatch", "http_status": r.status_code, "ok": True}
-    else:
-        r = requests.get(
-            f"{GITHUB_API}/repos/{OWNER}/last-map-standing-v22/actions/workflows/social_autopilot.yml",
-            headers=gh_headers,
-            timeout=30,
-        )
-        if r.status_code != 200:
-            raise RuntimeError(f"Live GH_MONITOR_PAT route check failed ({r.status_code})")
-        dispatch_test = {"mode": "route_auth_check", "http_status": r.status_code, "ok": True}
+    r = requests.post(
+        dispatch_url,
+        headers=gh_headers,
+        json={"ref": "main", "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "dry-verify"}},
+        timeout=30,
+    )
+    if r.status_code != 204:
+        raise RuntimeError(f"Live workflow_dispatch test failed ({r.status_code}): {r.text[:300]}")
+    dispatch_test = {"mode": "live_dry_policy_dispatch", "http_status": r.status_code, "ok": True}
 
     report = {
         "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
