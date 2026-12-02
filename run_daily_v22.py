@@ -55,6 +55,7 @@ from forgotten_cities_catalog import (
 )
 from forgotten_cities_renderer import (
     fetch_city_archive_plates,
+    fetch_city_video_clips,
     get_last_city_fetch_stats,
     render_city_longform_16x9,
     render_city_thumbnail_16x9,
@@ -480,23 +481,33 @@ def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, pr
         f"Voice: {ep_voice} | Template: {montage_tpl['id']}"
     )
 
-    # 1) Fetch real Before & After historical/modern archival photos (fail-loud in production)
-    plates = fetch_city_archive_plates(city, cache_dir=cache_dir, target_count=10)
+    # 1) Fetch >=30 real Before & After archival photos + >=10 real public-domain video clips
+    plates = fetch_city_archive_plates(city, cache_dir=cache_dir, target_count=34)
+    video_clips = fetch_city_video_clips(city, cache_dir=cache_dir, target_count=12)
     fstats = get_last_city_fetch_stats()
-    print(f"[FORGOTTEN CITIES 16:9] Archival Photos Loaded: {fstats['real_count']}/{fstats['total_count']} real images")
-    if not dry_run and not demo_fast and fstats.get("real_count", 0) < 4:
-        raise RuntimeError(
-            f"[FORGOTTEN CITIES 16:9] Real archival photo check failed: only {fstats.get('real_count', 0)} fetched"
-        )
+    print(
+        f"[FORGOTTEN CITIES 16:9] Archival Media Loaded: "
+        f"{fstats['real_count']}/{fstats['total_count']} real photos + "
+        f"{fstats['real_video_count']}/{fstats['total_video_count']} real video clips"
+    )
+    if not dry_run and not demo_fast:
+        if fstats.get("real_count", 0) < 30:
+            raise RuntimeError(
+                f"[FORGOTTEN CITIES 16:9] Real archival photo check failed: {fstats.get('real_count', 0)} < 30 required"
+            )
+        if fstats.get("real_video_count", 0) < 10:
+            raise RuntimeError(
+                f"[FORGOTTEN CITIES 16:9] Real video clip check failed: {fstats.get('real_video_count', 0)} < 10 required"
+            )
 
     # 2) Generate 1280x720 High-CTR Thumbnail + unique miniature fingerprint check
     thumb_jpg = os.path.join(out_dir, f"FCA_THUMB_{city['id']}.jpg")
-    render_city_thumbnail_16x9(city, thumb_jpg, cache_dir=cache_dir, montage_template=montage_tpl)
+    render_city_thumbnail_16x9(city, thumb_jpg, cache_dir=cache_dir, montage_template=montage_tpl, plates=plates)
     longform_miniature_sha256 = _miniature_digest(thumb_jpg)
     _assert_unique_episode_miniature(longform_miniature_sha256, f"longform:{city['id']}")
     print(f"[FORGOTTEN CITIES 16:9] Unique thumbnail rendered: {thumb_jpg} sha256={longform_miniature_sha256[:16]}…")
 
-    # 3) Generate 6-chapter calm archival documentary script & synthesize voice per chapter
+    # 3) Generate 12-chapter calm archival documentary script (15-45 min target) & synthesize voice
     acts = generate_city_longform_acts(city, demo_fast=demo_fast)
     act_spans = []
     all_words = []
@@ -547,7 +558,10 @@ def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, pr
     mix_supernova_voice_and_sfx(full_voice, sfx_wav, mixed_m4a, total_dur)
 
     out_mp4 = os.path.join(out_dir, f"FCA_LONG_{city['id']}.mp4")
-    print(f"[FORGOTTEN CITIES 16:9] Rendering {total_dur:.1f}s documentary [{montage_tpl['id']}] (1920x1080 @ 24fps)...")
+    print(
+        f"[FORGOTTEN CITIES 16:9] Rendering {total_dur / 60.0:.1f} min ({total_dur:.1f}s) documentary "
+        f"[{montage_tpl['id']}] ({len(plates)} photos + {len(video_clips)} video clips @ 1920x1080 24fps)..."
+    )
     render_city_longform_16x9(
         city,
         act_spans,
@@ -558,8 +572,20 @@ def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, pr
         fps=24,
         cache_dir=cache_dir,
         montage_template=montage_tpl,
+        plates=plates,
+        video_clips=video_clips,
     )
     print(f"[FORGOTTEN CITIES 16:9] Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
+    if not dry_run and not demo_fast:
+        rendered_dur = get_audio_duration(out_mp4)
+        if rendered_dur < 15 * 60:
+            raise RuntimeError(
+                f"[FORGOTTEN CITIES 16:9] Duration QA failed: {rendered_dur / 60.0:.1f} min < 15.0 min minimum"
+            )
+        if rendered_dur > 45 * 60:
+            raise RuntimeError(
+                f"[FORGOTTEN CITIES 16:9] Duration QA failed: {rendered_dur / 60.0:.1f} min > 45.0 min maximum"
+            )
 
     if dry_run:
         return out_mp4, thumb_jpg
