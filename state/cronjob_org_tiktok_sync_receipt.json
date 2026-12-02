@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-02T09:15:00.423225+00:00",
+  "synced_at_utc": "2026-12-02T10:06:56.937602+00:00",
   "provider": "cron-job.org",
   "github_trigger_mode": "workflow_dispatch",
   "jobs": [
@@ -33,7 +33,7 @@
       "workflow": "social_autopilot.yml",
       "enabled": true,
       "schedule_utc": "09:29",
-      "next_execution": 1796203740,
+      "next_execution": 1796290140,
       "notifications_on_failure": true
     },
     {
@@ -60,18 +60,18 @@
     },
     {
       "job_id": 8991350,
-      "action": "created",
+      "action": "updated",
       "title": "Arena • LMS Facebook Reels (09:29 UTC • peak-x)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
       "enabled": true,
       "schedule_utc": "09:29",
-      "next_execution": 1796203740,
+      "next_execution": 1796290140,
       "notifications_on_failure": true
     },
     {
       "job_id": 8991351,
-      "action": "created",
+      "action": "updated",
       "title": "Arena • LMS Facebook Reels (13:05 UTC • peak-a)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
@@ -82,7 +82,7 @@
     },
     {
       "job_id": 8991352,
-      "action": "created",
+      "action": "updated",
       "title": "Arena • LMS Facebook Reels (18:05 UTC • peak-b)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
@@ -93,7 +93,7 @@
     },
     {
       "job_id": 8991353,
-      "action": "created",
+      "action": "updated",
       "title": "Arena • LMS Facebook Reels (22:05 UTC • peak-c)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
