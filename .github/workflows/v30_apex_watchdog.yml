@@ -1,9 +1,7 @@
 name: V30+ Sovereign Apex Engine — Daily A/B/C Watchdog, Winner-Clone & Search Sniper
 
 on:
-  schedule:
-    - cron: '25 9 * * *'
-    - cron: '25 21 * * *'
+  # cron-job.org is the only automatic trigger authority (no GitHub schedule).
   workflow_dispatch:
     inputs:
       mode:

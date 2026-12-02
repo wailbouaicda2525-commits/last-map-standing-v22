@@ -1,10 +1,7 @@
 name: EMPIRE V30 — Trend Hijacker, Competitor Outlier Spy & Weekly CEO Valuation
 
 on:
-  schedule:
-    - cron: '30 6 * * *'   # Daily 06:30 UTC (07:30 DZ): Trend Hijacker + Competitor Outlier Spy -> pushes to all 4 repos
-    - cron: '30 11 * * *'  # Daily 11:30 UTC (12:30 DZ): 48h Dead-Video Auto-Rescue across all 4 repos
-    - cron: '0 21 * * 0'   # Sunday 21:00 UTC (22:00 DZ): Weekly Winning DNA + Asset Valuation Telegram CEO Briefing
+  # cron-job.org is the only automatic trigger authority (no GitHub schedule).
   workflow_dispatch:
     inputs:
       mode:

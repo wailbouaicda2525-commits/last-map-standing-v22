@@ -100,6 +100,22 @@ JOBS = [
         "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "peak-c"},
     },
     {
+        "title": "Arena • EMPIRE V30 Daily Radar (06:30 UTC)",
+        "repo": "last-map-standing-v22",
+        "workflow": "empire_v30_radar.yml",
+        "hour": 6,
+        "minute": 30,
+        "inputs": {"mode": "daily_radar", "dry_run": "false"},
+    },
+    {
+        "title": "Arena • V30+ Apex Watchdog (21:25 UTC)",
+        "repo": "last-map-standing-v22",
+        "workflow": "v30_apex_watchdog.yml",
+        "hour": 21,
+        "minute": 25,
+        "inputs": {"mode": "watchdog"},
+    },
+    {
         "title": "Arena • BTC V41 Character TikTok Daily GitHub Trigger",
         "repo": "behind-the-curtain-v15",
         "workflow": "v41_napoleon_character_tiktok_60s.yml",
@@ -421,7 +437,8 @@ def verify_live_health() -> int:
     report = {
         "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "provider": "cron-job.org",
-        "all_lms_jobs_enabled": len(verified_jobs) == 9,
+        "all_lms_jobs_enabled": len(verified_jobs) == len(lms_specs),
+        "total_lms_jobs": len(verified_jobs),
         "tiktok_jobs_count": sum(1 for s in lms_specs if s["inputs"].get("target") == "tiktok_only"),
         "facebook_jobs_count": sum(1 for s in lms_specs if s["inputs"].get("target") == "facebook_only"),
         "github_dispatch_test": dispatch_test,
