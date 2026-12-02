@@ -119,6 +119,19 @@ def check(resp: requests.Response, label: str) -> dict:
     return body
 
 
+def cron_request(method: str, path: str, headers: dict, label: str, json_body: dict | None = None) -> dict:
+    """Call cron-job.org API with automatic 429/5xx backoff to stay well under rate limits."""
+    url = f"{CRON_API}{path}"
+    for attempt in range(1, 6):
+        resp = requests.request(method, url, headers=headers, json=json_body, timeout=30)
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt < 5:
+            retry_after = float(resp.headers.get("Retry-After") or (2.5 * attempt))
+            time.sleep(max(2.0, min(20.0, retry_after)))
+            continue
+        return check(resp, label)
+    raise RuntimeError(f"{label} failed after retries")
+
+
 def target_url(spec: dict) -> str:
     return f"{GITHUB_API}/repos/{OWNER}/{spec['repo']}/actions/workflows/{spec['workflow']}/dispatches"
 
@@ -169,7 +182,12 @@ def verify_github_routes(github_pat: str) -> None:
         "Authorization": f"Bearer {github_pat}",
         "X-GitHub-Api-Version": "2022-11-28",
     }
+    checked: set[tuple[str, str]] = set()
     for spec in JOBS:
+        key = (spec["repo"], spec["workflow"])
+        if key in checked:
+            continue
+        checked.add(key)
         url = f"{GITHUB_API}/repos/{OWNER}/{spec['repo']}/actions/workflows/{spec['workflow']}"
         data = check(requests.get(url, headers=headers, timeout=30), f"GitHub workflow route {spec['repo']}")
         if str(data.get("state") or "").lower() != "active":
@@ -182,12 +200,11 @@ def main() -> int:
     verify_github_routes(github_pat)
 
     headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
-    listing = check(requests.get(f"{CRON_API}/jobs", headers=headers, timeout=30), "cron-job.org list")
+    listing = cron_request("GET", "/jobs", headers, "cron-job.org list")
     current = list(listing.get("jobs") or [])
-    receipt_jobs = []
+    actions_by_title: dict[str, str] = {}
 
     for spec in JOBS:
-        url = target_url(spec)
         wanted_titles = {spec["title"], *spec.get("legacy_titles", [])}
         matches = [
             job for job in current
@@ -202,27 +219,29 @@ def main() -> int:
         if matches:
             primary = sorted(matches, key=lambda row: (not bool(row.get("enabled")), int(row.get("jobId") or 0)))[0]
             job_id = int(primary["jobId"])
-            check(requests.patch(f"{CRON_API}/jobs/{job_id}", headers=headers, json=payload, timeout=30), f"update {spec['title']}")
-            action = "updated"
+            cron_request("PATCH", f"/jobs/{job_id}", headers, f"update {spec['title']}", json_body=payload)
+            actions_by_title[spec["title"]] = "updated"
             for duplicate in matches[1:]:
                 duplicate_id = int(duplicate["jobId"])
-                check(
-                    requests.patch(
-                        f"{CRON_API}/jobs/{duplicate_id}", headers=headers,
-                        json={"job": {"enabled": False, "title": f"DISABLED DUPLICATE • {spec['title']}"}}, timeout=30,
-                    ),
+                time.sleep(1.1)
+                cron_request(
+                    "PATCH",
+                    f"/jobs/{duplicate_id}",
+                    headers,
                     f"disable duplicate {duplicate_id}",
+                    json_body={"job": {"enabled": False, "title": f"DISABLED DUPLICATE • {spec['title']}"}},
                 )
-                time.sleep(0.5)
         else:
-            created = check(requests.put(f"{CRON_API}/jobs", headers=headers, json=payload, timeout=30), f"create {spec['title']}")
-            job_id = int(created.get("jobId") or created.get("id") or 0)
-            action = "created"
-        time.sleep(0.6)
+            cron_request("PUT", "/jobs", headers, f"create {spec['title']}", json_body=payload)
+            actions_by_title[spec["title"]] = "created"
+        time.sleep(1.1)
 
-        refreshed = check(requests.get(f"{CRON_API}/jobs", headers=headers, timeout=30), "cron-job.org verify list")
+    refreshed = cron_request("GET", "/jobs", headers, "cron-job.org verify list")
+    all_jobs = list(refreshed.get("jobs") or [])
+    receipt_jobs = []
+    for spec in JOBS:
         exact = [
-            job for job in refreshed.get("jobs") or []
+            job for job in all_jobs
             if str(job.get("title") or "").strip() == spec["title"] and job.get("enabled")
         ]
         if len(exact) != 1:
@@ -231,7 +250,7 @@ def main() -> int:
         job_id = int(verified["jobId"])
         receipt_jobs.append({
             "job_id": job_id,
-            "action": action,
+            "action": actions_by_title[spec["title"]],
             "title": spec["title"],
             "repository": spec["repo"],
             "workflow": spec["workflow"],
