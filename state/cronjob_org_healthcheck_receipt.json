@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-02T09:22:47.644728+00:00",
+  "checked_at_utc": "2026-12-02T10:07:36.602334+00:00",
   "provider": "cron-job.org",
   "all_lms_jobs_enabled": true,
   "tiktok_jobs_count": 5,
@@ -42,11 +42,16 @@
       "title": "Arena • History Unsealed Archives TikTok (09:29 UTC)",
       "enabled": true,
       "schedule_utc": "09:29",
-      "last_status": 0,
-      "last_duration_ms": 0,
-      "last_execution": 0,
-      "next_execution": 1796203740,
-      "latest_history": null
+      "last_status": 1,
+      "last_duration_ms": 2268,
+      "last_execution": 1796203752,
+      "next_execution": 1796290140,
+      "latest_history": {
+        "status": 1,
+        "http_status": 204,
+        "date": 1796203752,
+        "date_planned": 1796203740
+      }
     },
     {
       "job_id": 8991050,
@@ -75,11 +80,16 @@
       "title": "Arena • LMS Facebook Reels (09:29 UTC • peak-x)",
       "enabled": true,
       "schedule_utc": "09:29",
-      "last_status": 0,
-      "last_duration_ms": 0,
-      "last_execution": 0,
-      "next_execution": 1796203740,
-      "latest_history": null
+      "last_status": 1,
+      "last_duration_ms": 2155,
+      "last_execution": 1796203753,
+      "next_execution": 1796290140,
+      "latest_history": {
+        "status": 1,
+        "http_status": 204,
+        "date": 1796203753,
+        "date_planned": 1796203740
+      }
     },
     {
       "job_id": 8991351,
