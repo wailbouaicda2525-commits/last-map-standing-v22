@@ -99,7 +99,7 @@ def payload(github_pat: str) -> dict:
 
 def main() -> int:
     cron_key = require("CRONJOB_API_KEY")
-    github_pat = require("GH_MONITOR_PAT")
+    github_pat = os.environ.get("GH_DISPATCH_PAT", "").strip() or require("GH_MONITOR_PAT")
     gh_headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {github_pat}",
