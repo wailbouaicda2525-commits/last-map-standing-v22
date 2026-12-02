@@ -46,13 +46,18 @@ jobs:
         run: python3 sync_cronjob_org_tiktok.py
 
       - name: Persist sanitized cron receipt
+        if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add state/cronjob_org_tiktok_sync_receipt.json
-          git commit -m 'chore(cron): persist cron-job.org TikTok trigger sync [skip ci]'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          if [ -f state/cronjob_org_tiktok_sync_receipt.json ]; then
+            git add state/cronjob_org_tiktok_sync_receipt.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'chore(cron): persist cron-job.org TikTok trigger sync [skip ci]'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
 
       - name: Upload sanitized receipt
         if: always()
