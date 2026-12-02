@@ -25,7 +25,8 @@
     "tiktok:us_shrinking_zone_heartland",
     "tiktok:hitler_rise_collapse_1933_1945",
     "tiktok:napoleon_rise_waterloo_1799_1815",
-    "longform:europe_zero_gas"
+    "longform:europe_zero_gas",
+    "tiktok:julius_caesar_rubicon_ides_49bce_44bce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -48,11 +49,12 @@
     "Outside the Shrinking Zone = Gone: Which U.S. State Wins?",
     "How Propaganda Built a Dictatorship \u2014 And How One Blunder Ended It",
     "From Unknown Artillery Officer to Emperor of Europe \u2014 And His Fatal Mistake",
-    "Zero External Energy in Europe: Which Nation Keeps the Lights On All Winter?"
+    "Zero External Energy in Europe: Which Nation Keeps the Lights On All Winter?",
+    "One River Crossing Killed a 500-Year Republic \u2014 The Rise & Assassination of Caesar"
   ],
-  "count": 26,
-  "last_updated_utc": "2026-12-01T15:32:02.511650+00:00",
-  "last_video_id": "pW8mDAIi278",
+  "count": 27,
+  "last_updated_utc": "2026-12-02T08:30:50.132037+00:00",
+  "last_video_id": "6b0fd73988d9be09f5d78d80",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -118,6 +120,13 @@
       "post_id": "6b0eb1f2f3186855007ff54b",
       "scenario_id": "napoleon_rise_waterloo_1799_1815",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-02",
+      "utc": "08:30:50",
+      "post_id": "6b0fd73988d9be09f5d78d80",
+      "scenario_id": "julius_caesar_rubicon_ides_49bce_44bce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -155,6 +164,13 @@
       "cover_file": "LMS_THUMB_europe_zero_gas.jpg",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-01T15:32:02.512414+00:00"
+    },
+    {
+      "scenario_id": "julius_caesar_rubicon_ides_49bce_44bce",
+      "sha256": "da1f4d3ba5d31c39b08bf40e9cff04efcef4b8f9a265ea41af3fb71fd25af41b",
+      "cover_file": "HX_TIKTOK_65S_julius_caesar_rubicon_ides_49bce_44bce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-02T08:30:50.132881+00:00"
     }
   ]
 }
