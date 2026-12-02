@@ -116,14 +116,14 @@ jobs:
                   slot = f'hua-cron-{now:%H%M}' if external_cron else 'manual-20m-start'
 
               if external_cron and target == 'facebook_only':
-                  tt_dmin, tt_dmax = 6, 56
+                  tt_dmin, tt_dmax = 6, 26
                   phase = f'cron-job.org facebook reel (slot={slot}, cap={cap})'
               elif external_cron:
                   slot_tt = f'hua-cron-{now:%H%M}'
                   if target == 'tiktok_only':
                       slot = slot_tt
-                  # Random 6..56 min Buffer offset so gaps naturally vary ~4h..5h+ without robotic regularity
-                  tt_dmin, tt_dmax = 6, 56
+                  # Random 6..26 min Buffer offset on 4h48m slots + min 4h05m gap guard => strict 4-5h organic cadence
+                  tt_dmin, tt_dmax = 6, 26
                   phase = f'cron-job.org endless ~4-5h random ({slot})'
               else:
                   # Schedule first TikTok video ~20 min after launch (organic 18..23m range, never robotic exact)
