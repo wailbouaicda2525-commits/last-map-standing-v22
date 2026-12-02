@@ -153,5 +153,31 @@
     "active_variant": 0,
     "debate_comment_posted": true,
     "swap_history": []
+  },
+  "fJbe-hhCBdM": {
+    "brand": "last_map_standing",
+    "published_utc": "2026-12-02T18:59:00Z",
+    "scheduled_publish_at": "2026-12-02T18:59:00Z",
+    "original_title": "America Drops -25°C Overnight: Which States Survive a Year of Deep Freeze?",
+    "titles": [
+      "America Drops -25°C Overnight: Which States Survive a Year of Deep Freeze?",
+      "America Freezes 25°C Below Normal for a Whole Year",
+      "What Happens When Every State Faces a Year‑Long Deep"
+    ],
+    "thumbs": {
+      "A": "state/v30_ab/fJbe-hhCBdM/thumb_A.jpg",
+      "B": "state/v30_ab/fJbe-hhCBdM/thumb_B_v31.jpg",
+      "C": "state/v30_ab/fJbe-hhCBdM/thumb_C_v31.jpg"
+    },
+    "locked_v40": false,
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "variant_started_utc": "2026-12-02T18:59:00Z",
+    "variant_start_views": 0,
+    "ab_results": {},
+    "active_variant": 0,
+    "debate_comment_posted": false,
+    "swap_history": [],
+    "pending_debate_comment": "If a permanent polar vortex hit the U.S., should the government enforce mass evacuations or let states fend for themselves? Share your thoughts on the best response."
   }
 }

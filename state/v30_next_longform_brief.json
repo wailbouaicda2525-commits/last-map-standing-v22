@@ -5,7 +5,7 @@
   "source_short_title": "What Happens If Every U.S. State Seals Its Borders Forever? #Shorts",
   "source_short_views": 1295,
   "source_short_vpd": 380.1,
-  "consumed": false,
+  "consumed": true,
   "wiki_or_topic_keyword": "U.S. State Border Seals",
   "expanded_angle": "Explore the cascading economic, logistical, and human survival impacts when every U.S. state isolates itself, using day‑by‑day simulations of supply chain collapse, interstate migration, and emergent micro‑economies across a full year. The episode will also compare historic precedents of isolation, model the geopolitical ripple effects on neighboring countries, and reveal which state’s resources and geography give it the best chance to thrive alone.",
   "cold_open_12s_script": "Imagine a United States where every state slams its doors shut—highways dead, ports silent, skies empty. In the next 15 minutes we’ll watch the nation implode, one state at a time, and discover who could survive the ultimate lockdown.",
@@ -14,5 +14,6 @@
     "U.S. States Isolated Forever – The Year‑Long Collapse",
     "Borderless No More: America’s 365‑Day Shutdown"
   ],
-  "bridge_comment_for_short": "Loved the short? Dive into the full 15‑minute simulation of every state sealing its borders and see which one survives the year → {LONG_URL}"
+  "bridge_comment_for_short": "Loved the short? Dive into the full 15‑minute simulation of every state sealing its borders and see which one survives the year → {LONG_URL}",
+  "linked_long_video_id": "fJbe-hhCBdM"
 }

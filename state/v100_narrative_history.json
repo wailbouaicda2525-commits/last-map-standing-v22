@@ -19,5 +19,12 @@
     "architecture_id": "reverse_model",
     "architecture_name": "Reverse Model",
     "created_at_utc": "2026-12-01T14:21:32.484173+00:00"
+  },
+  {
+    "topic": "America Drops -25°C Overnight: Which States Survive a Year of Deep Freeze?",
+    "year": 365,
+    "architecture_id": "two_maps_one_world",
+    "architecture_name": "Two Maps, One World",
+    "created_at_utc": "2026-12-02T14:19:22.692007+00:00"
   }
 ]
