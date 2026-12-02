@@ -31,7 +31,8 @@
     "tiktok:genghis_khan_steppe_empire_1206_1227",
     "fb_reel_65s:mx_americas_90_1465d47",
     "tiktok:stalin_iron_curtain_1924_1953",
-    "longform:us_extreme_freeze"
+    "longform:us_extreme_freeze",
+    "tiktok:alexander_the_great_macedon_336bce_323bce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -60,11 +61,12 @@
     "From Outcast Prisoner to Architect of History's Largest Land Empire",
     "Global Insurance & Mortgages Stops (90 Days) \u2014 Who Is Left Standing?",
     "How a Quiet Party Clerk Outmaneuvered Every Rival & Ruled Through Fear",
-    "America Drops -25\u00b0C Overnight: Which States Survive a Year of Deep Freeze?"
+    "America Drops -25\u00b0C Overnight: Which States Survive a Year of Deep Freeze?",
+    "Undefeated in Battle by Age 30 \u2014 Why His Empire Shattered in Days"
   ],
-  "count": 32,
-  "last_updated_utc": "2026-12-02T15:09:19.845903+00:00",
-  "last_video_id": "fJbe-hhCBdM",
+  "count": 33,
+  "last_updated_utc": "2026-12-02T19:27:18.580324+00:00",
+  "last_video_id": "6b107115ab56a3562a2ed522",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -166,6 +168,14 @@
       "post_id": "6b102d72f8ea775100fc6953",
       "scenario_id": "stalin_iron_curtain_1924_1953",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-02",
+      "utc": "19:27:18",
+      "due_at": "2026-12-02T19:33:03Z",
+      "post_id": "6b107115ab56a3562a2ed522",
+      "scenario_id": "alexander_the_great_macedon_336bce_323bce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -231,6 +241,13 @@
       "cover_file": "LMS_THUMB_us_extreme_freeze.jpg",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-02T15:09:19.846570+00:00"
+    },
+    {
+      "scenario_id": "alexander_the_great_macedon_336bce_323bce",
+      "sha256": "107cf8904767e9da136028fd21dc2330625a4ce93699dd8ff2a939cbe81bffd8",
+      "cover_file": "HX_TIKTOK_65S_alexander_the_great_macedon_336bce_323bce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-02T19:27:18.582890+00:00"
     }
   ]
 }
