@@ -1,18 +1,10 @@
 name: Social Autopilot — History Unsealed Archives (TikTok Endless ~4-5h Random) + Facebook LMS Reels
 
 on:
-  schedule:
-    # Facebook (Last Map Standing Reels): 3/day (days 1-10) -> 4/day (day 11+) on slots X/A/B/C.
-    # History Unsealed Archives (TikTok 5x/day endless ~4-5h) is triggered via cron-job.org
-    # (external_cron=true) so GitHub schedule lag/drops never pause uploads.
-    - cron: '29 9 * * *'   # FB peak-x (day 11+)
-    - cron: '5 13 * * *'   # FB peak-a
-    - cron: '5 18 * * *'   # FB peak-b
-    - cron: '5 22 * * *'   # FB peak-c
   workflow_dispatch:
     inputs:
       external_cron:
-        description: 'Automated cron-job.org trigger (uses random 6..56m Buffer offset)'
+        description: 'Automated cron-job.org trigger (TikTok: 6..56m Buffer jitter; FB: 2..42m random peak offset)'
         required: false
         default: 'false'
         type: choice
@@ -23,6 +15,12 @@ on:
         default: 'tiktok_only'
         type: choice
         options: ['tiktok_only', 'both', 'facebook_only']
+      fb_slot:
+        description: 'Facebook Reels warm-up slot (used when target is facebook_only/both)'
+        required: false
+        default: 'auto'
+        type: choice
+        options: ['auto', 'peak-x', 'peak-a', 'peak-b', 'peak-c']
       wait_minutes:
         description: 'Initial delay in minutes before first post (default 20 = ~20 min from launch)'
         required: false
@@ -46,7 +44,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: lms-unified-social-ramp
+  group: lms-social-${{ inputs.target || 'default' }}
   cancel-in-progress: false
 
 jobs:
@@ -69,6 +67,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_EXPR: ${{ github.event.schedule || '' }}
           EXTERNAL_CRON: ${{ inputs.external_cron || 'false' }}
+          FB_SLOT_INPUT: ${{ inputs.fb_slot || 'auto' }}
           OWNER_RELEASE: ${{ inputs.publish_owner_release || 'false' }}
           CONFIRM: ${{ inputs.confirm || '' }}
           TARGET: ${{ inputs.target || 'tiktok_only' }}
@@ -81,23 +80,52 @@ jobs:
           day = (today - start).days + 1
           event = os.environ.get('EVENT_NAME', '')
           external_cron = os.environ.get('EXTERNAL_CRON', 'false').lower() == 'true'
+          fb_slot_in = os.environ.get('FB_SLOT_INPUT', 'auto').strip().lower()
           owner = os.environ.get('OWNER_RELEASE', 'false').lower() == 'true'
           target = os.environ.get('TARGET', 'tiktok_only').strip().lower()
           wait_m = max(0, min(180, int(os.environ.get('WAIT_MINUTES', '20') or '20')))
+
+          cap = 3 if 1 <= day <= 10 else (4 if day >= 11 else 0)
+          fb_allowed = {'peak-a', 'peak-b', 'peak-c'} if cap == 3 else ({'peak-x', 'peak-a', 'peak-b', 'peak-c'} if cap == 4 else set())
+
+          def resolve_fb_slot():
+              if fb_slot_in in ('peak-x', 'peak-a', 'peak-b', 'peak-c'):
+                  return fb_slot_in
+              hr = now.hour
+              if hr < 12:
+                  return 'peak-x'
+              if hr < 16:
+                  return 'peak-a'
+              if hr < 20:
+                  return 'peak-b'
+              return 'peak-c'
 
           if event == 'workflow_dispatch':
               if owner and os.environ.get('CONFIRM') != 'PUBLISH_LMS_SOCIAL_EPISODE_NOW':
                   raise SystemExit('Facebook owner confirmation is missing or invalid')
               run_tt_base = target in ('tiktok_only', 'both')
-              run_fb_base = owner and target in ('facebook_only', 'both')
-              cap = 4
-              if external_cron:
-                  slot = f'hua-cron-{now:%H%M}'
+              if owner:
+                  run_fb_base = target in ('facebook_only', 'both')
+                  slot = 'owner-now' if wait_m == 0 else f'owner-after-{wait_m}m'
+              elif external_cron and target in ('facebook_only', 'both'):
+                  fb_slot = resolve_fb_slot()
+                  run_fb_base = fb_slot in fb_allowed
+                  slot = fb_slot
+              else:
+                  run_fb_base = False
+                  slot = f'hua-cron-{now:%H%M}' if external_cron else 'manual-20m-start'
+
+              if external_cron and target == 'facebook_only':
+                  tt_dmin, tt_dmax = 6, 56
+                  phase = f'cron-job.org facebook reel (slot={slot}, cap={cap})'
+              elif external_cron:
+                  slot_tt = f'hua-cron-{now:%H%M}'
+                  if target == 'tiktok_only':
+                      slot = slot_tt
                   # Random 6..56 min Buffer offset so gaps naturally vary ~4h..5h+ without robotic regularity
                   tt_dmin, tt_dmax = 6, 56
                   phase = f'cron-job.org endless ~4-5h random ({slot})'
               else:
-                  slot = 'manual-20m-start'
                   # Schedule first TikTok video ~20 min after launch (organic 18..23m range, never robotic exact)
                   tt_dmin = max(0, wait_m - 2) if wait_m >= 5 else 0
                   tt_dmax = wait_m + 3 if wait_m >= 5 else 0
@@ -110,8 +138,6 @@ jobs:
                   '5 18 * * *': 'peak-b',
                   '5 22 * * *': 'peak-c',
               }
-              cap = 3 if 1 <= day <= 10 else (4 if day >= 11 else 0)
-              fb_allowed = {'peak-a', 'peak-b', 'peak-c'} if cap == 3 else ({'peak-x', 'peak-a', 'peak-b', 'peak-c'} if cap == 4 else set())
               run_tt_base = False
               fb_slot = fb_slots.get(sched, 'unknown')
               run_fb_base = (event == 'schedule') and (fb_slot in fb_allowed)

@@ -122,7 +122,18 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         self.assertIn("TIKTOK_WARMUP_APPROVAL_TOKEN:", yml)
         self.assertIn("tt_dmin, tt_dmax = 6, 56", yml)
         self.assertIn("default: '20'", yml)
+        self.assertIn("fb_slot:", yml)
+        self.assertIn("group: lms-social-${{ inputs.target || 'default' }}", yml)
         self.assertNotIn("SOCIAL_CROSSPOST_FACEBOOK: '1'", yml)
+
+    def test_cronjob_org_sync_includes_tiktok_and_facebook_reels_triggers(self):
+        import sync_cronjob_org_tiktok as sc
+        lms_jobs = [j for j in sc.JOBS if j["repo"] == "last-map-standing-v22"]
+        tt_jobs = [j for j in lms_jobs if j["inputs"].get("target") == "tiktok_only"]
+        fb_jobs = [j for j in lms_jobs if j["inputs"].get("target") == "facebook_only"]
+        self.assertEqual(len(tt_jobs), 5)
+        self.assertEqual(len(fb_jobs), 4)
+        self.assertEqual({j["inputs"].get("fb_slot") for j in fb_jobs}, {"peak-x", "peak-a", "peak-b", "peak-c"})
 
     def test_obsolete_map_shorts_workflows_removed(self):
         removed = [
