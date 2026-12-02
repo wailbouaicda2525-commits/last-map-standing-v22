@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-02T10:13:12.293991+00:00",
+  "synced_at_utc": "2026-12-02T14:27:09.742007+00:00",
   "provider": "cron-job.org",
   "github_trigger_mode": "workflow_dispatch",
   "jobs": [
@@ -77,7 +77,7 @@
       "workflow": "social_autopilot.yml",
       "enabled": true,
       "schedule_utc": "13:05",
-      "next_execution": 1796216700,
+      "next_execution": 1796303100,
       "notifications_on_failure": true
     },
     {
@@ -100,6 +100,28 @@
       "enabled": true,
       "schedule_utc": "22:05",
       "next_execution": 1796249100,
+      "notifications_on_failure": true
+    },
+    {
+      "job_id": 8993428,
+      "action": "created",
+      "title": "Arena • EMPIRE V30 Daily Radar (06:30 UTC)",
+      "repository": "last-map-standing-v22",
+      "workflow": "empire_v30_radar.yml",
+      "enabled": true,
+      "schedule_utc": "06:30",
+      "next_execution": 1796279400,
+      "notifications_on_failure": true
+    },
+    {
+      "job_id": 8993429,
+      "action": "created",
+      "title": "Arena • V30+ Apex Watchdog (21:25 UTC)",
+      "repository": "last-map-standing-v22",
+      "workflow": "v30_apex_watchdog.yml",
+      "enabled": true,
+      "schedule_utc": "21:25",
+      "next_execution": 1796246700,
       "notifications_on_failure": true
     }
   ],
