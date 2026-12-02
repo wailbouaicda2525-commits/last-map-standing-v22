@@ -225,34 +225,34 @@ def _write_error_receipt(err_msg: str, diag_path: str = "/tmp/cron_sync_diag.log
 
 
 def main() -> int:
-    cron_key = require("CRONJOB_API_KEY")
-    github_pat = require("GH_MONITOR_PAT")
-    verify_github_routes(github_pat)
-
-    headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
-    listing = cron_request("GET", "/jobs", headers, "cron-job.org list")
-    current = list(listing.get("jobs") or [])
-    _diag(f"Initial cron-job.org job count: {len(current)}")
-
-    # Delete stale disabled duplicates so free-tier job quota stays clean
-    cleaned: list[dict] = []
-    for job in current:
-        t = str(job.get("title") or "").strip()
-        if t.startswith("DISABLED DUPLICATE") and not job.get("enabled"):
-            jid = int(job["jobId"])
-            try:
-                time.sleep(0.8)
-                cron_request("DELETE", f"/jobs/{jid}", headers, f"delete stale duplicate {jid}")
-                _diag(f"Deleted stale duplicate jobId={jid}")
-                continue
-            except Exception as exc:
-                _diag(f"Warn deleting {jid}: {exc}")
-        cleaned.append(job)
-    current = cleaned
-
-    actions_by_title: dict[str, str] = {}
-
     try:
+        cron_key = require("CRONJOB_API_KEY")
+        github_pat = require("GH_MONITOR_PAT")
+        verify_github_routes(github_pat)
+
+        headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
+        listing = cron_request("GET", "/jobs", headers, "cron-job.org list")
+        current = list(listing.get("jobs") or [])
+        _diag(f"Initial cron-job.org job count: {len(current)}")
+
+        # Delete stale disabled duplicates so free-tier job quota stays clean
+        cleaned: list[dict] = []
+        for job in current:
+            t = str(job.get("title") or "").strip()
+            if t.startswith("DISABLED DUPLICATE") and not job.get("enabled"):
+                jid = int(job["jobId"])
+                try:
+                    time.sleep(0.8)
+                    cron_request("DELETE", f"/jobs/{jid}", headers, f"delete stale duplicate {jid}")
+                    _diag(f"Deleted stale duplicate jobId={jid}")
+                    continue
+                except Exception as exc:
+                    _diag(f"Warn deleting {jid}: {exc}")
+            cleaned.append(job)
+        current = cleaned
+
+        actions_by_title: dict[str, str] = {}
+
         for spec in JOBS:
             wanted_titles = {spec["title"], *spec.get("legacy_titles", [])}
             matches = [
