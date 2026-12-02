@@ -190,11 +190,11 @@ def upload_video_to_github_release(video_path):
     return public_url
 
 
-def publish_tiktok_via_buffer(video_path, caption, delay_minutes=0, thumbnail_offset_ms=0):
+def publish_tiktok_via_buffer(video_path, caption, delay_minutes=0, thumbnail_offset_ms=0, delay_seconds=None):
     """
     Publish or schedule a 100% PUBLIC TikTok video via Buffer's official GraphQL API!
-      - delay_minutes == 0 -> mode: shareNow (publishes PUBLICLY RIGHT NOW, 0 queue slots used!)
-      - delay_minutes >  0 -> mode: customScheduled at UTC now + delay_minutes (organic human-like spacing!)
+      - delay_minutes == 0 and no delay_seconds -> mode: shareNow (publishes PUBLICLY RIGHT NOW)
+      - delay_seconds > 0 or delay_minutes > 0 -> mode: customScheduled at UTC now + offset
     """
     assert_publish_unlocked("TikTok Buffer video publish")
     channel_id = get_buffer_tiktok_channel_id()
@@ -216,18 +216,25 @@ def publish_tiktok_via_buffer(video_path, caption, delay_minutes=0, thumbnail_of
         ],
     }
 
-    if delay_minutes <= 0:
+    sec_offset = int(delay_seconds) if (delay_seconds is not None and int(delay_seconds) > 0) else 0
+    if sec_offset <= 0 and delay_minutes <= 0:
         post_input["mode"] = "shareNow"
         sched_label = "SHARE NOW (LIVE IMMEDIATELY)"
     else:
         import random
-        rand_sec = random.SystemRandom().randint(4, 56)
-        due = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=int(delay_minutes), seconds=rand_sec)
+        if sec_offset > 0:
+            due = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=sec_offset)
+            total_s = sec_offset
+        else:
+            rand_sec = random.SystemRandom().randint(4, 56)
+            due = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=int(delay_minutes), seconds=rand_sec)
+            total_s = int(delay_minutes) * 60 + rand_sec
         due_iso = due.strftime("%Y-%m-%dT%H:%M:%S.000Z")
         post_input["mode"] = "customScheduled"
         post_input["dueAt"] = due_iso
-        hrs, mins = divmod(int(delay_minutes), 60)
-        sched_label = f"SCHEDULED PUBLIC (+{hrs}h {mins:02d}m @ {due_iso})"
+        hrs, rem = divmod(total_s, 3600)
+        mins, secs = divmod(rem, 60)
+        sched_label = f"SCHEDULED PUBLIC (+{hrs}h {mins:02d}m {secs:02d}s @ {due_iso})"
 
     mutation = """
     mutation CreateTikTokPost($input: CreatePostInput!) {

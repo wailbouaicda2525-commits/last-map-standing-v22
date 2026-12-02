@@ -257,12 +257,15 @@ def _enforce_tiktok_min_gap_minutes(
     return needed_minutes
 
 
-def _record_tiktok_warmup_post(post_id: str, scenario_id: str, delay_minutes: int = 0) -> None:
+def _record_tiktok_warmup_post(post_id: str, scenario_id: str, delay_minutes: int = 0, delay_seconds: int | None = None) -> None:
     """Record each accepted Buffer write so retries cannot exceed the warm-up cap."""
     hist_path = os.path.join(BASE_DIR, "published_history.json")
     hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
     now = datetime.datetime.now(datetime.timezone.utc)
-    due = now + datetime.timedelta(minutes=max(0, int(delay_minutes)))
+    if delay_seconds is not None and int(delay_seconds) > 0:
+        due = now + datetime.timedelta(seconds=int(delay_seconds))
+    else:
+        due = now + datetime.timedelta(minutes=max(0, int(delay_minutes)))
     row = {
         "date": now.strftime("%Y-%m-%d"),
         "utc": now.strftime("%H:%M:%S"),
@@ -650,7 +653,7 @@ def generate_random_tiktok_delays(n_batch):
     return delays
 
 
-def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False, batch_idx=1, batch_total=1, delay_minutes=0, voice_audio=None):
+def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False, batch_idx=1, batch_total=1, delay_minutes=0, voice_audio=None, delay_seconds=None):
     """
     Generate & publish a Behance-inspired Swiss Editorial Noir 65s+ Historical Character video to TikTok ONLY.
     Never publishes to Facebook Reels or YouTube (those remain Last Map Standing maps).
@@ -754,9 +757,21 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     pub_id = ""
     if buffer_is_configured():
         delay_m = max(0, int(delay_minutes))
-        pub_id = publish_tiktok_via_buffer(out_mp4, caption, delay_minutes=delay_m, thumbnail_offset_ms=0)
-        hrs, mins = divmod(delay_m, 60)
-        slot_note = "LIVE NOW!" if delay_m == 0 else f"SCHEDULED PUBLIC (+{hrs}h {mins:02d}m)"
+        delay_s = int(delay_seconds) if (delay_seconds is not None and int(delay_seconds) > 0) else None
+        pub_id = publish_tiktok_via_buffer(
+            out_mp4,
+            caption,
+            delay_minutes=delay_m,
+            thumbnail_offset_ms=0,
+            delay_seconds=delay_s,
+        )
+        if delay_s:
+            hrs, rem = divmod(delay_s, 3600)
+            mins, secs = divmod(rem, 60)
+            slot_note = f"SCHEDULED PUBLIC (+{hrs}h {mins:02d}m {secs:02d}s)"
+        else:
+            hrs, mins = divmod(delay_m, 60)
+            slot_note = "LIVE NOW!" if delay_m == 0 else f"SCHEDULED PUBLIC (+{hrs}h {mins:02d}m)"
         send_telegram(
             f"🎞️ <b>HISTORY UNSEALED ARCHIVES {batch_idx}/{batch_total} — {char['name']} ({total_dur:.0f}s) {slot_note}</b>\n"
             f"Buffer post_id={pub_id}\n\n{caption}"
@@ -772,7 +787,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
 
     mark_published({"id": char["id"], "title_short": char["title_short"], "title_long": char["title_short"]}, mode="tiktok", video_id=pub_id or f"artifact_{char['id']}")
     if pub_id:
-        _record_tiktok_warmup_post(str(pub_id), char["id"], delay_minutes=max(0, int(delay_minutes)))
+        _record_tiktok_warmup_post(str(pub_id), char["id"], delay_minutes=max(0, int(delay_minutes)), delay_seconds=delay_seconds)
         _record_episode_miniature(miniature_sha256, char["id"], out_mp4)
         receipt = {
             "brand": "History Unsealed Archives",
@@ -841,20 +856,38 @@ def main():
             raise RuntimeError("Managed TikTok videos require at least 60 minutes spacing")
         dmin_raw = os.environ.get("TIKTOK_DELAY_MIN", "").strip()
         dmax_raw = os.environ.get("TIKTOK_DELAY_MAX", "").strip()
+        smin_raw = os.environ.get("TIKTOK_DELAY_SEC_MIN", "").strip()
+        smax_raw = os.environ.get("TIKTOK_DELAY_SEC_MAX", "").strip()
+        rand_delay_secs: list[int | None] = [None] * n_batch
         if publish_now:
             rand_delays = [0]
             schedule_label = "OWNER SHARE NOW"
         elif managed_delays:
             rand_delays = managed_delays
             schedule_label = "OWNER MANAGED SEPARATED US PEAK WINDOWS"
+        elif n_batch == 1 and smin_raw and smax_raw:
+            smin = max(30, int(smin_raw))
+            smax = max(smin, int(smax_raw))
+            sec_delay = random.SystemRandom().randint(smin, smax)
+            if os.environ.get("TIKTOK_ENDLESS_RANDOM_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}:
+                min_pushed_m = _enforce_tiktok_min_gap_minutes(
+                    sec_delay // 60,
+                    min_gap_minutes=241,
+                    max_gap_minutes=250,
+                )
+                if min_pushed_m > (sec_delay // 60):
+                    sec_delay = min_pushed_m * 60 + random.SystemRandom().randint(30, 59)
+            rand_delays = [sec_delay // 60]
+            rand_delay_secs = [sec_delay]
+            schedule_label = f"MICRO-JITTER RANDOM (+{smin}s..+{smax}s)"
         elif n_batch == 1 and dmin_raw and dmax_raw:
             dmin = max(0, int(dmin_raw))
             dmax = max(dmin, int(dmax_raw))
             raw_delay = random.SystemRandom().randint(dmin, dmax)
             if os.environ.get("TIKTOK_ENDLESS_RANDOM_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}:
-                raw_delay = _enforce_tiktok_min_gap_minutes(raw_delay)
+                raw_delay = _enforce_tiktok_min_gap_minutes(raw_delay, min_gap_minutes=241, max_gap_minutes=250)
             rand_delays = [raw_delay]
-            schedule_label = f"HUMAN ANTI-BOT RANDOM (+{dmin}..{dmax}m, >=4h5m gap)"
+            schedule_label = f"HUMAN ANTI-BOT RANDOM (+{dmin}..{dmax}m, >=4h01m gap)"
         else:
             rand_delays = generate_random_tiktok_delays(n_batch)
             schedule_label = "VARIABLE US/EU PEAK"
@@ -881,7 +914,10 @@ def main():
         for bi in range(1, n_batch + 1):
             force = args.scenario_id if bi == 1 else None
             target_dm = rand_delays[bi - 1]
-            elapsed_m = int((time.time() - batch_start_ts) // 60)
+            target_ds = rand_delay_secs[bi - 1]
+            elapsed_s = int(time.time() - batch_start_ts)
+            elapsed_m = elapsed_s // 60
+            eff_delay_sec = max(30, target_ds - elapsed_s) if (target_ds is not None and target_ds > 0) else None
             eff_delay = 0 if target_dm == 0 else max(5, target_dm - elapsed_m)
 
             char = pick_next_character(force_id=force, mode="tiktok")
@@ -901,6 +937,7 @@ def main():
                 batch_total=n_batch,
                 delay_minutes=eff_delay,
                 voice_audio=args.voice_audio,
+                delay_seconds=eff_delay_sec,
             )
             if bi < n_batch and not args.dry_run and (buffer_is_configured() or tiktok_is_configured()):
                 print("[TIKTOK] Cooling down 6s before next TikTok publish...")
