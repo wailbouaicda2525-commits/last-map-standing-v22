@@ -2,19 +2,21 @@ name: Social Autopilot — History Unsealed Archives (TikTok Endless ~4-5h Rando
 
 on:
   schedule:
-    # History Unsealed Archives (TikTok): endless ~4-5h staggered UTC triggers + random 6..56m Buffer offset
-    # -> real publish gaps organically wander between ~3h55m and ~5h25m at irregular human minutes/seconds.
     # Facebook (Last Map Standing Reels): 3/day (days 1-10) -> 4/day (day 11+) on slots X/A/B/C.
-    - cron: '17 0 * * *'   # TikTok endless slot 1
-    - cron: '43 4 * * *'   # TikTok endless slot 2 (~4h26m + random jitter)
-    - cron: '29 9 * * *'   # TikTok endless slot 3 (~4h46m + random jitter) + FB peak-x (day 11+)
+    # History Unsealed Archives (TikTok 5x/day endless ~4-5h) is triggered via cron-job.org
+    # (external_cron=true) so GitHub schedule lag/drops never pause uploads.
+    - cron: '29 9 * * *'   # FB peak-x (day 11+)
     - cron: '5 13 * * *'   # FB peak-a
-    - cron: '11 14 * * *'  # TikTok endless slot 4 (~4h42m + random jitter)
     - cron: '5 18 * * *'   # FB peak-b
-    - cron: '53 18 * * *'  # TikTok endless slot 5 (~4h42m + random jitter; next 00:17 is ~5h24m)
     - cron: '5 22 * * *'   # FB peak-c
   workflow_dispatch:
     inputs:
+      external_cron:
+        description: 'Automated cron-job.org trigger (uses random 6..56m Buffer offset)'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
       target:
         description: 'Platform(s) to run'
         required: false
@@ -66,6 +68,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_EXPR: ${{ github.event.schedule || '' }}
+          EXTERNAL_CRON: ${{ inputs.external_cron || 'false' }}
           OWNER_RELEASE: ${{ inputs.publish_owner_release || 'false' }}
           CONFIRM: ${{ inputs.confirm || '' }}
           TARGET: ${{ inputs.target || 'tiktok_only' }}
@@ -77,6 +80,7 @@ jobs:
           start = dt.date(2026, 12, 1)
           day = (today - start).days + 1
           event = os.environ.get('EVENT_NAME', '')
+          external_cron = os.environ.get('EXTERNAL_CRON', 'false').lower() == 'true'
           owner = os.environ.get('OWNER_RELEASE', 'false').lower() == 'true'
           target = os.environ.get('TARGET', 'tiktok_only').strip().lower()
           wait_m = max(0, min(180, int(os.environ.get('WAIT_MINUTES', '20') or '20')))
@@ -86,21 +90,20 @@ jobs:
                   raise SystemExit('Facebook owner confirmation is missing or invalid')
               run_tt_base = target in ('tiktok_only', 'both')
               run_fb_base = owner and target in ('facebook_only', 'both')
-              slot = 'manual-20m-start'
               cap = 4
-              # Schedule first TikTok video ~20 min after launch (organic 18..23m range, never robotic exact)
-              tt_dmin = max(0, wait_m - 2) if wait_m >= 5 else 0
-              tt_dmax = wait_m + 3 if wait_m >= 5 else 0
-              phase = f'manual start (first video ~{wait_m}m)'
+              if external_cron:
+                  slot = f'hua-cron-{now:%H%M}'
+                  # Random 6..56 min Buffer offset so gaps naturally vary ~4h..5h+ without robotic regularity
+                  tt_dmin, tt_dmax = 6, 56
+                  phase = f'cron-job.org endless ~4-5h random ({slot})'
+              else:
+                  slot = 'manual-20m-start'
+                  # Schedule first TikTok video ~20 min after launch (organic 18..23m range, never robotic exact)
+                  tt_dmin = max(0, wait_m - 2) if wait_m >= 5 else 0
+                  tt_dmax = wait_m + 3 if wait_m >= 5 else 0
+                  phase = f'manual start (first video ~{wait_m}m)'
           else:
               sched = os.environ.get('SCHEDULE_EXPR', '')
-              tt_slots = {
-                  '17 0 * * *': 'hua-00',
-                  '43 4 * * *': 'hua-04',
-                  '29 9 * * *': 'hua-09',
-                  '11 14 * * *': 'hua-14',
-                  '53 18 * * *': 'hua-18',
-              }
               fb_slots = {
                   '29 9 * * *': 'peak-x',
                   '5 13 * * *': 'peak-a',
@@ -109,13 +112,12 @@ jobs:
               }
               cap = 3 if 1 <= day <= 10 else (4 if day >= 11 else 0)
               fb_allowed = {'peak-a', 'peak-b', 'peak-c'} if cap == 3 else ({'peak-x', 'peak-a', 'peak-b', 'peak-c'} if cap == 4 else set())
-              run_tt_base = (event == 'schedule') and (sched in tt_slots)
+              run_tt_base = False
               fb_slot = fb_slots.get(sched, 'unknown')
               run_fb_base = (event == 'schedule') and (fb_slot in fb_allowed)
-              slot = tt_slots.get(sched, fb_slot)
-              # Random 6..56 min Buffer offset so gaps naturally vary ~4h..5h+ without robotic regularity
+              slot = fb_slot
               tt_dmin, tt_dmax = 6, 56
-              phase = f'endless ~4-5h random (slot={slot})'
+              phase = f'facebook scheduled reel (slot={slot})'
 
           run_tt = run_tt_base and target in ('both', 'tiktok_only')
           run_fb = run_fb_base and target in ('both', 'facebook_only')
