@@ -1,0 +1,119 @@
+{
+  "checked_at_utc": "2026-12-02T09:22:47.644728+00:00",
+  "provider": "cron-job.org",
+  "all_lms_jobs_enabled": true,
+  "tiktok_jobs_count": 5,
+  "facebook_jobs_count": 4,
+  "github_dispatch_test": {
+    "mode": "live_dry_policy_dispatch",
+    "http_status": 204,
+    "ok": true
+  },
+  "jobs": [
+    {
+      "job_id": 8960551,
+      "title": "Arena • History Unsealed Archives TikTok (00:17 UTC)",
+      "enabled": true,
+      "schedule_utc": "00:17",
+      "last_status": 4,
+      "last_duration_ms": 1083,
+      "last_execution": 1796191871,
+      "next_execution": 1796257020,
+      "latest_history": {
+        "status": 4,
+        "http_status": 422,
+        "date": 1796191871,
+        "date_planned": 1796191860
+      }
+    },
+    {
+      "job_id": 8991048,
+      "title": "Arena • History Unsealed Archives TikTok (04:43 UTC)",
+      "enabled": true,
+      "schedule_utc": "04:43",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796272980,
+      "latest_history": null
+    },
+    {
+      "job_id": 8991049,
+      "title": "Arena • History Unsealed Archives TikTok (09:29 UTC)",
+      "enabled": true,
+      "schedule_utc": "09:29",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796203740,
+      "latest_history": null
+    },
+    {
+      "job_id": 8991050,
+      "title": "Arena • History Unsealed Archives TikTok (14:11 UTC)",
+      "enabled": true,
+      "schedule_utc": "14:11",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796220660,
+      "latest_history": null
+    },
+    {
+      "job_id": 8991051,
+      "title": "Arena • History Unsealed Archives TikTok (18:53 UTC)",
+      "enabled": true,
+      "schedule_utc": "18:53",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796237580,
+      "latest_history": null
+    },
+    {
+      "job_id": 8991350,
+      "title": "Arena • LMS Facebook Reels (09:29 UTC • peak-x)",
+      "enabled": true,
+      "schedule_utc": "09:29",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796203740,
+      "latest_history": null
+    },
+    {
+      "job_id": 8991351,
+      "title": "Arena • LMS Facebook Reels (13:05 UTC • peak-a)",
+      "enabled": true,
+      "schedule_utc": "13:05",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796216700,
+      "latest_history": null
+    },
+    {
+      "job_id": 8991352,
+      "title": "Arena • LMS Facebook Reels (18:05 UTC • peak-b)",
+      "enabled": true,
+      "schedule_utc": "18:05",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796234700,
+      "latest_history": null
+    },
+    {
+      "job_id": 8991353,
+      "title": "Arena • LMS Facebook Reels (22:05 UTC • peak-c)",
+      "enabled": true,
+      "schedule_utc": "22:05",
+      "last_status": 0,
+      "last_duration_ms": 0,
+      "last_execution": 0,
+      "next_execution": 1796249100,
+      "latest_history": null
+    }
+  ],
+  "secrets_persisted_in_receipt": false
+}
