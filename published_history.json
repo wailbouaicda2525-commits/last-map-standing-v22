@@ -33,7 +33,8 @@
     "tiktok:stalin_iron_curtain_1924_1953",
     "longform:us_extreme_freeze",
     "tiktok:alexander_the_great_macedon_336bce_323bce",
-    "fb_reel_65s:th_europe_111c70f"
+    "fb_reel_65s:th_europe_111c70f",
+    "longform:hashima_island_gunkanjima_1890_1974"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -64,11 +65,12 @@
     "How a Quiet Party Clerk Outmaneuvered Every Rival & Ruled Through Fear",
     "America Drops -25\u00b0C Overnight: Which States Survive a Year of Deep Freeze?",
     "Undefeated in Battle by Age 30 \u2014 Why His Empire Shattered in Days",
-    "Temperatures Drop -20\u00b0C Forever Test \u2014 Does Your European Nation Make the Cut?"
+    "Temperatures Drop -20\u00b0C Forever Test \u2014 Does Your European Nation Make the Cut?",
+    "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight"
   ],
-  "count": 34,
-  "last_updated_utc": "2026-12-02T20:02:03.770496+00:00",
-  "last_video_id": "41605592402373103",
+  "count": 35,
+  "last_updated_utc": "2026-12-02T20:44:28.138354+00:00",
+  "last_video_id": "7MGfsWyQaPw",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -257,6 +259,13 @@
       "cover_file": "HX_TIKTOK_65S_alexander_the_great_macedon_336bce_323bce.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-02T19:27:18.582890+00:00"
+    },
+    {
+      "scenario_id": "longform:hashima_island_gunkanjima_1890_1974",
+      "sha256": "f61f3096bd7b33b9c60fd689254d921437d4147f111e2c466468717fd826ab0f",
+      "cover_file": "FCA_THUMB_hashima_island_gunkanjima_1890_1974.jpg",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-02T20:44:28.139798+00:00"
     }
   ]
 }
