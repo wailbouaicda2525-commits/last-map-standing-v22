@@ -176,22 +176,26 @@ def cron_payload(spec: dict, github_pat: str) -> dict:
     }
 
 
-def verify_github_routes(github_pat: str) -> None:
+def active_jobs(github_pat: str) -> list[dict]:
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {github_pat}",
         "X-GitHub-Api-Version": "2022-11-28",
     }
-    checked: set[tuple[str, str]] = set()
+    state_by_route: dict[tuple[str, str], str] = {}
     for spec in JOBS:
         key = (spec["repo"], spec["workflow"])
-        if key in checked:
+        if key in state_by_route:
             continue
-        checked.add(key)
         url = f"{GITHUB_API}/repos/{OWNER}/{spec['repo']}/actions/workflows/{spec['workflow']}"
         data = check(requests.get(url, headers=headers, timeout=30), f"GitHub workflow route {spec['repo']}")
-        if str(data.get("state") or "").lower() != "active":
-            raise RuntimeError(f"GitHub workflow is not active: {spec['repo']}/{spec['workflow']}")
+        state = str(data.get("state") or "").lower()
+        state_by_route[key] = state
+        if state != "active":
+            if spec["repo"] == "last-map-standing-v22":
+                raise RuntimeError(f"GitHub workflow is not active: {spec['repo']}/{spec['workflow']} ({state})")
+            _diag(f"Skipping inactive external workflow: {spec['repo']}/{spec['workflow']} (state={state})")
+    return [spec for spec in JOBS if state_by_route[(spec["repo"], spec["workflow"])] == "active"]
 
 
 def _diag(msg: str) -> None:
@@ -228,7 +232,7 @@ def main() -> int:
     try:
         cron_key = require("CRONJOB_API_KEY")
         github_pat = require("GH_MONITOR_PAT")
-        verify_github_routes(github_pat)
+        jobs_to_sync = active_jobs(github_pat)
 
         headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
         listing = cron_request("GET", "/jobs", headers, "cron-job.org list")
@@ -253,7 +257,7 @@ def main() -> int:
 
         actions_by_title: dict[str, str] = {}
 
-        for spec in JOBS:
+        for spec in jobs_to_sync:
             wanted_titles = {spec["title"], *spec.get("legacy_titles", [])}
             matches = [
                 job for job in current
@@ -294,7 +298,7 @@ def main() -> int:
         raise
     all_jobs = list(refreshed.get("jobs") or [])
     receipt_jobs = []
-    for spec in JOBS:
+    for spec in jobs_to_sync:
         exact = [
             job for job in all_jobs
             if str(job.get("title") or "").strip() == spec["title"] and job.get("enabled")
