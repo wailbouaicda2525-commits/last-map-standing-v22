@@ -42,6 +42,7 @@ jobs:
       - name: Enforce permanent LMS YouTube long-form-only trigger
         env:
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+          GH_DISPATCH_PAT: ${{ secrets.GH_DISPATCH_PAT }}
           GH_MONITOR_PAT: ${{ secrets.GH_MONITOR_PAT }}
         run: python3 sync_cronjob_org_lms_youtube.py
 

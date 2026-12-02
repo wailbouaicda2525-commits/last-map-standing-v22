@@ -229,10 +229,18 @@ def _write_error_receipt(err_msg: str, diag_path: str = "/tmp/cron_sync_diag.log
     )
 
 
+def require_github_dispatch_pat() -> str:
+    return (
+        os.environ.get("GH_DISPATCH_PAT", "").strip()
+        or os.environ.get("GH_MONITOR_PAT", "").strip()
+        or require("GH_DISPATCH_PAT")
+    )
+
+
 def main() -> int:
     try:
         cron_key = require("CRONJOB_API_KEY")
-        github_pat = require("GH_MONITOR_PAT")
+        github_pat = require_github_dispatch_pat()
         jobs_to_sync = active_jobs(github_pat)
 
         headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
@@ -336,9 +344,9 @@ def main() -> int:
 
 
 def verify_live_health() -> int:
-    """Verify all 9 cron-job.org jobs, fetch execution history, and test GH_MONITOR_PAT workflow_dispatch."""
+    """Verify all 9 cron-job.org jobs, fetch execution history, and test GitHub workflow_dispatch."""
     cron_key = require("CRONJOB_API_KEY")
-    github_pat = require("GH_MONITOR_PAT")
+    github_pat = require_github_dispatch_pat()
     headers = {"Authorization": f"Bearer {cron_key}", "Content-Type": "application/json"}
 
     listing = cron_request("GET", "/jobs", headers, "cron-job.org list")
