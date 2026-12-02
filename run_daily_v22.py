@@ -48,6 +48,17 @@ from character_renderer_v24 import (
     compute_synced_beat_schedule,
     select_montage_template,
 )
+from forgotten_cities_catalog import (
+    pick_next_city,
+    generate_city_longform_acts,
+    build_city_youtube_metadata,
+)
+from forgotten_cities_renderer import (
+    fetch_city_archive_plates,
+    get_last_city_fetch_stats,
+    render_city_longform_16x9,
+    render_city_thumbnail_16x9,
+)
 from renderer_v23_geocine import (
     render_thumbnail_16x9,
     render_short_thumbnail_9x16,
@@ -429,13 +440,21 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
     return out_mp4, fb_vid
 
 
-def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="public"):
+def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, privacy="public", force_city_id=None):
+    """
+    Build & publish a calm 16:9 Long-Form Documentary for FORGOTTEN CITIES ARCHIVES:
+      - Real Before & After archival photography (Wikimedia Commons / Wikipedia)
+      - 20 distinct Neural English voices + 20 Behance 16:9 templates with anti-repeat memory
+      - Official Forgotten Cities Archives transparent Filigrane watermark
+      - Zero audio-visual desync ("بدون decalage") locked to WordBoundary timestamps
+      - Custom 1280x720 high-CTR YouTube thumbnail + 1 video/day guard (NO Shorts)
+    """
     dry_run = force_dry_run(dry_run)
     if scheduled_build_is_held():
         print("[SUPERNOVA BUILD LOCK] Scheduled production is paused. Manual QA builds only; zero publishing.", flush=True)
         return None, None
     if not release_gate_allows(dry_run=dry_run):
-        print("[V100] Last Map Standing held cleanly until the approved scheduled day.", flush=True)
+        print("[V100] Forgotten Cities Archives held cleanly until the approved scheduled day.", flush=True)
         return None, None
     if not dry_run and os.environ.get("FORCE_PUBLISH", "0") != "1":
         from datetime import datetime as _dt_g, timezone as _tz_g
@@ -444,76 +463,52 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         if os.path.exists(_lf_guard_p):
             try:
                 if json.load(open(_lf_guard_p)).get("last_date_utc") == _today_utc:
-                    print(f"[DAILY GUARD] Last Map Standing already published a Long-Form on {_today_utc} — skipping duplicate cleanly!", flush=True)
+                    print(f"[DAILY GUARD] Forgotten Cities Archives already published a Long-Form on {_today_utc} — skipping duplicate cleanly!", flush=True)
                     return None, None
             except Exception:
                 pass
-    sc = sim["scenario"]
-    v100_plan = build_episode_plan(
-        sc["title_long"], sc.get("max_day", ""), "last_map_standing", out_dir,
-        history_path="state/v100_narrative_history.json",
-    )
-    sim["v100_plan"] = v100_plan
-    sim["supernova"] = True
-    write_build_manifest(
-        os.path.join(out_dir, "supernova_build_manifest.json"), "last_map_standing",
-        {"scenario": sc["id"], "narrative": v100_plan["architecture_id"], "publish_locked": dry_run},
-    )
-    th = get_theme_for_scenario(sc)
-    layout = get_layout_variant(sc)
-    ep_voice, ep_fallbacks = pick_episode_voice(cfg, sc)
+
+    city = pick_next_city(force_id=force_city_id, mode="longform")
+    ep_voice, ep_fallbacks = pick_episode_voice(cfg, city)
+    _, recent_templates = _load_recent_style_history()
+    montage_tpl = select_montage_template(city["id"], recent_templates=recent_templates)
+    cache_dir = os.path.join(out_dir, f"fca_archive_cache_{city['id']}")
+
     print(
-        f"[LONGFORM SUPERNOVA] Scenario: {sc['id']} | Narrative: {v100_plan['architecture_name']} | "
-        f"Theme: {th['name']} | Layout: {layout} | Voice: {ep_voice} | {sc['title_long']}"
+        f"[FORGOTTEN CITIES 16:9] City: {city['id']} | {city['name']} ({city['country']}) | "
+        f"Voice: {ep_voice} | Template: {montage_tpl['id']}"
     )
 
-    # 1) Generate V22.3 Multi-Theme Swiss Editorial Poster Thumbnail
-    thumb_jpg = os.path.join(out_dir, f"LMS_THUMB_{sc['id']}.jpg")
-    render_thumbnail_16x9(sim, thumb_jpg)
+    # 1) Fetch real Before & After historical/modern archival photos (fail-loud in production)
+    plates = fetch_city_archive_plates(city, cache_dir=cache_dir, target_count=10)
+    fstats = get_last_city_fetch_stats()
+    print(f"[FORGOTTEN CITIES 16:9] Archival Photos Loaded: {fstats['real_count']}/{fstats['total_count']} real images")
+    if not dry_run and not demo_fast and fstats.get("real_count", 0) < 4:
+        raise RuntimeError(
+            f"[FORGOTTEN CITIES 16:9] Real archival photo check failed: only {fstats.get('real_count', 0)} fetched"
+        )
+
+    # 2) Generate 1280x720 High-CTR Thumbnail + unique miniature fingerprint check
+    thumb_jpg = os.path.join(out_dir, f"FCA_THUMB_{city['id']}.jpg")
+    render_city_thumbnail_16x9(city, thumb_jpg, cache_dir=cache_dir, montage_template=montage_tpl)
     longform_miniature_sha256 = _miniature_digest(thumb_jpg)
-    _assert_unique_episode_miniature(longform_miniature_sha256, f"longform:{sc['id']}")
-    print(
-        f"[LONGFORM] Unique thumbnail rendered: {thumb_jpg} "
-        f"sha256={longform_miniature_sha256[:16]}…"
-    )
+    _assert_unique_episode_miniature(longform_miniature_sha256, f"longform:{city['id']}")
+    print(f"[FORGOTTEN CITIES 16:9] Unique thumbnail rendered: {thumb_jpg} sha256={longform_miniature_sha256[:16]}…")
 
-    # 2) Generate 6-act script (demo_fast produces compact ~36-second 6-act full showcase for local QA!)
-    if demo_fast:
-        ru_n = sim["runner_up"]["name"].replace("United States of America", "USA")
-        win_n = sim["winner"]["name"].replace("United States of America", "USA")
-        f1 = sim["first_out"][0]["name"].replace("United States of America", "USA")
-        acts = [
-            {"act_id": 0, "label": "ACT I — SIMULATION START", "scene_type": "map",
-             "text": f"{sc['premise']} Only one survives to Day {sc['max_day']}."},
-            {"act_id": 1, "label": "ACT II — FIRST COLLAPSE", "scene_type": "map",
-             "text": f"Immediately, vulnerable territories like {f1} drop offline as early waves sweep across the map."},
-            {"act_id": 2, "label": "ACT III — DATA BREAKDOWN", "scene_type": "chart1",
-             "text": f"Look at the numbers behind {sim['chart1']['title'].lower()} separating top survivors from early casualties."},
-            {"act_id": 3, "label": "ACT IV — HALFWAY COLLAPSE", "scene_type": "map_and_chart2",
-             "text": "Past the halfway mark, secondary resource bottlenecks erase the middle tier across the board."},
-            {"act_id": 4, "label": "ACT V — FINAL FIVE", "scene_type": "map",
-             "text": f"Only five fortresses remain until two final contenders face off: {ru_n} versus {win_n}."},
-            {"act_id": 5, "label": "ACT VI — FINAL VS SHOWDOWN", "scene_type": "vs_and_winner",
-             "text": f"Side by side across all four survival pillars, {win_n} outlasts {ru_n} to become Last Map Standing."},
-        ]
-    else:
-        adaptive_min = compute_adaptive_minutes(sim)
-        print(f"[LONGFORM] Adaptive natural target runtime: {adaptive_min:.1f} min (arena={sc['arena']}, mechanic={sc['mechanic']})")
-        acts = generate_longform_acts(sim, target_minutes=adaptive_min, v100_plan=v100_plan)
-
-    # 3) Synthesize voice per act + concatenate seamlessly with exact act spans & word timings
+    # 3) Generate 6-chapter calm archival documentary script & synthesize voice per chapter
+    acts = generate_city_longform_acts(city, demo_fast=demo_fast)
     act_spans = []
     all_words = []
     act_mp3s = []
     cur_t = 0.0
     for act in acts:
-        amp3 = os.path.join(out_dir, f"act_{act['act_id']}.mp3")
+        amp3 = os.path.join(out_dir, f"fca_act_{act['act_id']}.mp3")
         awords = synthesize_voice(
             act["text"],
             amp3,
             voice=ep_voice,
             fallbacks=ep_fallbacks,
-            rate=cfg.get("voice_rate_long", "+3%"),
+            rate=cfg.get("voice_rate_long", "-3%"),
             pitch=cfg.get("voice_pitch", "-2Hz"),
         )
         adur = get_audio_duration(amp3)
@@ -522,7 +517,9 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         act_spans.append({
             "act_id": act["act_id"],
             "label": act["label"],
-            "scene_type": act["scene_type"],
+            "year": act.get("year", ""),
+            "scene_type": act.get("scene_type", "editorial_dossier"),
+            "text": act["text"],
             "start": cur_t,
             "end": cur_t + adur,
             "dur": adur,
@@ -530,71 +527,84 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         act_mp3s.append(amp3)
         cur_t += adur
 
-    concat_txt = os.path.join(out_dir, "acts_concat.txt")
+    concat_txt = os.path.join(out_dir, "fca_acts_concat.txt")
     with open(concat_txt, "w", encoding="utf-8") as f:
         for p in act_mp3s:
             f.write(f"file '{os.path.abspath(p)}'\n")
-    full_voice = os.path.join(out_dir, "long_voice.mp3")
+    full_voice = os.path.join(out_dir, "fca_long_voice.mp3")
     subprocess.run(
         [FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c", "copy", full_voice],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
-    total_dur = cur_t + 1.8
-    t_winner_rev = act_spans[-1]["start"] + act_spans[-1]["dur"] * 0.56
+    total_dur = cur_t + 2.0
     act_cues = [sp["start"] for sp in act_spans[1:]]
-    elim_cues = [act_spans[0]["start"] + 3.0 + i * ((act_spans[-1]["start"] - 4.0) / 14.0) for i in range(14)]
+    t_outro = act_spans[-1]["start"] + act_spans[-1]["dur"] * 0.45
 
-    sfx_wav = os.path.join(out_dir, "long_sfx.wav")
-    mixed_m4a = os.path.join(out_dir, "long_mixed.m4a")
-    synthesize_saul_bass_soundscape(total_dur, elim_cues, act_cues, t_winner_rev, sfx_wav)
+    sfx_wav = os.path.join(out_dir, "fca_long_sfx.wav")
+    mixed_m4a = os.path.join(out_dir, "fca_long_mixed.m4a")
+    synthesize_noir_documentary_soundscape(total_dur, act_cues, t_outro, sfx_wav)
     mix_supernova_voice_and_sfx(full_voice, sfx_wav, mixed_m4a, total_dur)
 
-    out_mp4 = os.path.join(out_dir, f"LMS_LONG_{sc['id']}.mp4")
-    print(f"[SUPERNOVA] Rendering {total_dur:.1f}s geospatial documentary (1920x1080 @ 24fps, narration-first)...")
-    render_longform_16x9(sim, act_spans, all_words, mixed_m4a, total_dur, out_mp4, fps=24)
-    print(f"[LONGFORM] Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
+    out_mp4 = os.path.join(out_dir, f"FCA_LONG_{city['id']}.mp4")
+    print(f"[FORGOTTEN CITIES 16:9] Rendering {total_dur:.1f}s documentary [{montage_tpl['id']}] (1920x1080 @ 24fps)...")
+    render_city_longform_16x9(
+        city,
+        act_spans,
+        all_words,
+        mixed_m4a,
+        total_dur,
+        out_mp4,
+        fps=24,
+        cache_dir=cache_dir,
+        montage_template=montage_tpl,
+    )
+    print(f"[FORGOTTEN CITIES 16:9] Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
 
     if dry_run:
         return out_mp4, thumb_jpg
 
-    # Auto-chapters for YouTube description
-    chap_lines = ["0:00 Introduction"]
-    for sp in act_spans[1:]:
-        mm = int(sp["start"] // 60)
-        ss = int(sp["start"] % 60)
-        chap_lines.append(f"{mm}:{ss:02d} {sp['label']}")
-    chapters_str = "\n".join(chap_lines)
+    meta = build_city_youtube_metadata(
+        city,
+        act_spans,
+        footer=cfg.get("description_footer", ""),
+        hashtags=cfg.get("long_hashtags", ""),
+    )
+    title = meta["title"]
+    desc = meta["description"]
+    tags = list(dict.fromkeys(meta["tags"] + (cfg.get("default_tags") or [])))[:25]
 
-    try:
-        from PIL import Image as _PILImg
-        if os.path.exists(thumb_jpg):
-            _PILImg.open(thumb_jpg).convert("RGB").save(thumb_jpg, "JPEG", quality=93, optimize=True, progressive=True, dpi=(500, 500))
-    except Exception:
-        pass
-    _rt = sc["title_long"].strip()
-    import re as _re_t
-    title = (_rt[:76].rsplit(" ", 1)[0].rstrip(":,-— ") if len(_rt) > 76 else _rt)
-    title = _re_t.sub(r"\s+(?:that|the|a|an|of|in|to|for|with|and|or|on|at|by|from|into)$", "", title, flags=_re_t.I).rstrip(":,-— ")
-    desc = f"{sc['title_long']}\n\n{sc['premise']}\n\nCHAPTERS:\n{chapters_str}\n\n{cfg['description_footer']}\n\n{cfg['long_hashtags']}"
     pub_at_iso = pick_us_prime_publish_at("last_map_standing") if privacy == "public" else None
     if pub_at_iso:
-        print(f"[US PRIME ROTATION] Scheduling native YouTube go-live at {pub_at_iso} (HD pre-processing ready!)", flush=True)
+        print(f"[US PRIME ROTATION] Scheduling native YouTube go-live at {pub_at_iso}", flush=True)
     vid_id = upload_video_to_youtube(
         out_mp4,
         title=title,
         description=desc,
-        tags=cfg["default_tags"],
+        tags=tags,
         privacy=privacy,
         thumbnail_path=thumb_jpg,
         category_id=cfg.get("category_id", "27"),
         publish_at=pub_at_iso,
     )
-    mark_published(sc, mode="longform", video_id=vid_id)
-    _record_episode_miniature(longform_miniature_sha256, f"longform:{sc['id']}", thumb_jpg)
+    mark_published({"id": city["id"], "title_short": title, "title_long": title}, mode="longform", video_id=vid_id)
+    _record_recent_style_history(voice=ep_voice, template_id=montage_tpl["id"])
+    _record_episode_miniature(longform_miniature_sha256, f"longform:{city['id']}", thumb_jpg)
     try:
         from datetime import datetime as _dt_g2, timezone as _tz_g2
         os.makedirs("state", exist_ok=True)
-        json.dump({"last_date_utc": _dt_g2.now(_tz_g2.utc).strftime("%Y-%m-%d"), "video_id": vid_id, "title": title}, open("state/lms_longform_daily_guard.json", "w"), indent=2)
+        json.dump(
+            {
+                "last_date_utc": _dt_g2.now(_tz_g2.utc).strftime("%Y-%m-%d"),
+                "brand": "Forgotten Cities Archives",
+                "city_id": city["id"],
+                "voice_id": ep_voice,
+                "montage_template_id": montage_tpl["id"],
+                "video_id": vid_id,
+                "title": title,
+            },
+            open("state/lms_longform_daily_guard.json", "w"),
+            indent=2,
+        )
     except Exception:
         pass
     try:
@@ -602,7 +612,7 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
         _segs = [(float(sp.get("start", 0)), float(sp.get("end", sp.get("start", 0) + 30)), sp.get("text", sp.get("label", ""))) for sp in act_spans]
         on_longform_published(
             brand="last_map_standing", video_id=vid_id, mp4_path=out_mp4, thumb_path=thumb_jpg,
-            title=title, summary=sc.get("premise", ""), total_dur_sec=float(total_dur),
+            title=title, summary=city.get("premise", ""), total_dur_sec=float(total_dur),
             timed_segments=_segs, privacy=privacy, upload_wave1_teaser=False, publish_at_iso=pub_at_iso,
         )
     except Exception as _v30e:
@@ -610,7 +620,11 @@ def run_longform(cfg, sim, out_dir, dry_run=False, demo_fast=False, privacy="pub
 
     print("[FACEBOOK REELS-ONLY] Long-form cross-post is disabled by owner policy.", flush=True)
     _sched_note = f"\n⏰ US Prime Go-Live: <code>{pub_at_iso}</code>" if pub_at_iso else ""
-    send_telegram(f"🗺️ <b>LAST MAP STANDING (Long-Form LIVE!)</b>\n{title}\nhttps://www.youtube.com/watch?v={vid_id}{_sched_note}")
+    send_telegram(
+        f"🏛️ <b>FORGOTTEN CITIES ARCHIVES (Long-Form LIVE!)</b>\n"
+        f"{title}\nVoice: {ep_voice} | Template: {montage_tpl['id']}\n"
+        f"https://www.youtube.com/watch?v={vid_id}{_sched_note}"
+    )
     return out_mp4, vid_id
 
 
@@ -989,14 +1003,16 @@ def main():
                 time.sleep(6)
         return
 
+    if args.mode == "longform":
+        run_longform(cfg, sim=None, out_dir=out_dir, dry_run=args.dry_run, demo_fast=args.demo_fast, privacy=args.privacy, force_city_id=args.scenario_id)
+        return
+
     selection_mode = "fb_reel_65s" if args.mode == "short" else args.mode
     sc = pick_next_scenario(mode=selection_mode, force_id=args.scenario_id)
     sim = simulate_scenario(sc)
 
     if args.mode == "short":
         run_short(cfg, sim, out_dir, dry_run=args.dry_run, privacy=args.privacy)
-    elif args.mode == "longform":
-        run_longform(cfg, sim, out_dir, dry_run=args.dry_run, demo_fast=args.demo_fast, privacy=args.privacy)
     elif args.mode in ("fb_versus_ab", "fb_before_after_whatif", "fb_before_after", "fb_what_if"):
         from fb_viral_single_cards import run_viral_single_card
         run_viral_single_card("last_map_standing", args.mode.replace("fb_", ""), out_dir=out_dir, dry_run=args.dry_run)
