@@ -19,6 +19,47 @@ OWNER = "wailbouaicda2525-commits"
 
 JOBS = [
     {
+        "title": "Arena • History Unsealed Archives TikTok (00:17 UTC)",
+        "legacy_titles": ["Arena • LMS TikTok Daily GitHub Trigger"],
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 0,
+        "minute": 17,
+        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
+    },
+    {
+        "title": "Arena • History Unsealed Archives TikTok (04:43 UTC)",
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 4,
+        "minute": 43,
+        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
+    },
+    {
+        "title": "Arena • History Unsealed Archives TikTok (09:29 UTC)",
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 9,
+        "minute": 29,
+        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
+    },
+    {
+        "title": "Arena • History Unsealed Archives TikTok (14:11 UTC)",
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 14,
+        "minute": 11,
+        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
+    },
+    {
+        "title": "Arena • History Unsealed Archives TikTok (18:53 UTC)",
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 18,
+        "minute": 53,
+        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
+    },
+    {
         "title": "Arena • BTC V41 Character TikTok Daily GitHub Trigger",
         "repo": "behind-the-curtain-v15",
         "workflow": "v41_napoleon_character_tiktok_60s.yml",
@@ -115,7 +156,16 @@ def main() -> int:
 
     for spec in JOBS:
         url = target_url(spec)
-        matches = [job for job in current if str(job.get("url") or "").rstrip("/") == url.rstrip("/")]
+        wanted_titles = {spec["title"], *spec.get("legacy_titles", [])}
+        matches = [
+            job for job in current
+            if str(job.get("title") or "").strip() in wanted_titles
+        ]
+        if not matches and spec.get("legacy_titles"):
+            matches = [
+                job for job in current
+                if str(job.get("url") or "").rstrip("/").endswith("/tiktok_autopilot.yml/dispatches")
+            ]
         payload = cron_payload(spec, github_pat)
         if matches:
             primary = sorted(matches, key=lambda row: (not bool(row.get("enabled")), int(row.get("jobId") or 0)))[0]
@@ -131,21 +181,20 @@ def main() -> int:
                     ),
                     f"disable duplicate {duplicate_id}",
                 )
-                time.sleep(0.25)
+                time.sleep(0.5)
         else:
             created = check(requests.put(f"{CRON_API}/jobs", headers=headers, json=payload, timeout=30), f"create {spec['title']}")
             job_id = int(created.get("jobId") or created.get("id") or 0)
-            if not job_id:
-                # Re-list below and resolve by exact dispatch URL.
-                action = "created"
-            else:
-                action = "created"
-        time.sleep(0.3)
+            action = "created"
+        time.sleep(0.6)
 
         refreshed = check(requests.get(f"{CRON_API}/jobs", headers=headers, timeout=30), "cron-job.org verify list")
-        exact = [job for job in refreshed.get("jobs") or [] if str(job.get("url") or "").rstrip("/") == url.rstrip("/") and job.get("enabled")]
+        exact = [
+            job for job in refreshed.get("jobs") or []
+            if str(job.get("title") or "").strip() == spec["title"] and job.get("enabled")
+        ]
         if len(exact) != 1:
-            raise RuntimeError(f"Expected exactly one enabled cron job for {spec['repo']}, found {len(exact)}")
+            raise RuntimeError(f"Expected exactly one enabled cron job for {spec['title']}, found {len(exact)}")
         verified = exact[0]
         job_id = int(verified["jobId"])
         receipt_jobs.append({
