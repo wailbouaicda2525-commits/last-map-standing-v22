@@ -83,6 +83,61 @@ def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font, max_w: int, max_line
     return lines[:max_lines]
 
 
+# 20 Distinct Behance-Grade Swiss Editorial / Dark Brutalist Noir Montage Templates
+_LAYOUT_ARCHETYPES = (
+    "split_rail",
+    "offset_card",
+    "cinemascope",
+    "dual_fracture",
+    "tall_portrait",
+    "museum_passepartout",
+    "brutalist_banner",
+)
+
+MONTAGE_TEMPLATES_20: List[Dict[str, Any]] = [
+    {"id": "T01_SWISS_VERMILION",     "accent_rgb": (225, 45, 39),   "sec_rgb": (223, 180, 86),  "bg_tint_rgb": (10, 11, 15), "beat_order": ["split_rail", "offset_card", "cinemascope", "dual_fracture", "tall_portrait"],          "caption_style": "dark_pill",       "timeline_style": "nodes",          "texture_mode": "grain_35mm",      "kb_direction":  1, "transition_fx": "shutter_flash"},
+    {"id": "T02_IMPERIAL_GOLD",       "accent_rgb": (223, 180, 86),  "sec_rgb": (238, 233, 222), "bg_tint_rgb": (14, 12, 9),  "beat_order": ["museum_passepartout", "cinemascope", "offset_card", "tall_portrait", "dual_fracture"], "caption_style": "editorial_bar",   "timeline_style": "tick_ruler",     "texture_mode": "vignette_grain",  "kb_direction": -1, "transition_fx": "iris_dim"},
+    {"id": "T03_COBALT_BLUEPRINT",    "accent_rgb": (68, 138, 255),  "sec_rgb": (212, 224, 244), "bg_tint_rgb": (7, 11, 20),  "beat_order": ["cinemascope", "split_rail", "brutalist_banner", "offset_card", "museum_passepartout"], "caption_style": "solid_highlight", "timeline_style": "segmented_bars", "texture_mode": "scanlines",       "kb_direction":  1, "transition_fx": "accent_wipe"},
+    {"id": "T04_COPPER_ARCHIVAL",     "accent_rgb": (214, 112, 54),  "sec_rgb": (236, 212, 168), "bg_tint_rgb": (16, 10, 8),  "beat_order": ["tall_portrait", "dual_fracture", "museum_passepartout", "cinemascope", "offset_card"], "caption_style": "brutalist_box",   "timeline_style": "step_pills",     "texture_mode": "grain_35mm",      "kb_direction": -1, "transition_fx": "hard_cut"},
+    {"id": "T05_BORDEAUX_BLOOD",      "accent_rgb": (184, 38, 62),   "sec_rgb": (232, 218, 206), "bg_tint_rgb": (16, 8, 11),  "beat_order": ["brutalist_banner", "tall_portrait", "dual_fracture", "split_rail", "cinemascope"],     "caption_style": "solid_highlight", "timeline_style": "nodes",          "texture_mode": "vignette_grain",  "kb_direction":  1, "transition_fx": "shutter_flash"},
+    {"id": "T06_EMERALD_DOSSIER",     "accent_rgb": (46, 178, 128),  "sec_rgb": (222, 232, 218), "bg_tint_rgb": (7, 15, 12),  "beat_order": ["offset_card", "museum_passepartout", "split_rail", "brutalist_banner", "tall_portrait"], "caption_style": "dark_pill",       "timeline_style": "tick_ruler",     "texture_mode": "clean_gallery",   "kb_direction": -1, "transition_fx": "accent_wipe"},
+    {"id": "T07_SILVER_GELATIN",      "accent_rgb": (214, 220, 230), "sec_rgb": (180, 190, 205), "bg_tint_rgb": (11, 12, 15), "beat_order": ["museum_passepartout", "tall_portrait", "cinemascope", "split_rail", "brutalist_banner"], "caption_style": "editorial_bar",   "timeline_style": "segmented_bars", "texture_mode": "grain_35mm",      "kb_direction":  1, "transition_fx": "iris_dim"},
+    {"id": "T08_AMBER_MICROFILM",     "accent_rgb": (235, 152, 48),  "sec_rgb": (244, 232, 204), "bg_tint_rgb": (15, 12, 7),  "beat_order": ["dual_fracture", "cinemascope", "offset_card", "museum_passepartout", "split_rail"],    "caption_style": "brutalist_box",   "timeline_style": "step_pills",     "texture_mode": "scanlines",       "kb_direction": -1, "transition_fx": "shutter_flash"},
+    {"id": "T09_PRUSSIAN_STEEL",      "accent_rgb": (78, 168, 212),  "sec_rgb": (228, 194, 114), "bg_tint_rgb": (8, 13, 18),  "beat_order": ["split_rail", "brutalist_banner", "tall_portrait", "cinemascope", "dual_fracture"],     "caption_style": "dark_pill",       "timeline_style": "tick_ruler",     "texture_mode": "vignette_grain",  "kb_direction":  1, "transition_fx": "hard_cut"},
+    {"id": "T10_OCHRE_CHRONICLE",     "accent_rgb": (208, 164, 72),  "sec_rgb": (225, 68, 52),   "bg_tint_rgb": (14, 13, 9),  "beat_order": ["offset_card", "split_rail", "dual_fracture", "tall_portrait", "museum_passepartout"],    "caption_style": "solid_highlight", "timeline_style": "nodes",          "texture_mode": "grain_35mm",      "kb_direction": -1, "transition_fx": "accent_wipe"},
+    {"id": "T11_VENETIAN_CRIMSON",    "accent_rgb": (212, 58, 46),   "sec_rgb": (242, 224, 196), "bg_tint_rgb": (15, 9, 9),   "beat_order": ["cinemascope", "offset_card", "museum_passepartout", "dual_fracture", "brutalist_banner"], "caption_style": "editorial_bar",  "timeline_style": "step_pills",     "texture_mode": "vignette_grain",  "kb_direction":  1, "transition_fx": "iris_dim"},
+    {"id": "T12_TITANIUM_CYAN",       "accent_rgb": (56, 202, 218),  "sec_rgb": (236, 240, 245), "bg_tint_rgb": (7, 13, 16),  "beat_order": ["brutalist_banner", "dual_fracture", "cinemascope", "offset_card", "split_rail"],       "caption_style": "brutalist_box",   "timeline_style": "segmented_bars", "texture_mode": "scanlines",       "kb_direction": -1, "transition_fx": "shutter_flash"},
+    {"id": "T13_BRONZE_PARCHMENT",    "accent_rgb": (196, 146, 86),  "sec_rgb": (236, 228, 214), "bg_tint_rgb": (15, 12, 10), "beat_order": ["tall_portrait", "museum_passepartout", "offset_card", "split_rail", "cinemascope"],    "caption_style": "dark_pill",       "timeline_style": "tick_ruler",     "texture_mode": "grain_35mm",      "kb_direction":  1, "transition_fx": "hard_cut"},
+    {"id": "T14_OXBLOOD_NOIR",        "accent_rgb": (204, 48, 86),   "sec_rgb": (224, 186, 102), "bg_tint_rgb": (14, 8, 11),  "beat_order": ["dual_fracture", "split_rail", "brutalist_banner", "tall_portrait", "offset_card"],     "caption_style": "solid_highlight", "timeline_style": "nodes",          "texture_mode": "vignette_grain",  "kb_direction": -1, "transition_fx": "accent_wipe"},
+    {"id": "T15_OBSIDIAN_JADE",       "accent_rgb": (72, 192, 152),  "sec_rgb": (234, 212, 148), "bg_tint_rgb": (8, 14, 13),  "beat_order": ["museum_passepartout", "offset_card", "tall_portrait", "cinemascope", "split_rail"],    "caption_style": "editorial_bar",   "timeline_style": "step_pills",     "texture_mode": "clean_gallery",   "kb_direction":  1, "transition_fx": "iris_dim"},
+    {"id": "T16_BURNT_SIENNA",        "accent_rgb": (224, 96, 52),   "sec_rgb": (238, 224, 198), "bg_tint_rgb": (16, 10, 7),  "beat_order": ["split_rail", "cinemascope", "dual_fracture", "brutalist_banner", "museum_passepartout"], "caption_style": "brutalist_box",   "timeline_style": "segmented_bars", "texture_mode": "grain_35mm",      "kb_direction": -1, "transition_fx": "shutter_flash"},
+    {"id": "T17_GUNMETAL_VIOLET",     "accent_rgb": (158, 118, 238), "sec_rgb": (232, 228, 244), "bg_tint_rgb": (11, 10, 18), "beat_order": ["offset_card", "brutalist_banner", "cinemascope", "split_rail", "tall_portrait"],       "caption_style": "dark_pill",       "timeline_style": "tick_ruler",     "texture_mode": "scanlines",       "kb_direction":  1, "transition_fx": "accent_wipe"},
+    {"id": "T18_SAFFRON_INK",         "accent_rgb": (244, 184, 52),  "sec_rgb": (228, 62, 54),   "bg_tint_rgb": (12, 12, 10), "beat_order": ["cinemascope", "tall_portrait", "split_rail", "museum_passepartout", "dual_fracture"],  "caption_style": "solid_highlight", "timeline_style": "nodes",          "texture_mode": "vignette_grain",  "kb_direction": -1, "transition_fx": "hard_cut"},
+    {"id": "T19_CHALK_CHARCOAL",      "accent_rgb": (236, 232, 222), "sec_rgb": (225, 65, 55),   "bg_tint_rgb": (12, 12, 14), "beat_order": ["tall_portrait", "offset_card", "brutalist_banner", "dual_fracture", "cinemascope"],    "caption_style": "editorial_bar",   "timeline_style": "step_pills",     "texture_mode": "clean_gallery",   "kb_direction":  1, "transition_fx": "iris_dim"},
+    {"id": "T20_PLATINUM_OBSIDIAN",   "accent_rgb": (126, 178, 248), "sec_rgb": (226, 188, 92),  "bg_tint_rgb": (8, 9, 14),   "beat_order": ["brutalist_banner", "museum_passepartout", "offset_card", "cinemascope", "tall_portrait"], "caption_style": "brutalist_box", "timeline_style": "segmented_bars", "texture_mode": "grain_35mm",      "kb_direction": -1, "transition_fx": "shutter_flash"},
+]
+
+
+def select_montage_template(
+    char_id: str,
+    recent_templates: List[str] | None = None,
+    forced_id: str | None = None,
+) -> Dict[str, Any]:
+    """Pick one of the 20 distinct montage templates while avoiding recent repeats."""
+    if forced_id:
+        for tpl in MONTAGE_TEMPLATES_20:
+            if tpl["id"] == forced_id:
+                return tpl
+    recent_set = set((recent_templates or [])[-12:])
+    h = int(hashlib.sha256(str(char_id).encode("utf-8")).hexdigest()[:8], 16)
+    start_idx = h % len(MONTAGE_TEMPLATES_20)
+    for offset in range(len(MONTAGE_TEMPLATES_20)):
+        cand = MONTAGE_TEMPLATES_20[(start_idx + offset) % len(MONTAGE_TEMPLATES_20)]
+        if cand["id"] not in recent_set:
+            return cand
+    return MONTAGE_TEMPLATES_20[start_idx]
+
+
 def _grade_archival_noir(img_rgb: Image.Image, accent_rgb: Tuple[int, int, int], contrast: float = 1.28) -> Image.Image:
     """Apply Behance silver-gelatin monochrome noir grading with deep shadows & subtle warm highlight tint."""
     gray = ImageOps.grayscale(img_rgb)
@@ -687,9 +742,17 @@ def render_character_cover_9x16(char: Dict[str, Any], out_jpg: str, cache_dir: s
     return out_jpg
 
 
-def _draw_behance_captions(draw: ImageDraw.ImageDraw, words: List[dict], t: float,
-                           accent_rgb: Tuple[int, int, int], cx: int = 540, cy: int = 1515) -> None:
-    """Crisp Behance Swiss kinetic captions synced to edge-tts WordBoundary."""
+def _draw_behance_captions(
+    draw: ImageDraw.ImageDraw,
+    words: List[dict],
+    t: float,
+    accent_rgb: Tuple[int, int, int],
+    cx: int = 540,
+    cy: int = 1515,
+    caption_style: str = "dark_pill",
+    sec_rgb: Tuple[int, int, int] = (223, 180, 86),
+) -> None:
+    """Crisp Behance Swiss kinetic captions with 4 distinct template styles synced to WordBoundary."""
     if not words:
         return
     active_idx = -1
@@ -714,19 +777,37 @@ def _draw_behance_captions(draw: ImageDraw.ImageDraw, words: List[dict], t: floa
     widths = [draw.textlength(tk, font=f) for tk in toks]
     total_w = sum(widths) + sp_w * max(0, len(toks) - 1)
 
-    # Dark translucent editorial pill scrim behind caption for 100% legibility
     pad_x, pad_y = 26, 18
-    draw.rounded_rectangle(
-        (cx - total_w * 0.5 - pad_x, cy - 40 - pad_y, cx + total_w * 0.5 + pad_x, cy + 40 + pad_y),
-        radius=10, fill=(6, 7, 10, 198), outline=(238, 233, 222, 38), width=2,
-    )
+    if caption_style == "editorial_bar":
+        draw.rectangle((48, cy - 52, 1032, cy + 52), fill=(8, 10, 15, 212))
+        draw.rectangle((48, cy - 52, 60, cy + 52), fill=(*accent_rgb, 255))
+        draw.line([(48, cy + 52), (1032, cy + 52)], fill=(*sec_rgb, 180), width=2)
+    elif caption_style == "brutalist_box":
+        draw.rectangle(
+            (cx - total_w * 0.5 - pad_x - 4, cy - 42 - pad_y, cx + total_w * 0.5 + pad_x + 4, cy + 42 + pad_y),
+            fill=(10, 11, 16, 224), outline=(*accent_rgb, 235), width=3,
+        )
+    elif caption_style == "solid_highlight":
+        draw.rounded_rectangle(
+            (cx - total_w * 0.5 - pad_x, cy - 40 - pad_y, cx + total_w * 0.5 + pad_x, cy + 40 + pad_y),
+            radius=8, fill=(8, 9, 14, 208), outline=(238, 233, 222, 48), width=2,
+        )
+    else:
+        draw.rounded_rectangle(
+            (cx - total_w * 0.5 - pad_x, cy - 40 - pad_y, cx + total_w * 0.5 + pad_x, cy + 40 + pad_y),
+            radius=10, fill=(6, 7, 10, 198), outline=(238, 233, 222, 38), width=2,
+        )
 
     cur_x = cx - total_w * 0.5
     for i, (tk, tw) in enumerate(zip(toks, widths)):
         is_spoken = (chunk_start + i) == active_idx
-        col = (*accent_rgb, 255) if is_spoken else (*IVORY, 255)
-        draw.text((cur_x, cy + 3), tk, font=f, fill=(0, 0, 0, 220), stroke_width=6, stroke_fill=(0, 0, 0, 220), anchor="lm")
-        draw.text((cur_x, cy), tk, font=f, fill=col, stroke_width=3, stroke_fill=(6, 7, 10, 245), anchor="lm")
+        if caption_style == "solid_highlight" and is_spoken:
+            draw.rounded_rectangle((cur_x - 8, cy - 36, cur_x + tw + 8, cy + 36), radius=6, fill=(*accent_rgb, 245))
+            draw.text((cur_x, cy), tk, font=f, fill=(255, 255, 255, 255), anchor="lm")
+        else:
+            col = (*accent_rgb, 255) if is_spoken else (*IVORY, 255)
+            draw.text((cur_x, cy + 3), tk, font=f, fill=(0, 0, 0, 220), stroke_width=6, stroke_fill=(0, 0, 0, 220), anchor="lm")
+            draw.text((cur_x, cy), tk, font=f, fill=col, stroke_width=3, stroke_fill=(6, 7, 10, 245), anchor="lm")
         cur_x += tw + sp_w
 
 
@@ -823,6 +904,55 @@ def compute_synced_beat_schedule(
     return default_starts, default_verdict
 
 
+def _draw_timeline_scrubber(
+    d: ImageDraw.ImageDraw,
+    W: int,
+    beat_idx: int,
+    is_verdict: bool,
+    u_story: float,
+    accent: Tuple[int, int, int],
+    sec: Tuple[int, int, int],
+    timeline_style: str = "nodes",
+) -> None:
+    rail_x0, rail_x1, rail_y = 84, W - 84, 1304
+    if timeline_style == "segmented_bars":
+        seg_w = (rail_x1 - rail_x0 - 40) // 5
+        for ni in range(5):
+            sx0 = rail_x0 + ni * (seg_w + 10)
+            active = ni <= beat_idx or is_verdict
+            col = (*accent, 255) if active else (45, 50, 62, 220)
+            d.rounded_rectangle((sx0, rail_y - 7, sx0 + seg_w, rail_y + 7), radius=4, fill=col)
+    elif timeline_style == "tick_ruler":
+        d.line([(rail_x0, rail_y), (rail_x1, rail_y)], fill=(238, 233, 222, 85), width=2)
+        for ti in range(21):
+            tx = int(rail_x0 + (rail_x1 - rail_x0) * (ti / 20.0))
+            th = 14 if ti % 5 == 0 else 7
+            d.line([(tx, rail_y - th), (tx, rail_y + th)], fill=(*sec, 200 if ti % 5 == 0 else 90), width=2)
+        px = int(rail_x0 + (rail_x1 - rail_x0) * (1.0 if is_verdict else u_story))
+        d.polygon([(px, rail_y - 16), (px - 9, rail_y - 28), (px + 9, rail_y - 28)], fill=(*accent, 255))
+    elif timeline_style == "step_pills":
+        f_num = get_font(FONT_MONO, 19)
+        for ni in range(5):
+            nx = int(rail_x0 + (rail_x1 - rail_x0) * (ni / 4.0))
+            cur = (ni == beat_idx and not is_verdict)
+            done = ni < beat_idx or is_verdict
+            bg = (*accent, 255) if cur else ((*sec, 210) if done else (24, 28, 36, 220))
+            fg = (255, 255, 255, 255) if cur else ((10, 12, 16, 255) if done else (*MUTED_IVORY, 200))
+            d.rounded_rectangle((nx - 24, rail_y - 15, nx + 24, rail_y + 15), radius=15, fill=bg, outline=(*IVORY, 140), width=1)
+            d.text((nx, rail_y), f"0{ni+1}", font=f_num, fill=fg, anchor="mm")
+    else:
+        d.line([(rail_x0, rail_y), (rail_x1, rail_y)], fill=(238, 233, 222, 60), width=3)
+        prog_x = int(rail_x0 + (rail_x1 - rail_x0) * (1.0 if is_verdict else u_story))
+        d.line([(rail_x0, rail_y), (prog_x, rail_y)], fill=(*accent, 255), width=4)
+        for ni in range(5):
+            nx = int(rail_x0 + (rail_x1 - rail_x0) * (ni / 4.0))
+            active_node = ni <= beat_idx or is_verdict
+            r_node = 9 if ni == beat_idx and not is_verdict else 6
+            col_n = (*accent, 255) if active_node else (45, 50, 62, 255)
+            d.ellipse((nx - r_node, rail_y - r_node, nx + r_node, rail_y + r_node),
+                      fill=col_n, outline=(*IVORY, 220), width=2)
+
+
 def render_character_9x16(
     char: Dict[str, Any],
     words: List[dict],
@@ -832,14 +962,25 @@ def render_character_9x16(
     fps: int = 30,
     cache_dir: str | None = None,
     cta_label: str = "NEXT DOSSIER TOMORROW  •  FOLLOW",
+    montage_template: Dict[str, Any] | None = None,
 ) -> str:
     """
     Render a 64-72s 1080x1920 @ 30fps Behance Swiss Editorial Noir documentary montage.
+    Supports 20 distinct montage templates so consecutive episodes never repeat visually.
     """
     t0_wall = time.time()
     W, H = 1080, 1920
-    accent = tuple(char.get("accent_rgb", (225, 45, 39)))
-    sec = tuple(char.get("secondary_rgb", (223, 180, 86)))
+    tpl = montage_template or select_montage_template(char.get("id", "archive"))
+    accent = tuple(tpl.get("accent_rgb", char.get("accent_rgb", (225, 45, 39))))
+    sec = tuple(tpl.get("sec_rgb", char.get("secondary_rgb", (223, 180, 86))))
+    bg_tint = tuple(tpl.get("bg_tint_rgb", (10, 11, 15)))
+    beat_order = list(tpl.get("beat_order") or ["split_rail", "offset_card", "cinemascope", "dual_fracture", "tall_portrait"])
+    caption_style = str(tpl.get("caption_style") or "dark_pill")
+    timeline_style = str(tpl.get("timeline_style") or "nodes")
+    texture_mode = str(tpl.get("texture_mode") or "grain_35mm")
+    kb_dir = int(tpl.get("kb_direction") or 1)
+    transition_fx = str(tpl.get("transition_fx") or "shutter_flash")
+
     beats = list(char.get("timeline_beats") or [])
     while len(beats) < 5:
         beats.append({"year": 1900, "phase": "ARCHIVE", "headline": char["name"], "metric": "INDEX", "pct": 50})
@@ -847,11 +988,13 @@ def render_character_9x16(
     all_plates = fetch_character_archive_plates(char, cache_dir=cache_dir, include_portrait=True)
     plates = all_plates[:5]
     cover_portrait = all_plates[-1]
-    # Pre-build blurred dark backdrop textures from each plate for instant layering
+    # Pre-build tinted blurred dark backdrop textures from each plate
+    tint_overlay = Image.new("RGB", (W, H), bg_tint)
     blurred_bgs = []
     for pl in plates:
         bg = _crop_cover_ken_burns(pl, W, H, zoom=1.15).filter(ImageFilter.GaussianBlur(radius=22))
         bg = ImageEnhance.Brightness(bg).enhance(0.24)
+        bg = Image.blend(bg, tint_overlay, alpha=0.45)
         blurred_bgs.append(bg)
 
     grain_tiles = _build_grain_tiles(seed=sum(ord(c) for c in char["id"]) % 9999)
@@ -935,12 +1078,13 @@ def render_character_9x16(
                    font=_fit_font(d, str(beat.get("headline", "")).upper(), FONT_BLACK, W - 120, 38, 24),
                    fill=(*IVORY, 248), anchor="lm")
 
-            # 3) Beat-Specific Behance Layout Choreography
+            # 3) Beat-Specific Template Choreography (7 Layout Archetypes x 20 Templates)
             ease_b = _ease_out(min(1.0, beat_u * 2.4))
-            kb_zoom = 1.04 + 0.14 * beat_u
-            kb_pan_x = math.sin(beat_u * math.pi) * (0.35 if beat_idx % 2 == 0 else -0.35)
+            kb_zoom = (1.04 + 0.14 * beat_u) if kb_dir >= 0 else (1.20 - 0.14 * beat_u)
+            kb_pan_x = math.sin(beat_u * math.pi) * (0.35 if (beat_idx + (0 if kb_dir >= 0 else 1)) % 2 == 0 else -0.35)
+            layout_kind = "verdict" if is_verdict else beat_order[beat_idx % len(beat_order)]
 
-            if is_verdict:
+            if layout_kind == "verdict":
                 # Finale Verdict Plate + 3-Pillar Summary + Follow CTA
                 vu = min(1.0, (t - t_verdict_start) / max(0.5, total_dur - t_verdict_start))
                 win_w, win_h = 880, 620
@@ -969,8 +1113,8 @@ def render_character_9x16(
                 d.text((W // 2, 1220), cta_label, font=get_font(FONT_BLACK, 33),
                        fill=(255, 255, 255, 255), anchor="mm")
 
-            elif beat_idx == 0:
-                # Beat 0 (Origins): Brutalist Split Portrait Frame + Vertical Dossier Rail
+            elif layout_kind == "split_rail":
+                # Brutalist Split Portrait Frame + Vertical Dossier Rail
                 slide_y = int((1.0 - ease_b) * 32)
                 fx0, fy0, fw, fh = 128, 286 + slide_y, 856, 860
                 crop_p = _crop_cover_ken_burns(plate, fw, fh, zoom=kb_zoom, pan_x=kb_pan_x)
@@ -978,7 +1122,6 @@ def render_character_9x16(
                 d.rectangle((fx0, fy0, fx0 + fw, fy0 + fh), outline=(*IVORY, 195), width=2)
                 _draw_corner_crosshairs(d, fx0, fy0, fx0 + fw, fy0 + fh, color=(*accent, 255), size=24, width=4)
                 canvas.alpha_composite(vert_rot, (58, 286))
-                # Floating Swiss Metric Tag
                 pct = int(beat.get("pct", 50) * ease_b)
                 d.rectangle((fx0, fy0 + fh + 26, fx0 + fw, fy0 + fh + 114), fill=(12, 14, 20, 235),
                             outline=(238, 233, 222, 48), width=2)
@@ -987,17 +1130,14 @@ def render_character_9x16(
                 d.text((fx0 + fw - 24, fy0 + fh + 70), f"{pct}%",
                        font=get_font(FONT_BLACK, 44), fill=(*accent, 255), anchor="rm")
 
-            elif beat_idx == 1:
-                # Beat 1 (Rise): Elevated Dossier Card + Animated Progress Gauge
+            elif layout_kind == "offset_card":
+                # Elevated Dossier Card + Animated Progress Gauge
                 fw, fh = 880, 740
                 fx0, fy0 = 100, 284
-                # Offset accent card shadow
                 d.rectangle((fx0 + 18, fy0 + 18, fx0 + fw + 18, fy0 + fh + 18), fill=(*accent, 145))
                 crop_p = _crop_cover_ken_burns(plate, fw, fh, zoom=kb_zoom, pan_x=kb_pan_x)
                 canvas.paste(crop_p, (fx0, fy0))
                 d.rectangle((fx0, fy0, fx0 + fw, fy0 + fh), outline=(*IVORY, 220), width=3)
-
-                # Animated Swiss progress gauge below card
                 bar_y = fy0 + fh + 54
                 d.text((fx0, bar_y), str(beat.get("metric", "RISE")).upper(),
                        font=get_font(FONT_MONO, 24), fill=(*IVORY, 230), anchor="lm")
@@ -1009,8 +1149,8 @@ def render_character_9x16(
                 fill_w = max(8, int(fw * (pct / 100.0)))
                 d.rectangle((fx0, bar_y + 38, fx0 + fill_w, bar_y + 62), fill=(*accent, 255))
 
-            elif beat_idx == 2:
-                # Beat 2 (Peak): Cinemascope 2.39:1 Letterbox Archival Strip + Subtle Ghost Year
+            elif layout_kind == "cinemascope":
+                # Cinemascope 2.39:1 Letterbox Archival Strip + Ghost Year
                 ghost_layer = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
                 gd = ImageDraw.Draw(ghost_layer, "RGBA")
                 gd.text((W // 2, 130), _format_year(y_cur), font=get_font(FONT_ANTON, 240),
@@ -1022,8 +1162,6 @@ def render_character_9x16(
                 canvas.paste(crop_p, (fx0, fy0))
                 d.rectangle((fx0, fy0, fx0 + fw, fy0 + fh), outline=(*sec, 235), width=3)
                 _draw_corner_crosshairs(d, fx0, fy0, fx0 + fw, fy0 + fh, color=(*accent, 255), size=20, width=4)
-
-                # Editorial quote / peak readout panel below strip
                 d.rounded_rectangle((56, 940, W - 56, 1185), radius=8, fill=(13, 15, 21, 235),
                                     outline=(238, 233, 222, 50), width=2)
                 d.rectangle((56, 940, 72, 1185), fill=(*sec, 255))
@@ -1032,33 +1170,54 @@ def render_character_9x16(
                 d.text((104, 1085), f"{int(beat.get('pct', 90) * ease_b)}% HISTORICAL INDEX",
                        font=get_font(FONT_BLACK, 52), fill=(*IVORY, 255), anchor="lm")
 
-            elif beat_idx == 3:
-                # Beat 3 (Fatal Blunder / Turning Point): Dual Asymmetric Fracture Crops
+            elif layout_kind == "dual_fracture":
+                # Dual Asymmetric Fracture Crops
                 fw1, fh1 = 620, 760
                 crop1 = _crop_cover_ken_burns(plate, fw1, fh1, zoom=kb_zoom, pan_x=kb_pan_x)
                 canvas.paste(crop1, (68, 290))
                 d.rectangle((68, 290, 68 + fw1, 290 + fh1), outline=(*IVORY, 200), width=2)
-
-                # Secondary archival crop on the right
                 fw2, fh2 = 310, 480
                 crop2 = _crop_cover_ken_burns(plates[(beat_idx + 1) % len(plates)], fw2, fh2, zoom=1.18 - 0.1 * beat_u)
                 canvas.paste(crop2, (710, 420))
                 d.rectangle((710, 420, 710 + fw2, 420 + fh2), outline=(*accent, 235), width=3)
-
-                # Alert fracture status strip
                 d.rounded_rectangle((710, 290, 1020, 388), radius=6, fill=(*accent, 235))
-                d.text((865, 339), "CRITICAL PIVOT", font=get_font(FONT_BLACK, 28),
+                d.text((865, 339), str(beat.get("phase", "PIVOT")).upper()[:14], font=get_font(FONT_BLACK, 26),
                        fill=(255, 255, 255, 255), anchor="mm")
                 d.rounded_rectangle((68, 1092, 1012, 1218), radius=6, fill=(13, 15, 21, 235),
                                     outline=(*accent, 140), width=2)
                 d.text((98, 1155), f"{beat.get('metric', 'STRAIN')}: {int(beat.get('pct', 85) * ease_b)}%",
                        font=get_font(FONT_BLACK, 44), fill=(*accent, 255), anchor="lm")
 
+            elif layout_kind == "museum_passepartout":
+                # Museum Gallery Matted Passepartout Frame
+                d.rectangle((72, 276, W - 72, 1228), fill=(236, 230, 218, 238))
+                d.rectangle((88, 292, W - 88, 1212), outline=(22, 24, 30, 180), width=2)
+                crop_p = _crop_cover_ken_burns(plate, 860, 770, zoom=kb_zoom, pan_x=kb_pan_x)
+                canvas.paste(crop_p, (110, 316))
+                d.rectangle((110, 316, 970, 1086), outline=(14, 16, 20, 255), width=3)
+                d.text((112, 1132), f"PLATE // 0{beat_idx + 1}  •  {str(beat.get('metric', 'INDEX')).upper()}",
+                       font=get_font(FONT_MONO, 22), fill=(36, 38, 46, 230), anchor="lm")
+                d.text((968, 1150), f"{int(beat.get('pct', 60) * ease_b)}%",
+                       font=get_font(FONT_BLACK, 44), fill=(*accent, 255), anchor="rm")
+
+            elif layout_kind == "brutalist_banner":
+                # Full-Width Brutalist Upper Frame + Bold Accent Diagnostic Banner
+                fw, fh = 968, 690
+                fx0, fy0 = 56, 280
+                crop_p = _crop_cover_ken_burns(plate, fw, fh, zoom=kb_zoom, pan_x=kb_pan_x)
+                canvas.paste(crop_p, (fx0, fy0))
+                d.rectangle((fx0, fy0, fx0 + fw, fy0 + fh), outline=(*IVORY, 210), width=3)
+                d.rectangle((fx0, fy0 + fh + 26, fx0 + fw, fy0 + fh + 195), fill=(*accent, 235))
+                d.text((fx0 + 32, fy0 + fh + 74), f"{beat.get('phase', 'DOSSIER').upper()}  •  {_format_year(y_cur)}",
+                       font=get_font(FONT_MONO, 23), fill=(255, 255, 255, 235), anchor="lm")
+                d.text((fx0 + 32, fy0 + fh + 140), f"{beat.get('metric', 'IMPACT').upper()} — {int(beat.get('pct', 75) * ease_b)}%",
+                       font=get_font(FONT_BLACK, 46), fill=(255, 255, 255, 255), anchor="lm")
+
             else:
-                # Beat 4 (Collapse / End): Stark Tall Portrait Zoom-Out + Final Metric
+                # tall_portrait: Stark Tall Portrait + Final Metric
                 fw, fh = 840, 820
                 fx0, fy0 = 120, 288
-                crop_p = _crop_cover_ken_burns(plate, fw, fh, zoom=1.22 - 0.14 * beat_u, pan_x=kb_pan_x * 0.5)
+                crop_p = _crop_cover_ken_burns(plate, fw, fh, zoom=kb_zoom, pan_x=kb_pan_x * 0.5)
                 canvas.paste(crop_p, (fx0, fy0))
                 d.rectangle((fx0, fy0, fx0 + fw, fy0 + fh), outline=(*accent, 220), width=3)
                 _draw_corner_crosshairs(d, fx0, fy0, fx0 + fw, fy0 + fh, color=(*IVORY, 230), size=24, width=3)
@@ -1069,26 +1228,38 @@ def render_character_9x16(
                 d.text((fx0 + fw - 26, fy0 + fh + 70), f"{int(beat.get('pct', 5))}%",
                        font=get_font(FONT_BLACK, 44), fill=(*sec, 255), anchor="rm")
 
-            # 4) Live Behance 5-Node Timeline Scrubber (y=1304)
-            rail_x0, rail_x1, rail_y = 84, W - 84, 1304
-            d.line([(rail_x0, rail_y), (rail_x1, rail_y)], fill=(238, 233, 222, 60), width=3)
-            prog_x = int(rail_x0 + (rail_x1 - rail_x0) * (1.0 if is_verdict else u_story))
-            d.line([(rail_x0, rail_y), (prog_x, rail_y)], fill=(*accent, 255), width=4)
-            for ni in range(5):
-                nx = int(rail_x0 + (rail_x1 - rail_x0) * (ni / 4.0))
-                active_node = ni <= beat_idx or is_verdict
-                r_node = 9 if ni == beat_idx and not is_verdict else 6
-                col_n = (*accent, 255) if active_node else (45, 50, 62, 255)
-                d.ellipse((nx - r_node, rail_y - r_node, nx + r_node, rail_y + r_node),
-                          fill=col_n, outline=(*IVORY, 220), width=2)
+            # Subtle beat-boundary transition FX (first 0.22s of beats 1..4)
+            dt_beat = t - b0
+            if beat_idx > 0 and not is_verdict and 0.0 <= dt_beat <= 0.22:
+                tu = 1.0 - (dt_beat / 0.22)
+                if transition_fx == "shutter_flash":
+                    d.rectangle((0, 0, W, H), fill=(245, 242, 234, int(90 * tu)))
+                elif transition_fx == "accent_wipe":
+                    wipe_w = int(W * tu)
+                    d.rectangle((0, 234, wipe_w, 246), fill=(*accent, 235))
+                elif transition_fx == "iris_dim":
+                    d.rectangle((0, 0, W, H), fill=(6, 7, 10, int(130 * tu)))
+
+            # 4) Live Template Timeline Scrubber (y=1304)
+            _draw_timeline_scrubber(d, W, beat_idx, is_verdict, u_story, accent, sec, timeline_style=timeline_style)
 
             # 5) Kinetic Word-by-Word Captions (Safe Zone y=1500)
-            _draw_behance_captions(d, words, t, accent_rgb=accent, cx=W // 2, cy=1500)
+            _draw_behance_captions(d, words, t, accent_rgb=accent, cx=W // 2, cy=1500, caption_style=caption_style, sec_rgb=sec)
 
-            # 6) Subtle 35mm Film Grain Overlay (fast uint8)
+            # 6) Template Film / Microfilm Texture Overlay
             rgb = np.array(canvas.convert("RGB"), dtype=np.int16)
-            gt = cv2.resize(grain_tiles[fidx % len(grain_tiles)], (W, H), interpolation=cv2.INTER_NEAREST)
-            rgb = np.clip(rgb + gt, 0, 255).astype(np.uint8)
+            if texture_mode == "scanlines":
+                rgb[::4, :, :] = np.clip(rgb[::4, :, :] - 14, 0, 255)
+                gt = cv2.resize(grain_tiles[fidx % len(grain_tiles)], (W, H), interpolation=cv2.INTER_NEAREST)
+                rgb = np.clip(rgb + (gt // 2), 0, 255).astype(np.uint8)
+            elif texture_mode == "clean_gallery":
+                rgb = np.clip(rgb, 0, 255).astype(np.uint8)
+            elif texture_mode == "vignette_grain":
+                gt = cv2.resize(grain_tiles[fidx % len(grain_tiles)], (W, H), interpolation=cv2.INTER_NEAREST)
+                rgb = np.clip(rgb + gt, 0, 255).astype(np.uint8)
+            else:
+                gt = cv2.resize(grain_tiles[fidx % len(grain_tiles)], (W, H), interpolation=cv2.INTER_NEAREST)
+                rgb = np.clip(rgb + gt, 0, 255).astype(np.uint8)
             bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
             proc.stdin.write(bgr.tobytes())
 
