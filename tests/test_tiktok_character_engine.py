@@ -1,6 +1,8 @@
+import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 import wave
 
 import cv2
@@ -9,6 +11,8 @@ from PIL import Image
 
 from character_catalog_v24 import (
     CURATED_CHARACTERS,
+    RESERVE_HISTORICAL_SEED_POOL,
+    _synthesize_infinite_character,
     build_character_tiktok_caption,
     generate_character_65s_script,
     pick_next_character,
@@ -149,6 +153,71 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
             self.assertLess(starts[i], starts[i + 1])
         self.assertLess(starts[-1], t_v)
         self.assertLess(t_v, dur)
+
+
+class InfiniteDiscoveryTests(unittest.TestCase):
+    def test_reserve_seed_pool_has_no_overlap_with_50_curated_characters(self):
+        curated_names = {ch["name"].strip().lower() for ch in CURATED_CHARACTERS}
+        self.assertGreaterEqual(len(RESERVE_HISTORICAL_SEED_POOL), 40)
+        reserve_names = [row[0].strip().lower() for row in RESERVE_HISTORICAL_SEED_POOL]
+        self.assertEqual(len(set(reserve_names)), len(reserve_names))
+        self.assertEqual(curated_names & set(reserve_names), set())
+
+    def test_ai_discovery_parses_json_and_blocks_duplicates(self):
+        fake_payload = {
+            "name": "Ibn Battuta",
+            "era_span": "1304 — 1369",
+            "location_tag": "TANGIER -> DELHI -> MALI",
+            "title_short": "The Moroccan Scholar Who Out-Traveled Marco Polo by 40,000 Miles",
+            "subtitle": "THE GREATEST JOURNEY OF THE MEDIEVAL WORLD",
+            "category_tag": "EXPLORATION DOSSIER",
+            "wikipedia_title": "Ibn_Battuta",
+            "portrait_query": "Ibn Battuta manuscript painting",
+            "wikimedia_queries": [
+                "Ibn Battuta manuscript",
+                "Tangier medieval fortress",
+                "Delhi Sultanate historical architecture",
+                "Timbuktu medieval mosque Mali",
+                "Medieval Islamic astrolabe map",
+            ],
+            "stats_dossier": [
+                {"label": "DISTANCE", "value": "117,000 KM"},
+                {"label": "YEARS", "value": "29 YRS"},
+                {"label": "COUNTRIES", "value": "40+"},
+            ],
+            "timeline_beats": [
+                {"year": 1325, "phase": "DEPARTURE", "headline": "LEAVES TANGIER ALONE AT TWENTY-ONE", "metric": "MILES TRAVELED", "pct": 12},
+                {"year": 1332, "phase": "INDIA", "headline": "APPOINTED JUDGE IN THE DELHI SULTANATE", "metric": "INFLUENCE", "pct": 64},
+                {"year": 1345, "phase": "CHINA", "headline": "SURVIVES SHIPWRECKS TO REACH QUANZHOU", "metric": "DISTANCE", "pct": 92},
+                {"year": 1352, "phase": "SAHARA", "headline": "CROSSES THE DESERT TO THE MALI EMPIRE", "metric": "ENDURANCE", "pct": 85},
+                {"year": 1355, "phase": "RIHLA", "headline": "DICTATES THE GREATEST MEDIEVAL TRAVELOGUE", "metric": "LEGACY", "pct": 98},
+            ],
+            "hook_fact": "In 1325, a twenty-one-year-old law student rode out of Tangier and did not come home for twenty-nine years.",
+            "rise_mechanics": "Traveling across caravan routes and royal courts, Ibn Battuta leveraged Islamic legal scholarship to earn patronage from Cairo to Delhi.",
+            "turning_point": "Appointed chief judge in India by Muhammad bin Tughluq, he survived erratic court politics and deadly shipwrecks across the Indian Ocean.",
+            "fatal_blunder": "Risking one final crossing into the Sahara and the Black Death nearly cost his life and erased all his field notes.",
+            "collapse_verdict": "Back in Fez, he dictated the Rihla, preserving an unmatched fourteenth-century portrait of Africa, Asia, and Eurasia.",
+            "cta_question": "Why is Ibn Battuta less famous than Marco Polo despite traveling three times farther?",
+        }
+        published = {f"tiktok:{ch['id']}" for ch in CURATED_CHARACTERS}
+        with mock.patch("character_catalog_v24._llm_generate", return_value=json.dumps(fake_payload)), \
+             mock.patch("character_catalog_v24._verify_wikipedia_figure", return_value=("Ibn_Battuta", True)):
+            ch = _synthesize_infinite_character(published)
+        self.assertEqual(ch["name"], "IBN BATTUTA")
+        self.assertEqual(len(ch["timeline_beats"]), 5)
+        self.assertEqual(len(ch["stats_dossier"]), 3)
+        self.assertEqual(len(ch["wikimedia_queries"]), 5)
+        self.assertGreaterEqual(len(generate_character_65s_script(ch).split()), 145)
+
+    def test_reserve_fallback_advances_without_repeating_when_offline(self):
+        published = {f"tiktok:{ch['id']}" for ch in CURATED_CHARACTERS}
+        with mock.patch("character_catalog_v24._llm_generate", return_value=None):
+            first = _synthesize_infinite_character(published)
+            published.add(f"tiktok:{first['id']}")
+            second = _synthesize_infinite_character(published)
+        self.assertNotEqual(first["id"], second["id"])
+        self.assertNotEqual(first["name"], second["name"])
+        self.assertGreaterEqual(len(generate_character_65s_script(second).split()), 145)
 
 
 if __name__ == "__main__":
