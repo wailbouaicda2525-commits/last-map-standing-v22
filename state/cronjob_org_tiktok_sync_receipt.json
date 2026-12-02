@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-02T14:27:09.742007+00:00",
+  "synced_at_utc": "2026-12-02T16:30:38.545902+00:00",
   "provider": "cron-job.org",
   "github_trigger_mode": "workflow_dispatch",
   "jobs": [
@@ -44,7 +44,7 @@
       "workflow": "social_autopilot.yml",
       "enabled": true,
       "schedule_utc": "14:35",
-      "next_execution": 1796222100,
+      "next_execution": 1796308500,
       "notifications_on_failure": true
     },
     {
@@ -61,50 +61,61 @@
     {
       "job_id": 8991350,
       "action": "updated",
-      "title": "Arena • LMS Facebook Reels (09:29 UTC • peak-x)",
+      "title": "Arena • LMS Facebook Reels (00:37 UTC)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
       "enabled": true,
-      "schedule_utc": "09:29",
-      "next_execution": 1796290140,
+      "schedule_utc": "00:37",
+      "next_execution": 1796258220,
       "notifications_on_failure": true
     },
     {
       "job_id": 8991351,
       "action": "updated",
-      "title": "Arena • LMS Facebook Reels (13:05 UTC • peak-a)",
+      "title": "Arena • LMS Facebook Reels (05:25 UTC)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
       "enabled": true,
-      "schedule_utc": "13:05",
-      "next_execution": 1796303100,
+      "schedule_utc": "05:25",
+      "next_execution": 1796275500,
       "notifications_on_failure": true
     },
     {
       "job_id": 8991352,
       "action": "updated",
-      "title": "Arena • LMS Facebook Reels (18:05 UTC • peak-b)",
+      "title": "Arena • LMS Facebook Reels (10:13 UTC)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
       "enabled": true,
-      "schedule_utc": "18:05",
-      "next_execution": 1796234700,
+      "schedule_utc": "10:13",
+      "next_execution": 1796292780,
       "notifications_on_failure": true
     },
     {
       "job_id": 8991353,
       "action": "updated",
-      "title": "Arena • LMS Facebook Reels (22:05 UTC • peak-c)",
+      "title": "Arena • LMS Facebook Reels (15:01 UTC)",
       "repository": "last-map-standing-v22",
       "workflow": "social_autopilot.yml",
       "enabled": true,
-      "schedule_utc": "22:05",
-      "next_execution": 1796249100,
+      "schedule_utc": "15:01",
+      "next_execution": 1796310060,
+      "notifications_on_failure": true
+    },
+    {
+      "job_id": 8994201,
+      "action": "created",
+      "title": "Arena • LMS Facebook Reels (19:49 UTC)",
+      "repository": "last-map-standing-v22",
+      "workflow": "social_autopilot.yml",
+      "enabled": true,
+      "schedule_utc": "19:49",
+      "next_execution": 1796240940,
       "notifications_on_failure": true
     },
     {
       "job_id": 8993428,
-      "action": "created",
+      "action": "updated",
       "title": "Arena • EMPIRE V30 Daily Radar (06:30 UTC)",
       "repository": "last-map-standing-v22",
       "workflow": "empire_v30_radar.yml",
@@ -115,7 +126,7 @@
     },
     {
       "job_id": 8993429,
-      "action": "created",
+      "action": "updated",
       "title": "Arena • V30+ Apex Watchdog (21:25 UTC)",
       "repository": "last-map-standing-v22",
       "workflow": "v30_apex_watchdog.yml",
