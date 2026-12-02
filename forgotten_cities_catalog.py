@@ -1095,11 +1095,11 @@ def generate_city_longform_acts(
             for i in range(len(beats))
         ]
 
-    # Pick natural varied target runtime inside 15..45 min (default 18..30 min)
+    # Pick natural varied target runtime inside 15..45 min (default 18..30 min), allowing explicit >=5m override
     if target_minutes is None:
         h = sum(ord(c) * (i + 3) for i, c in enumerate(city["id"]))
         target_minutes = 18.0 + (h % 13)  # 18 to 30 minutes natural variation
-    target_minutes = max(15.0, min(45.0, float(target_minutes)))
+    target_minutes = max(5.0, min(45.0, float(target_minutes)))
     target_words = int(target_minutes * 138)  # ~138 wpm calm documentary rate (-3%)
 
     # 12 deep documentary chapters derived from the 6 core historical phases
