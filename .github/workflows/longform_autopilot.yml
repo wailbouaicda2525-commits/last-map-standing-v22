@@ -147,6 +147,7 @@ jobs:
           LMS_YOUTUBE_LONGFORM_ONLY: 'true'
           REQUIRE_YOUTUBE_MINIATURE: '1'
           LMS_LONGFORM_PUBLISH_NOW: ${{ steps.policy.outputs.immediate }}
+          FORCE_PUBLISH: ${{ steps.policy.outputs.immediate == 'true' && '1' || '0' }}
         run: |
           EXTRA=""
           if [ -n "${{ github.event.inputs.scenario_id }}" ]; then

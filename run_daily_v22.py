@@ -456,7 +456,8 @@ def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, pr
     if not release_gate_allows(dry_run=dry_run):
         print("[V100] Forgotten Cities Archives held cleanly until the approved scheduled day.", flush=True)
         return None, None
-    if not dry_run and os.environ.get("FORCE_PUBLISH", "0") != "1":
+    _force_pub = os.environ.get("FORCE_PUBLISH", "0") == "1" or os.environ.get("LMS_LONGFORM_PUBLISH_NOW", "").strip().lower() in {"1", "true", "yes", "on"}
+    if not dry_run and not _force_pub:
         from datetime import datetime as _dt_g, timezone as _tz_g
         _today_utc = _dt_g.now(_tz_g.utc).strftime("%Y-%m-%d")
         _lf_guard_p = os.path.join("state", "lms_longform_daily_guard.json")
