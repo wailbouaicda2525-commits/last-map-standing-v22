@@ -200,6 +200,30 @@ def _diag(msg: str) -> None:
         fh.write(msg + "\n")
 
 
+def _write_error_receipt(err_msg: str, diag_path: str = "/tmp/cron_sync_diag.log") -> None:
+    lines: list[str] = []
+    if os.path.exists(diag_path):
+        with open(diag_path, "r", encoding="utf-8") as fh:
+            lines = [ln.strip() for ln in fh.readlines()[-30:] if ln.strip()]
+    receipt_path = Path("state/cronjob_org_tiktok_sync_receipt.json")
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    receipt_path.write_text(
+        json.dumps(
+            {
+                "synced_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "provider": "cron-job.org",
+                "status": "error",
+                "error": str(err_msg)[:500],
+                "diag": lines,
+                "secrets_persisted_in_receipt": False,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> int:
     cron_key = require("CRONJOB_API_KEY")
     github_pat = require("GH_MONITOR_PAT")
@@ -266,6 +290,7 @@ def main() -> int:
         refreshed = cron_request("GET", "/jobs", headers, "cron-job.org verify list")
     except Exception as exc:
         _diag(f"FATAL: {exc}")
+        _write_error_receipt(str(exc))
         raise
     all_jobs = list(refreshed.get("jobs") or [])
     receipt_jobs = []
