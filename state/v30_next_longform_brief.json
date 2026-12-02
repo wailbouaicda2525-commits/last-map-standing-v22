@@ -1,19 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-02T07:08:10Z",
-  "source_short_id": "Ycrthg9Fn2s",
-  "source_short_title": "What Happens If Every U.S. State Seals Its Borders Forever? #Shorts",
-  "source_short_views": 1295,
-  "source_short_vpd": 380.1,
-  "consumed": true,
-  "wiki_or_topic_keyword": "U.S. State Border Seals",
-  "expanded_angle": "Explore the cascading economic, logistical, and human survival impacts when every U.S. state isolates itself, using day‑by‑day simulations of supply chain collapse, interstate migration, and emergent micro‑economies across a full year. The episode will also compare historic precedents of isolation, model the geopolitical ripple effects on neighboring countries, and reveal which state’s resources and geography give it the best chance to thrive alone.",
-  "cold_open_12s_script": "Imagine a United States where every state slams its doors shut—highways dead, ports silent, skies empty. In the next 15 minutes we’ll watch the nation implode, one state at a time, and discover who could survive the ultimate lockdown.",
+  "updated_utc": "2026-12-02T21:26:12Z",
+  "source_short_id": "Ea0BYMkyC-s",
+  "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
+  "source_short_views": 1216,
+  "source_short_vpd": 226.1,
+  "consumed": false,
+  "wiki_or_topic_keyword": "U.S. power grid collapse",
+  "expanded_angle": "Explore the cascading effects of a total U.S. power outage, analyzing which state’s geography, resources, and infrastructure would enable it to outlast the rest, and why the others would crumble within weeks. The documentary blends climate data, supply chain models, and human resilience stories to reveal the hidden strengths and fatal flaws of each state in a post‑electric world.",
+  "cold_open_12s_script": "Imagine the lights flicker off across America in an instant—no phones, no hospitals, no heat. In the chaos, only one state will rise from the darkness while the rest fall silent. This is the ultimate survival showdown.",
   "titles_abc": [
-    "When America Locks Its Doors: State‑by‑State Survival",
-    "U.S. States Isolated Forever – The Year‑Long Collapse",
-    "Borderless No More: America’s 365‑Day Shutdown"
+    "One State to Survive: America’s Power‑Outage Battle",
+    "When the Grid Fails: Which State Would Win?",
+    "The Last Light: America’s Post‑Electric Survival Test"
   ],
-  "bridge_comment_for_short": "Loved the short? Dive into the full 15‑minute simulation of every state sealing its borders and see which one survives the year → {LONG_URL}",
-  "linked_long_video_id": "fJbe-hhCBdM"
+  "bridge_comment_for_short": "Curious which state would outlive a total U.S. blackout? Dive into the full simulation and find out why—watch the full episode here: {LONG_URL}"
 }
