@@ -179,5 +179,30 @@
     "debate_comment_posted": false,
     "swap_history": [],
     "pending_debate_comment": "If a permanent polar vortex hit the U.S., should the government enforce mass evacuations or let states fend for themselves? Share your thoughts on the best response."
+  },
+  "7MGfsWyQaPw": {
+    "brand": "last_map_standing",
+    "published_utc": "2026-12-02T20:44:46Z",
+    "scheduled_publish_at": "",
+    "original_title": "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
+    "titles": [
+      "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
+      "Why Did Hashima Vanish Overnight?",
+      "The 90‑Day Exodus of the Ghost City"
+    ],
+    "thumbs": {
+      "A": "state/v30_ab/7MGfsWyQaPw/thumb_A.jpg",
+      "B": "state/v30_ab/7MGfsWyQaPw/thumb_B_v31.jpg",
+      "C": "state/v30_ab/7MGfsWyQaPw/thumb_C_v31.jpg"
+    },
+    "locked_v40": false,
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "variant_started_utc": "2026-12-02T20:44:46Z",
+    "variant_start_views": 0,
+    "ab_results": {},
+    "active_variant": 0,
+    "debate_comment_posted": true,
+    "swap_history": []
   }
 }
