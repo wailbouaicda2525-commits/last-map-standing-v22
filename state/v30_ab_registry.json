@@ -13,7 +13,7 @@
       "B": "state/v30_ab/lJ8oih-QUFE/thumb_B_v31.jpg",
       "C": "state/v30_ab/lJ8oih-QUFE/thumb_C_v31.jpg"
     },
-    "active_variant": 2,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -38,7 +38,7 @@
     "locked_v40": false,
     "v40_thumb_sig": "v40_idea1:237926",
     "ab_version": "v31",
-    "ab_status": "TESTING",
+    "ab_status": "WINNER_LOCKED",
     "ab_results": {
       "A": {
         "title": "If Every U.S. State Lost Power Forever (Only 1 Survives)",
@@ -53,10 +53,18 @@
         "hours": 29.24,
         "vph": 6.943,
         "ended_utc": "2026-11-30T22:49:27Z"
+      },
+      "C": {
+        "title": "Total U.S. Blackout: Only 1 State Survives Day 365",
+        "views_gained": 7,
+        "hours": 32.3,
+        "vph": 0.217,
+        "ended_utc": "2026-12-02T07:08:15Z"
       }
     },
     "variant_started_utc": "2026-11-30T22:50:10Z",
-    "variant_start_views": 655
+    "variant_start_views": 655,
+    "winner_variant": "B"
   },
   "Ea0BYMkyC-s": {
     "brand": "last_map_standing",
@@ -96,12 +104,30 @@
     "locked_v40": false,
     "ab_version": "v31",
     "ab_status": "TESTING",
-    "variant_started_utc": "2026-11-30T15:13:54Z",
-    "variant_start_views": 0,
-    "ab_results": {},
-    "active_variant": 0,
+    "variant_started_utc": "2026-12-02T07:08:14Z",
+    "variant_start_views": 99,
+    "ab_results": {
+      "A": {
+        "title": "We Stopped Every Cargo Ship on Earth — Which Nation Outlasts Everyone?",
+        "views_gained": 99,
+        "hours": 39.9,
+        "vph": 2.481,
+        "ended_utc": "2026-12-02T07:08:11Z"
+      }
+    },
+    "active_variant": 1,
     "debate_comment_posted": true,
-    "swap_history": []
+    "swap_history": [
+      {
+        "ts": "2026-12-02T07:08:14Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 99,
+        "prev_vph": 2.481,
+        "new_title": "What Happens When Every Cargo Ship Stops?",
+        "new_thumb": "state/v30_ab/FaG3AWPvJrs/thumb_B_v31.jpg"
+      }
+    ]
   },
   "pW8mDAIi278": {
     "brand": "last_map_standing",
@@ -125,8 +151,7 @@
     "variant_start_views": 0,
     "ab_results": {},
     "active_variant": 0,
-    "debate_comment_posted": false,
-    "swap_history": [],
-    "pending_debate_comment": "If Europe can survive a winter without any imports, should other regions aim for total energy independence or is that just unrealistic idealism?"
+    "debate_comment_posted": true,
+    "swap_history": []
   }
 }
