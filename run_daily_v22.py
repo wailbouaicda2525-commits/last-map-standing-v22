@@ -183,14 +183,68 @@ def _tiktok_warmup_remaining(requested_count: int, dry_run: bool) -> int:
     return allowed
 
 
-def _record_tiktok_warmup_post(post_id: str, scenario_id: str) -> None:
+def _enforce_tiktok_min_gap_minutes(
+    delay_minutes: int,
+    hist_path: str | None = None,
+    now_utc: datetime.datetime | None = None,
+    min_gap_minutes: int = 245,
+    max_gap_minutes: int = 290,
+) -> int:
+    """Ensure consecutive TikTok posts stay strictly ~4-5h apart even after manual catch-ups."""
+    path = hist_path or os.path.join(BASE_DIR, "published_history.json")
+    now = now_utc or datetime.datetime.now(datetime.timezone.utc)
+    if not os.path.exists(path):
+        return max(0, int(delay_minutes))
+    try:
+        hist = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return max(0, int(delay_minutes))
+    rows = [r for r in (hist.get("tiktok_warmup") or []) if isinstance(r, dict)]
+    if not rows:
+        return max(0, int(delay_minutes))
+    last_due: datetime.datetime | None = None
+    for row in rows:
+        due_raw = str(row.get("due_at") or "").strip()
+        ts: datetime.datetime | None = None
+        if due_raw:
+            try:
+                ts = datetime.datetime.fromisoformat(due_raw.replace("Z", "+00:00"))
+            except Exception:
+                ts = None
+        if ts is None and row.get("date") and row.get("utc"):
+            try:
+                ts = datetime.datetime.fromisoformat(f"{row['date']}T{row['utc']}+00:00")
+            except Exception:
+                ts = None
+        if ts is not None and (last_due is None or ts > last_due):
+            last_due = ts
+    if last_due is None:
+        return max(0, int(delay_minutes))
+    proposed_due = now + datetime.timedelta(minutes=max(0, int(delay_minutes)))
+    floor_due = last_due + datetime.timedelta(minutes=min_gap_minutes)
+    if proposed_due >= floor_due:
+        return max(0, int(delay_minutes))
+    target_gap = random.SystemRandom().randint(min_gap_minutes, max(min_gap_minutes, max_gap_minutes))
+    pushed_due = last_due + datetime.timedelta(minutes=target_gap)
+    needed_minutes = max(int(delay_minutes), int((pushed_due - now).total_seconds() // 60) + 1)
+    print(
+        f"[TIKTOK 4-5H CADENCE GUARD] Last post due={last_due.strftime('%Y-%m-%d %H:%MZ')}; "
+        f"pushing delay {delay_minutes}m -> {needed_minutes}m (target gap {target_gap}m)",
+        flush=True,
+    )
+    return needed_minutes
+
+
+def _record_tiktok_warmup_post(post_id: str, scenario_id: str, delay_minutes: int = 0) -> None:
     """Record each accepted Buffer write so retries cannot exceed the warm-up cap."""
     hist_path = os.path.join(BASE_DIR, "published_history.json")
     hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
     now = datetime.datetime.now(datetime.timezone.utc)
+    due = now + datetime.timedelta(minutes=max(0, int(delay_minutes)))
     row = {
         "date": now.strftime("%Y-%m-%d"),
         "utc": now.strftime("%H:%M:%S"),
+        "due_at": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "post_id": str(post_id),
         "scenario_id": str(scenario_id),
         "status": "accepted_by_buffer",
@@ -696,7 +750,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
 
     mark_published({"id": char["id"], "title_short": char["title_short"], "title_long": char["title_short"]}, mode="tiktok", video_id=pub_id or f"artifact_{char['id']}")
     if pub_id:
-        _record_tiktok_warmup_post(str(pub_id), char["id"])
+        _record_tiktok_warmup_post(str(pub_id), char["id"], delay_minutes=max(0, int(delay_minutes)))
         _record_episode_miniature(miniature_sha256, char["id"], out_mp4)
         receipt = {
             "brand": "History Unsealed Archives",
@@ -774,8 +828,11 @@ def main():
         elif n_batch == 1 and dmin_raw and dmax_raw:
             dmin = max(0, int(dmin_raw))
             dmax = max(dmin, int(dmax_raw))
-            rand_delays = [random.SystemRandom().randint(dmin, dmax)]
-            schedule_label = f"HUMAN ANTI-BOT RANDOM (+{dmin}..{dmax}m)"
+            raw_delay = random.SystemRandom().randint(dmin, dmax)
+            if os.environ.get("TIKTOK_ENDLESS_RANDOM_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}:
+                raw_delay = _enforce_tiktok_min_gap_minutes(raw_delay)
+            rand_delays = [raw_delay]
+            schedule_label = f"HUMAN ANTI-BOT RANDOM (+{dmin}..{dmax}m, >=4h5m gap)"
         else:
             rand_delays = generate_random_tiktok_delays(n_batch)
             schedule_label = "VARIABLE US/EU PEAK"

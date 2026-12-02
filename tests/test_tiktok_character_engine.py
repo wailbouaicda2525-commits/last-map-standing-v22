@@ -120,7 +120,7 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         self.assertIn("run_daily_v22.py --mode short", yml)
         self.assertIn("TIKTOK_ENDLESS_RANDOM_MODE: '1'", yml)
         self.assertIn("TIKTOK_WARMUP_APPROVAL_TOKEN:", yml)
-        self.assertIn("tt_dmin, tt_dmax = 6, 56", yml)
+        self.assertIn("tt_dmin, tt_dmax = 6, 26", yml)
         self.assertIn("default: '20'", yml)
         self.assertIn("fb_slot:", yml)
         self.assertIn("group: lms-social-${{ inputs.target || 'default' }}", yml)
@@ -134,6 +134,32 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         self.assertEqual(len(tt_jobs), 5)
         self.assertEqual(len(fb_jobs), 4)
         self.assertEqual({j["inputs"].get("fb_slot") for j in fb_jobs}, {"peak-x", "peak-a", "peak-b", "peak-c"})
+
+    def test_tiktok_4_to_5h_min_gap_guard_pushes_clustered_posts(self):
+        import datetime as dt
+        from run_daily_v22 import _enforce_tiktok_min_gap_minutes
+
+        now = dt.datetime(2026, 12, 2, 10, 0, tzinfo=dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as td:
+            hp = os.path.join(td, "published_history.json")
+            with open(hp, "w", encoding="utf-8") as fh:
+                json.dump(
+                    {
+                        "tiktok_warmup": [
+                            {
+                                "date": "2026-12-02",
+                                "utc": "09:10:00",
+                                "due_at": "2026-12-02T09:15:00Z",
+                                "post_id": "abc",
+                                "scenario_id": "test",
+                            }
+                        ]
+                    },
+                    fh,
+                )
+            pushed = _enforce_tiktok_min_gap_minutes(15, hist_path=hp, now_utc=now, min_gap_minutes=245, max_gap_minutes=290)
+            self.assertGreaterEqual(pushed, 200)
+            self.assertLessEqual(pushed, 246)
 
     def test_obsolete_map_shorts_workflows_removed(self):
         removed = [
