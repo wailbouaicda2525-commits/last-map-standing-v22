@@ -42,7 +42,8 @@
     "tiktok:winston_churchill_finest_hour_1940_1945",
     "fb_reel_65s:dual_us_states_7d6704c4",
     "tiktok:hannibal_barca_alps_canna_218bce_183bce",
-    "fb_reel_65s:dual_us_states_87ad3075"
+    "fb_reel_65s:dual_us_states_87ad3075",
+    "tiktok:saladin_hattin_jerusalem_1137_1193"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -82,11 +83,12 @@
     "Fired After Disasters, Mocked for Warnings \u2014 Then Stood Alone in 1940",
     "PORTS CLOSED + $45K SALARY \u2014 Can Any U.S. State Outlast Both?",
     "He Crossed the Alps With Elephants & Trapped Rome \u2014 Yet Lost the War",
-    "Double Crisis: NO COLD CHAIN + $75K SALARY \u2014 Who Survives to Day 365?"
+    "Double Crisis: NO COLD CHAIN + $75K SALARY \u2014 Who Survives to Day 365?",
+    "How a Scholar-General Unified Fractured Rivals & Redefined Medieval War"
   ],
-  "count": 43,
-  "last_updated_utc": "2026-12-03T15:10:00.910383+00:00",
-  "last_video_id": "1833397254578367",
+  "count": 44,
+  "last_updated_utc": "2026-12-03T19:26:35.145415+00:00",
+  "last_video_id": "6b11c26abc1152233c77223b",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -263,6 +265,14 @@
       "post_id": "6b117edb0486f6e453fd1355",
       "scenario_id": "hannibal_barca_alps_canna_218bce_183bce",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-03",
+      "utc": "19:26:35",
+      "due_at": "2026-12-03T19:27:43Z",
+      "post_id": "6b11c26abc1152233c77223b",
+      "scenario_id": "saladin_hattin_jerusalem_1137_1193",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -370,6 +380,13 @@
       "cover_file": "HX_TIKTOK_65S_hannibal_barca_alps_canna_218bce_183bce.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-03T14:38:19.886507+00:00"
+    },
+    {
+      "scenario_id": "saladin_hattin_jerusalem_1137_1193",
+      "sha256": "00e38eadfa3df680859f14b3ce90c35a56367fe70c4632353a1e0741be31b83b",
+      "cover_file": "HX_TIKTOK_65S_saladin_hattin_jerusalem_1137_1193.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-03T19:26:35.147472+00:00"
     }
   ]
 }
