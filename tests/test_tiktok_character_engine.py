@@ -319,6 +319,27 @@ class VoiceAndTemplateDiversityTests(unittest.TestCase):
                 cap.release()
                 self.assertEqual((w, h), (1080, 1920))
 
+    def test_run_tiktok_character_65s_dry_run_qa_passes_end_to_end(self):
+        from run_daily_v22 import load_config, run_tiktok_character_65s
+        cfg = load_config()
+        ch = pick_next_character(force_id="winston_churchill_finest_hour_1940_1945")
+        with tempfile.TemporaryDirectory() as td:
+            sr = 44100
+            dur = 3.2
+            t = np.linspace(0, dur, int(dur * sr), dtype=np.float32)
+            pcm = (0.12 * np.sin(2 * np.pi * 220 * t) * 32767).astype(np.int16)
+            voice_wav = os.path.join(td, "v.wav")
+            with wave.open(voice_wav, "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(pcm.tobytes())
+            out_mp4, pub_id = run_tiktok_character_65s(
+                cfg, ch, td, dry_run=True, demo_fast=True, voice_audio=voice_wav
+            )
+            self.assertIsNone(pub_id)
+            self.assertTrue(os.path.isfile(out_mp4))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -831,6 +831,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
         raise RuntimeError(f"{tag} TikTok +60s QA failed: rendered duration is {actual_duration:.2f}s")
     # Verify Frame 0..0.35s opening frames carry the white-framed miniature cover
     import cv2 as _cv2_qa
+    import numpy as _np_qa
     _cap_qa = _cv2_qa.VideoCapture(out_mp4)
     _ok0, _fr0 = _cap_qa.read()
     _cap_qa.set(_cv2_qa.CAP_PROP_POS_FRAMES, 6)  # ~0.20s inside 0.50s miniature hold
@@ -838,7 +839,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     _cap_qa.release()
     if not (_ok0 and _ok6):
         raise RuntimeError(f"{tag} Miniature cover QA failed: could not read opening cover frames")
-    _diff_cover = float(np.mean(np.abs(_fr0.astype(np.float32) - _fr6.astype(np.float32))))
+    _diff_cover = float(_np_qa.mean(_np_qa.abs(_fr0.astype(_np_qa.float32) - _fr6.astype(_np_qa.float32))))
     if _diff_cover > 12.0:
         raise RuntimeError(f"{tag} Miniature cover QA failed: cover not held across 0..0.20s (diff={_diff_cover:.2f})")
     print(f"{tag} TikTok duration + Frame-0..0.50s miniature QA PASS: dur={actual_duration:.2f}s, cover_diff={_diff_cover:.2f}", flush=True)
