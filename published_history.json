@@ -34,7 +34,8 @@
     "longform:us_extreme_freeze",
     "tiktok:alexander_the_great_macedon_336bce_323bce",
     "fb_reel_65s:th_europe_111c70f",
-    "longform:hashima_island_gunkanjima_1890_1974"
+    "longform:hashima_island_gunkanjima_1890_1974",
+    "tiktok:cleopatra_vii_alexandria_51bce_30bce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -66,11 +67,12 @@
     "America Drops -25\u00b0C Overnight: Which States Survive a Year of Deep Freeze?",
     "Undefeated in Battle by Age 30 \u2014 Why His Empire Shattered in Days",
     "Temperatures Drop -20\u00b0C Forever Test \u2014 Does Your European Nation Make the Cut?",
-    "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight"
+    "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
+    "She Spoke Nine Languages and Outsmarted Rome \u2014 Until One Naval Battle"
   ],
-  "count": 35,
-  "last_updated_utc": "2026-12-02T20:44:28.138354+00:00",
-  "last_video_id": "7MGfsWyQaPw",
+  "count": 36,
+  "last_updated_utc": "2026-12-03T00:14:32.265939+00:00",
+  "last_video_id": "6b10b4678d0b5219d5f02c7a",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -187,6 +189,14 @@
       "post_id": "6b107115ab56a3562a2ed522",
       "scenario_id": "alexander_the_great_macedon_336bce_323bce",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-03",
+      "utc": "00:14:32",
+      "due_at": "2026-12-03T00:21:57Z",
+      "post_id": "6b10b4678d0b5219d5f02c7a",
+      "scenario_id": "cleopatra_vii_alexandria_51bce_30bce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -266,6 +276,13 @@
       "cover_file": "FCA_THUMB_hashima_island_gunkanjima_1890_1974.jpg",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-02T20:44:28.139798+00:00"
+    },
+    {
+      "scenario_id": "cleopatra_vii_alexandria_51bce_30bce",
+      "sha256": "79bdc0f6fa7b70aeda94444922dc3cca9c1109e4e951743302b6df812412e4eb",
+      "cover_file": "HX_TIKTOK_65S_cleopatra_vii_alexandria_51bce_30bce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-03T00:14:32.267652+00:00"
     }
   ]
 }
