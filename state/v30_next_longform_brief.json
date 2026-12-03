@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-02T21:26:12Z",
+  "updated_utc": "2026-12-03T21:27:01Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 226.1,
+  "source_short_vpd": 190.6,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore the cascading effects of a total U.S. power outage, analyzing which state’s geography, resources, and infrastructure would enable it to outlast the rest, and why the others would crumble within weeks. The documentary blends climate data, supply chain models, and human resilience stories to reveal the hidden strengths and fatal flaws of each state in a post‑electric world.",
-  "cold_open_12s_script": "Imagine the lights flicker off across America in an instant—no phones, no hospitals, no heat. In the chaos, only one state will rise from the darkness while the rest fall silent. This is the ultimate survival showdown.",
+  "expanded_angle": "Explore the cascading effects of a total nationwide blackout, analyzing which state could realistically sustain itself based on energy resources, infrastructure resilience, and socioeconomic factors, and simulate its survival over a year against the backdrop of global crises. The documentary delves into the hidden vulnerabilities of America’s energy dependence, the human stories of adaptation, and the geopolitical ripple effects on the world stage.",
+  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no grid, no power, no internet. One state will rise while the rest crumble. Which one will survive the darkness?",
   "titles_abc": [
-    "One State to Survive: America’s Power‑Outage Battle",
-    "When the Grid Fails: Which State Would Win?",
-    "The Last Light: America’s Post‑Electric Survival Test"
+    "America's Darkest Day: Which State Would Survive?",
+    "The Last State Standing After a U.S. Blackout",
+    "Power Out: America's Fight for Survival"
   ],
-  "bridge_comment_for_short": "Curious which state would outlive a total U.S. blackout? Dive into the full simulation and find out why—watch the full episode here: {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state could outlast a total U.S. blackout? Watch the full deep‑dive analysis here: {LONG_URL}"
 }

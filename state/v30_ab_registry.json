@@ -197,11 +197,29 @@
     "locked_v40": false,
     "ab_version": "v31",
     "ab_status": "TESTING",
-    "variant_started_utc": "2026-12-02T20:44:46Z",
-    "variant_start_views": 0,
-    "ab_results": {},
-    "active_variant": 0,
+    "variant_started_utc": "2026-12-03T21:27:06Z",
+    "variant_start_views": 14,
+    "ab_results": {
+      "A": {
+        "title": "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
+        "views_gained": 14,
+        "hours": 24.7,
+        "vph": 0.567,
+        "ended_utc": "2026-12-03T21:27:02Z"
+      }
+    },
+    "active_variant": 1,
     "debate_comment_posted": true,
-    "swap_history": []
+    "swap_history": [
+      {
+        "ts": "2026-12-03T21:27:06Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 14,
+        "prev_vph": 0.567,
+        "new_title": "Why Did Hashima Vanish Overnight?",
+        "new_thumb": "state/v30_ab/7MGfsWyQaPw/thumb_B_v31.jpg"
+      }
+    ]
   }
 }
