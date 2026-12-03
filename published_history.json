@@ -35,7 +35,8 @@
     "tiktok:alexander_the_great_macedon_336bce_323bce",
     "fb_reel_65s:th_europe_111c70f",
     "longform:hashima_island_gunkanjima_1890_1974",
-    "tiktok:cleopatra_vii_alexandria_51bce_30bce"
+    "tiktok:cleopatra_vii_alexandria_51bce_30bce",
+    "fb_reel_65s:laser_us_states_48"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -68,11 +69,12 @@
     "Undefeated in Battle by Age 30 \u2014 Why His Empire Shattered in Days",
     "Temperatures Drop -20\u00b0C Forever Test \u2014 Does Your European Nation Make the Cut?",
     "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
-    "She Spoke Nine Languages and Outsmarted Rome \u2014 Until One Naval Battle"
+    "She Spoke Nine Languages and Outsmarted Rome \u2014 Until One Naval Battle",
+    "Touch This 48\u00b0 Line = Erased: Watch 50 STATES Vanish"
   ],
-  "count": 36,
-  "last_updated_utc": "2026-12-03T00:14:32.265939+00:00",
-  "last_video_id": "6b10b4678d0b5219d5f02c7a",
+  "count": 37,
+  "last_updated_utc": "2026-12-03T00:46:36.724452+00:00",
+  "last_video_id": "1474001018255004",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -115,6 +117,13 @@
       "slot": "fb-5",
       "video_id": "41605592402373103",
       "scenario_id": "th_europe_111c70f"
+    },
+    {
+      "date": "2026-12-03",
+      "utc": "00:46",
+      "slot": "fb-1",
+      "video_id": "1474001018255004",
+      "scenario_id": "laser_us_states_48"
     }
   ],
   "tiktok_warmup": [
