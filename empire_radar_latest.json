@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-02T03:19:09Z",
+  "updated_utc": "2026-12-03T06:31:31Z",
   "trends": {
-    "updated_utc": "2026-12-02T03:18:58Z",
-    "headline_ar": "مايكل كاين يثير اهتمامًا عالميًا اليوم",
+    "updated_utc": "2026-12-03T06:31:16Z",
+    "headline_ar": "وورين بافيت يهيمن على البحث العالمي اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Michael Caine’s Cold War cameo: uncover the real intel behind his 1960s spy roles and a newly declassified dossier",
-          "Warren Buffett’s 2026 political maneuvers traced to covert Cold War financial operations",
-          "The UN secretary‑general showdown mirrors the hidden CIA‑KGB power games of the 1970s"
+          "How a secret 1970s CIA money‑laundering scheme paved the way for Warren Buffett’s empire.",
+          "Declassified files reveal Michael Caine’s wartime espionage role and its link to today’s Hollywood intrigue.",
+          "The hidden Cold War rivalry behind China’s red‑carpet welcome to Kim Jong Un and its covert economic payoff."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana Part 1’s hidden clues to a lost ancient empire that pre‑dated known Indian dynasties",
-          "The mysterious death of Michael Caine’s brother Stanley reveals a forgotten WWII espionage network",
-          "Shakira’s family name ‘Baksh’ uncovers a medieval trade route linking Spain and the Indian subcontinent"
+          "Ramayana’s lost kingdom compared to modern corporate dynasties like the Buffett family.",
+          "The forgotten origins of the Caine surname traced back to ancient Mesopotamian traders.",
+          "How the mythic battle of the Mahabharata mirrors today’s Ukraine‑Russia conflict."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "Estonia’s concrete wall on the Russian border: a what‑if scenario if the fence became a permanent EU frontier",
-          "Israel’s war‑crime accusations reshape the West Bank map: could a new demilitarized zone emerge?",
-          "The 2026 Spanish election fallout: a speculative map of a fragmented Spain under far‑right coalitions"
+          "What if the U.S. had never split the Korean peninsula? A map‑flip scenario after China’s red‑carpet diplomacy.",
+          "Imagining a world where Botswana’s water crisis reshapes African borders.",
+          "A ‘what‑if’ map: If the EU banned all U.S. social‑media platforms, how would Europe’s political landscape redraw itself?"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "A 3D cartoon where a rogue hippo in South Africa becomes the world’s first AI‑controlled tourist‑killer",
-          "Supermoon‑powered aliens crash‑landing during a meteor shower, forcing the world’s governments into a cartoonish space race",
-          "A satirical space‑cargo mission gone wrong when the Cygnus XL delivers a mysterious ‘alien meme’ to the ISS"
+          "3‑D cartoon of a meteor crashing into Oregon, prompting a panic‑selling AI bot that trades crypto on a super‑moon.",
+          "Satirical episode where Warren Buffett’s avatar becomes a meme‑coin guru while the world chases a fake ‘Billion‑Dollar’ asteroid.",
+          "A goofy AI‑run newsroom covering the China‑North Korea red‑carpet gala, accidentally sending a hologram of Kim Jong Un to a kindergarten."
         ]
       },
-      "top_global_headline_ar": "مايكل كاين يثير اهتمامًا عالميًا اليوم"
+      "top_global_headline_ar": "وورين بافيت يهيمن على البحث العالمي اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-02T03:19:02Z",
-    "total_outliers": 10,
+    "updated_utc": "2026-12-03T06:31:22Z",
+    "total_outliers": 7,
     "top_outliers": [
-      {
-        "channel": "Johnny Harris",
-        "video_id": "20CgG5pUv9Q",
-        "title": "Why Egypt Guards This River With an Army",
-        "views": 3017817,
-        "median": 76084,
-        "multiplier": 39.66
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "JnP0pahxRt8",
-        "title": "Karma Just Hit HP Printers. Hard.",
-        "views": 1391674,
-        "median": 230283,
-        "multiplier": 6.04
-      },
       {
         "channel": "Nutshell Animations",
         "video_id": "yJ2hgJHv_hA",
         "title": "Hello Mom ❤️ (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6481155,
-        "median": 1115383,
-        "multiplier": 5.81
+        "views": 7187367,
+        "median": 1202538,
+        "multiplier": 5.98
       },
       {
         "channel": "The Infographics Show",
         "video_id": "IaXKgPdoZwQ",
         "title": "People are reporting Ozempic babies now...",
-        "views": 858072,
-        "median": 230283,
-        "multiplier": 3.73
+        "views": 884692,
+        "median": 209969,
+        "multiplier": 4.21
       },
       {
         "channel": "The Infographics Show",
-        "video_id": "IgWZXOQV7Ys",
-        "title": "Cosmologists are rethinking the Big Bang now...",
-        "views": 860100,
-        "median": 230283,
-        "multiplier": 3.73
+        "video_id": "mYfm059EHHU",
+        "title": "Boeing and Airbus Are Facing a Windowless Challenger",
+        "views": 873705,
+        "median": 209969,
+        "multiplier": 4.16
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "mdRzyiweZY0",
+        "title": "Did You Know… 😂 (Animation Meme) Anim: RedFlowerCrown #shorts",
+        "views": 4127480,
+        "median": 1202538,
+        "multiplier": 3.43
+      },
+      {
+        "channel": "The Land Of Boggs",
+        "video_id": "vKKifNxhLVA",
+        "title": "Splitting The Tab",
+        "views": 3105066,
+        "median": 1201756,
+        "multiplier": 2.58
       }
     ]
   }
