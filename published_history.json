@@ -39,7 +39,8 @@
     "fb_reel_65s:laser_us_states_48",
     "tiktok:otto_von_bismarck_blood_iron_1862_1890",
     "fb_reel_65s:dual_us_states_ab1c9ac5",
-    "tiktok:winston_churchill_finest_hour_1940_1945"
+    "tiktok:winston_churchill_finest_hour_1940_1945",
+    "fb_reel_65s:dual_us_states_7d6704c4"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -76,11 +77,12 @@
     "Touch This 48\u00b0 Line = Erased: Watch 50 STATES Vanish",
     "He Engineered Three Wars to Unite Germany \u2014 And Predicted World War I",
     "NO DIGITAL PAY + $35K SALARY Hit Together \u2014 Which U.S. State Holds Out?",
-    "Fired After Disasters, Mocked for Warnings \u2014 Then Stood Alone in 1940"
+    "Fired After Disasters, Mocked for Warnings \u2014 Then Stood Alone in 1940",
+    "PORTS CLOSED + $45K SALARY \u2014 Can Any U.S. State Outlast Both?"
   ],
-  "count": 40,
-  "last_updated_utc": "2026-12-03T10:06:26.277422+00:00",
-  "last_video_id": "6b113f21c5c8f57f7ed626b5",
+  "count": 41,
+  "last_updated_utc": "2026-12-03T10:18:13.943263+00:00",
+  "last_video_id": "1786511255770489",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -137,6 +139,13 @@
       "slot": "fb-2",
       "video_id": "1442170534735937",
       "scenario_id": "dual_us_states_ab1c9ac5"
+    },
+    {
+      "date": "2026-12-03",
+      "utc": "10:18",
+      "slot": "fb-3",
+      "video_id": "1786511255770489",
+      "scenario_id": "dual_us_states_7d6704c4"
     }
   ],
   "tiktok_warmup": [
