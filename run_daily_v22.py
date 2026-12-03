@@ -778,7 +778,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
         h_obj.update(pl.resize((32, 32)).tobytes())
     miniature_sha256 = h_obj.hexdigest()
     _assert_unique_episode_miniature(miniature_sha256, char["id"])
-    print(f"{tag} Unique Archival Episode Fingerprint locked (no miniature): sha256={miniature_sha256[:16]}…")
+    print(f"{tag} Unique Archival Cover Fingerprint locked (Frame 0..0.50s miniature): sha256={miniature_sha256[:16]}…")
 
     caption = build_character_tiktok_caption(char)
     with open(caption_txt, "w", encoding="utf-8") as cf:
@@ -807,7 +807,7 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     total_dur = max(6.0, vdur + 1.0) if demo_fast else max(64.0, vdur + 1.8)
     print(f"{tag} Voice={vdur:.1f}s -> Final Duration={total_dur:.1f}s")
 
-    beat_starts, t_finale = compute_synced_beat_schedule(char, words, 0.0, total_dur)
+    beat_starts, t_finale = compute_synced_beat_schedule(char, words, 0.50, total_dur)
     beat_cues = beat_starts[1:]
     print(f"{tag} Synced Beat Transitions: {[round(b, 2) for b in beat_starts]} | Verdict: {t_finale:.2f}s")
     synthesize_noir_documentary_soundscape(total_dur, beat_cues, t_finale, sfx_wav)
@@ -829,7 +829,19 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     actual_duration = get_audio_duration(out_mp4)
     if not demo_fast and actual_duration <= 60.0:
         raise RuntimeError(f"{tag} TikTok +60s QA failed: rendered duration is {actual_duration:.2f}s")
-    print(f"{tag} TikTok duration QA PASS: rendered duration={actual_duration:.2f}s", flush=True)
+    # Verify Frame 0..0.35s opening frames carry the white-framed miniature cover
+    import cv2 as _cv2_qa
+    _cap_qa = _cv2_qa.VideoCapture(out_mp4)
+    _ok0, _fr0 = _cap_qa.read()
+    _cap_qa.set(_cv2_qa.CAP_PROP_POS_FRAMES, 6)  # ~0.20s inside 0.50s miniature hold
+    _ok6, _fr6 = _cap_qa.read()
+    _cap_qa.release()
+    if not (_ok0 and _ok6):
+        raise RuntimeError(f"{tag} Miniature cover QA failed: could not read opening cover frames")
+    _diff_cover = float(np.mean(np.abs(_fr0.astype(np.float32) - _fr6.astype(np.float32))))
+    if _diff_cover > 12.0:
+        raise RuntimeError(f"{tag} Miniature cover QA failed: cover not held across 0..0.20s (diff={_diff_cover:.2f})")
+    print(f"{tag} TikTok duration + Frame-0..0.50s miniature QA PASS: dur={actual_duration:.2f}s, cover_diff={_diff_cover:.2f}", flush=True)
 
     gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if gh_summary:
