@@ -470,6 +470,34 @@ def fetch_character_archive_plates(
 
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
+
+    # Fetch dedicated Cover / Verdict archival portrait FIRST (before 30+ plates consume seen_urls)
+    portrait_img = None
+    portrait_cache = os.path.join(cache_dir, "cover_portrait.jpg") if cache_dir else None
+    if portrait_cache and os.path.exists(portrait_cache):
+        try:
+            portrait_img = Image.open(portrait_cache).convert("RGB")
+            real_count += 1
+        except Exception:
+            portrait_img = None
+    if portrait_img is None and include_portrait and (char.get("portrait_query") or wiki_title):
+        p_queries = [
+            str(char.get("portrait_query") or ""),
+            f"{name} portrait",
+            f"{name} bust statue painting",
+        ]
+        portrait_img = _download_clean_archival_image(
+            p_queries,
+            seen_urls=seen_urls,
+            accent_rgb=accent,
+            wikipedia_title=wiki_title,
+        )
+        if portrait_img is not None:
+            real_count += 1
+            if portrait_cache:
+                portrait_img.save(portrait_cache, "JPEG", quality=92)
+
+    if cache_dir:
         for idx in range(target_count + 5):
             cf = os.path.join(cache_dir, f"plate_{idx}.jpg")
             if os.path.exists(cf):
@@ -533,32 +561,6 @@ def fetch_character_archive_plates(
         idx = len(plates)
         fb = plates[idx % len(plates)] if plates else _procedural_swiss_noir_plate(char, idx, w=1080, h=1440)
         plates.append(fb)
-
-    # Fetch dedicated Cover / Verdict archival portrait when requested (falls back to plates[0])
-    portrait_img = None
-    portrait_cache = os.path.join(cache_dir, "cover_portrait.jpg") if cache_dir else None
-    if portrait_cache and os.path.exists(portrait_cache):
-        try:
-            portrait_img = Image.open(portrait_cache).convert("RGB")
-            real_count += 1
-        except Exception:
-            portrait_img = None
-    if portrait_img is None and (char.get("portrait_query") or wiki_title):
-        p_queries = [
-            str(char.get("portrait_query") or ""),
-            f"{name} portrait",
-            f"{name} bust statue painting",
-        ]
-        portrait_img = _download_clean_archival_image(
-            p_queries,
-            seen_urls=seen_urls,
-            accent_rgb=accent,
-            wikipedia_title=wiki_title,
-        )
-        if portrait_img is not None:
-            real_count += 1
-            if portrait_cache:
-                portrait_img.save(portrait_cache, "JPEG", quality=92)
 
     _LAST_FETCH_STATS["real_count"] = real_count
     _LAST_FETCH_STATS["total_count"] = len(plates) + (1 if include_portrait else 0)
@@ -1129,7 +1131,8 @@ def render_character_9x16(
         cv2.COLOR_RGB2BGR,
     )
 
-    t_hook_end = 0.0
+    cover_frames = max(1, int(round(0.50 * fps)))
+    t_hook_end = cover_frames / float(fps)
     beat_starts, t_verdict_start = compute_synced_beat_schedule(char, words, t_hook_end, total_dur)
     beat_ends = beat_starts[1:] + [t_verdict_start]
     story_span = max(1.0, t_verdict_start - t_hook_end)
@@ -1143,6 +1146,7 @@ def render_character_9x16(
         "-i", mixed_audio_path,
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1",
+        "-g", str(max(12, int(fps))), "-keyint_min", str(max(12, int(fps))),
         "-preset", "veryfast", "-crf", "23", "-maxrate", "5500k", "-bufsize", "11000k", "-pix_fmt", "yuv420p",
         "-c:a", "copy", "-map_metadata", "-1", "-fflags", "+bitexact",
         "-shortest", "-movflags", "+faststart", out_mp4,
@@ -1159,8 +1163,9 @@ def render_character_9x16(
 
     try:
         for fidx in range(total_frames):
-            # Single Frame 0 (0.033s) minimalist TikTok Grid Cover for Buffer thumbnailOffset=0
-            if fidx == 0:
+            # Hold clean minimalist TikTok Grid Cover for first 0.50s (15 frames @ 30fps)
+            # so Buffer thumbnailOffset=0 AND TikTok auto-cover/ingest sampling ALWAYS capture the cover!
+            if fidx < cover_frames:
                 proc.stdin.write(frame0_cover_bgr.tobytes())
                 continue
 

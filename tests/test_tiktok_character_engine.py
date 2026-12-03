@@ -105,8 +105,16 @@ class CharacterRendererTests(unittest.TestCase):
             cap = cv2.VideoCapture(out_mp4)
             w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
             h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+            ok0, fr0 = cap.read()
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 5)  # 0.33s @ 15fps — still inside 0.50s cover hold
+            ok5, fr5 = cap.read()
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 10)  # 0.67s @ 15fps — inside Beat 0
+            ok10, fr10 = cap.read()
             cap.release()
             self.assertEqual((w, h), (1080, 1920))
+            self.assertTrue(ok0 and ok5 and ok10)
+            self.assertLess(float(np.mean(np.abs(fr0.astype(np.float32) - fr5.astype(np.float32)))), 12.0)
+            self.assertGreater(float(np.mean(np.abs(fr0.astype(np.float32) - fr10.astype(np.float32)))), 12.0)
             self.assertGreaterEqual(get_audio_duration(out_mp4), 3.0)
 
 
