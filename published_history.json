@@ -40,7 +40,8 @@
     "tiktok:otto_von_bismarck_blood_iron_1862_1890",
     "fb_reel_65s:dual_us_states_ab1c9ac5",
     "tiktok:winston_churchill_finest_hour_1940_1945",
-    "fb_reel_65s:dual_us_states_7d6704c4"
+    "fb_reel_65s:dual_us_states_7d6704c4",
+    "tiktok:hannibal_barca_alps_canna_218bce_183bce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -78,11 +79,12 @@
     "He Engineered Three Wars to Unite Germany \u2014 And Predicted World War I",
     "NO DIGITAL PAY + $35K SALARY Hit Together \u2014 Which U.S. State Holds Out?",
     "Fired After Disasters, Mocked for Warnings \u2014 Then Stood Alone in 1940",
-    "PORTS CLOSED + $45K SALARY \u2014 Can Any U.S. State Outlast Both?"
+    "PORTS CLOSED + $45K SALARY \u2014 Can Any U.S. State Outlast Both?",
+    "He Crossed the Alps With Elephants & Trapped Rome \u2014 Yet Lost the War"
   ],
-  "count": 41,
-  "last_updated_utc": "2026-12-03T10:18:13.943263+00:00",
-  "last_video_id": "1786511255770489",
+  "count": 42,
+  "last_updated_utc": "2026-12-03T14:38:19.884279+00:00",
+  "last_video_id": "6b117edb0486f6e453fd1355",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -244,6 +246,14 @@
       "post_id": "6b113f21c5c8f57f7ed626b5",
       "scenario_id": "winston_churchill_finest_hour_1940_1945",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-03",
+      "utc": "14:38:19",
+      "due_at": "2026-12-03T14:41:59Z",
+      "post_id": "6b117edb0486f6e453fd1355",
+      "scenario_id": "hannibal_barca_alps_canna_218bce_183bce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -344,6 +354,13 @@
       "cover_file": "HX_TIKTOK_65S_winston_churchill_finest_hour_1940_1945.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-03T10:06:26.282558+00:00"
+    },
+    {
+      "scenario_id": "hannibal_barca_alps_canna_218bce_183bce",
+      "sha256": "a6ef4e13299731bdb438e795283366d4815f0de2758e09c36c125f3e62f06fd0",
+      "cover_file": "HX_TIKTOK_65S_hannibal_barca_alps_canna_218bce_183bce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-03T14:38:19.886507+00:00"
     }
   ]
 }
