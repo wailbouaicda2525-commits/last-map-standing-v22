@@ -829,15 +829,16 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
     actual_duration = get_audio_duration(out_mp4)
     if not demo_fast and actual_duration <= 60.0:
         raise RuntimeError(f"{tag} TikTok +60s QA failed: rendered duration is {actual_duration:.2f}s")
-    # Verify Frame 0..0.35s opening frames carry the white-framed miniature cover
+    # Verify Frame 0..0.20s opening frames carry the white-framed miniature cover (sequential read, zero seek ambiguity)
     import cv2 as _cv2_qa
     import numpy as _np_qa
     _cap_qa = _cv2_qa.VideoCapture(out_mp4)
     _ok0, _fr0 = _cap_qa.read()
-    _cap_qa.set(_cv2_qa.CAP_PROP_POS_FRAMES, 6)  # ~0.20s inside 0.50s miniature hold
-    _ok6, _fr6 = _cap_qa.read()
+    _ok6, _fr6 = False, None
+    for _ in range(6):
+        _ok6, _fr6 = _cap_qa.read()
     _cap_qa.release()
-    if not (_ok0 and _ok6):
+    if not (_ok0 and _ok6 and _fr0 is not None and _fr6 is not None):
         raise RuntimeError(f"{tag} Miniature cover QA failed: could not read opening cover frames")
     _diff_cover = float(_np_qa.mean(_np_qa.abs(_fr0.astype(_np_qa.float32) - _fr6.astype(_np_qa.float32))))
     if _diff_cover > 12.0:

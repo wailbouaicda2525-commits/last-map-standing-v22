@@ -48,19 +48,32 @@ def _buffer_gql(query, variables=None):
     payload = {"query": query}
     if variables:
         payload["variables"] = variables
-    resp = requests.post(
-        BUFFER_GRAPHQL_URL,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        json=payload,
-        timeout=60,
-    )
-    data = resp.json() if resp.content else {}
-    if not resp.ok or data.get("errors"):
-        raise RuntimeError(f"Buffer GraphQL error ({resp.status_code}): {data}")
-    return data.get("data") or {}
+    last_err = None
+    for attempt in range(1, 4):
+        try:
+            resp = requests.post(
+                BUFFER_GRAPHQL_URL,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+            data = resp.json() if resp.content else {}
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(3 * attempt)
+                continue
+            if not resp.ok or data.get("errors"):
+                raise RuntimeError(f"Buffer GraphQL error ({resp.status_code}): {data}")
+            return data.get("data") or {}
+        except requests.RequestException as exc:
+            last_err = exc
+            if attempt < 3:
+                time.sleep(3 * attempt)
+                continue
+            raise RuntimeError(f"Buffer GraphQL network error: {exc}") from exc
+    raise RuntimeError(f"Buffer GraphQL failed after retries: {last_err}")
 
 
 def get_buffer_tiktok_channel_id():
