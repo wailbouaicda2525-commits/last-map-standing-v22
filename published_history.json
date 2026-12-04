@@ -51,7 +51,8 @@
     "fb_reel_65s:mx_us_states_1825_c2c314e",
     "tiktok:mansa_musa_mali_hajj_1312_1337",
     "fb_reel_65s:mx_us_states_365_c9a9cf1",
-    "tiktok:suleiman_magnificent_ottoman_1520_1566"
+    "tiktok:suleiman_magnificent_ottoman_1520_1566",
+    "tiktok:elizabeth_i_armada_1558_1603"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -100,11 +101,12 @@
     "Can Your U.S. State Outlast 1825 Days Without Sea Levels Rise +50 Meters?",
     "The West African Emperor Who Crashed Egypt's Gold Economy in a Single Caravan",
     "Bridges & Interstate Tunnels Vanishes Overnight \u2014 Watch Every U.S. State Collapse",
-    "The Ottoman Lawgiver Who Redrew Europe's Map \u2014 and Executed His Own Heir"
+    "The Ottoman Lawgiver Who Redrew Europe's Map \u2014 and Executed His Own Heir",
+    "Imprisoned in the Tower at Twenty \u2014 Then Outlasted Europe's Superpower"
   ],
-  "count": 52,
-  "last_updated_utc": "2026-12-04T13:18:56.050536+00:00",
-  "last_video_id": "6b12bdbf52f78f3bb221f7fe",
+  "count": 53,
+  "last_updated_utc": "2026-12-04T17:34:34.226642+00:00",
+  "last_video_id": "6b12f9a9806128bcd4416e02",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -349,6 +351,14 @@
       "post_id": "6b12bdbf52f78f3bb221f7fe",
       "scenario_id": "suleiman_magnificent_ottoman_1520_1566",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-04",
+      "utc": "17:34:34",
+      "due_at": "2026-12-04T18:17:16Z",
+      "post_id": "6b12f9a9806128bcd4416e02",
+      "scenario_id": "elizabeth_i_armada_1558_1603",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -491,6 +501,13 @@
       "cover_file": "HX_TIKTOK_65S_suleiman_magnificent_ottoman_1520_1566.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-04T13:18:56.053717+00:00"
+    },
+    {
+      "scenario_id": "elizabeth_i_armada_1558_1603",
+      "sha256": "a01db2783343539e3259375725bd7da1ca4ab0c153acca36adce849081186d4b",
+      "cover_file": "HX_TIKTOK_65S_elizabeth_i_armada_1558_1603.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-04T17:34:34.229430+00:00"
     }
   ]
 }
