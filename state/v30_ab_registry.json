@@ -197,8 +197,8 @@
     "locked_v40": false,
     "ab_version": "v31",
     "ab_status": "TESTING",
-    "variant_started_utc": "2026-12-03T21:27:06Z",
-    "variant_start_views": 14,
+    "variant_started_utc": "2026-12-04T21:26:12Z",
+    "variant_start_views": 79,
     "ab_results": {
       "A": {
         "title": "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
@@ -206,9 +206,16 @@
         "hours": 24.7,
         "vph": 0.567,
         "ended_utc": "2026-12-03T21:27:02Z"
+      },
+      "B": {
+        "title": "Why Did Hashima Vanish Overnight?",
+        "views_gained": 65,
+        "hours": 23.98,
+        "vph": 2.71,
+        "ended_utc": "2026-12-04T21:26:09Z"
       }
     },
-    "active_variant": 1,
+    "active_variant": 2,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -219,6 +226,15 @@
         "prev_vph": 0.567,
         "new_title": "Why Did Hashima Vanish Overnight?",
         "new_thumb": "state/v30_ab/7MGfsWyQaPw/thumb_B_v31.jpg"
+      },
+      {
+        "ts": "2026-12-04T21:26:12Z",
+        "from": "B",
+        "to": "C",
+        "views_at_swap": 79,
+        "prev_vph": 2.71,
+        "new_title": "The 90‑Day Exodus of the Ghost City",
+        "new_thumb": "state/v30_ab/7MGfsWyQaPw/thumb_C_v31.jpg"
       }
     ]
   }
