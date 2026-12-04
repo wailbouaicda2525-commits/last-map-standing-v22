@@ -19,97 +19,80 @@ GITHUB_API = "https://api.github.com"
 OWNER = "wailbouaicda2525-commits"
 
 JOBS = [
+    # TikTok — History Unsealed Archives: 3x/day US Prime (Morning / Lunch / Dinner EST)
     {
-        "title": "Arena • History Unsealed Archives TikTok (00:11 UTC)",
+        "title": "Arena • History Unsealed Archives TikTok (13:15 UTC • US Morning)",
         "legacy_titles": [
+            "Arena • History Unsealed Archives TikTok (09:47 UTC)",
+            "Arena • History Unsealed Archives TikTok (09:29 UTC)",
+        ],
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 13,
+        "minute": 15,
+        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
+    },
+    {
+        "title": "Arena • History Unsealed Archives TikTok (17:30 UTC • US Lunch)",
+        "legacy_titles": [
+            "Arena • History Unsealed Archives TikTok (14:35 UTC)",
+            "Arena • History Unsealed Archives TikTok (14:11 UTC)",
+        ],
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 17,
+        "minute": 30,
+        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
+    },
+    {
+        "title": "Arena • History Unsealed Archives TikTok (00:15 UTC • US Dinner)",
+        "legacy_titles": [
+            "Arena • History Unsealed Archives TikTok (00:11 UTC)",
             "Arena • History Unsealed Archives TikTok (00:17 UTC)",
             "Arena • LMS TikTok Daily GitHub Trigger",
         ],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
         "hour": 0,
-        "minute": 11,
+        "minute": 15,
         "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
     },
+    # Facebook Reels — Last Map Standing: 3x/day US Prime (Morning / Lunch / Dinner EST)
     {
-        "title": "Arena • History Unsealed Archives TikTok (04:59 UTC)",
-        "legacy_titles": ["Arena • History Unsealed Archives TikTok (04:43 UTC)"],
+        "title": "Arena • LMS Facebook Reels (13:37 UTC • US Morning)",
+        "legacy_titles": [
+            "Arena • LMS Facebook Reels (10:13 UTC)",
+            "Arena • LMS Facebook Reels (13:05 UTC • peak-a)",
+        ],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
-        "hour": 4,
-        "minute": 59,
-        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
-    },
-    {
-        "title": "Arena • History Unsealed Archives TikTok (09:47 UTC)",
-        "legacy_titles": ["Arena • History Unsealed Archives TikTok (09:29 UTC)"],
-        "repo": "last-map-standing-v22",
-        "workflow": "social_autopilot.yml",
-        "hour": 9,
-        "minute": 47,
-        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
-    },
-    {
-        "title": "Arena • History Unsealed Archives TikTok (14:35 UTC)",
-        "legacy_titles": ["Arena • History Unsealed Archives TikTok (14:11 UTC)"],
-        "repo": "last-map-standing-v22",
-        "workflow": "social_autopilot.yml",
-        "hour": 14,
-        "minute": 35,
-        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
-    },
-    {
-        "title": "Arena • History Unsealed Archives TikTok (19:23 UTC)",
-        "legacy_titles": ["Arena • History Unsealed Archives TikTok (18:53 UTC)"],
-        "repo": "last-map-standing-v22",
-        "workflow": "social_autopilot.yml",
-        "hour": 19,
-        "minute": 23,
-        "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
-    },
-    {
-        "title": "Arena • LMS Facebook Reels (00:37 UTC)",
-        "legacy_titles": ["Arena • LMS Facebook Reels (09:29 UTC • peak-x)"],
-        "repo": "last-map-standing-v22",
-        "workflow": "social_autopilot.yml",
-        "hour": 0,
+        "hour": 13,
         "minute": 37,
         "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-1"},
     },
     {
-        "title": "Arena • LMS Facebook Reels (05:25 UTC)",
-        "legacy_titles": ["Arena • LMS Facebook Reels (13:05 UTC • peak-a)"],
+        "title": "Arena • LMS Facebook Reels (17:52 UTC • US Lunch)",
+        "legacy_titles": [
+            "Arena • LMS Facebook Reels (15:01 UTC)",
+            "Arena • LMS Facebook Reels (18:05 UTC • peak-b)",
+        ],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
-        "hour": 5,
-        "minute": 25,
+        "hour": 17,
+        "minute": 52,
         "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-2"},
     },
     {
-        "title": "Arena • LMS Facebook Reels (10:13 UTC)",
-        "legacy_titles": ["Arena • LMS Facebook Reels (18:05 UTC • peak-b)"],
+        "title": "Arena • LMS Facebook Reels (00:37 UTC • US Dinner)",
+        "legacy_titles": [
+            "Arena • LMS Facebook Reels (00:37 UTC)",
+            "Arena • LMS Facebook Reels (09:29 UTC • peak-x)",
+        ],
         "repo": "last-map-standing-v22",
         "workflow": "social_autopilot.yml",
-        "hour": 10,
-        "minute": 13,
+        "hour": 0,
+        "minute": 37,
         "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-3"},
-    },
-    {
-        "title": "Arena • LMS Facebook Reels (15:01 UTC)",
-        "legacy_titles": ["Arena • LMS Facebook Reels (22:05 UTC • peak-c)"],
-        "repo": "last-map-standing-v22",
-        "workflow": "social_autopilot.yml",
-        "hour": 15,
-        "minute": 1,
-        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-4"},
-    },
-    {
-        "title": "Arena • LMS Facebook Reels (19:49 UTC)",
-        "repo": "last-map-standing-v22",
-        "workflow": "social_autopilot.yml",
-        "hour": 19,
-        "minute": 49,
-        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-5"},
     },
     {
         "title": "Arena • EMPIRE V30 Daily Radar (06:30 UTC)",
@@ -334,6 +317,22 @@ def main() -> int:
                 actions_by_title[spec["title"]] = "created"
                 _diag(f"Created jobId={created.get('jobId')} title={spec['title']}")
             time.sleep(1.3)
+
+        # Retire any leftover social_autopilot.yml jobs no longer in active JOBS (e.g. old 5x/day slots)
+        active_titles = {spec["title"] for spec in jobs_to_sync}
+        social_dispatch_url = f"{GITHUB_API}/repos/{OWNER}/last-map-standing-v22/actions/workflows/social_autopilot.yml/dispatches"
+        for job in current:
+            j_url = str(job.get("url") or "").rstrip("/")
+            j_title = str(job.get("title") or "").strip()
+            matched_legacy = any(j_title in set(s.get("legacy_titles", [])) for s in jobs_to_sync)
+            if j_url == social_dispatch_url and j_title not in active_titles and not matched_legacy:
+                obsolete_id = int(job["jobId"])
+                try:
+                    time.sleep(1.0)
+                    cron_request("DELETE", f"/jobs/{obsolete_id}", headers, f"delete retired slot {obsolete_id}")
+                    _diag(f"Deleted retired social_autopilot slot jobId={obsolete_id} title={j_title}")
+                except Exception as exc:
+                    _diag(f"Warn deleting retired jobId={obsolete_id}: {exc}")
 
         refreshed = cron_request("GET", "/jobs", headers, "cron-job.org verify list")
     except Exception as exc:

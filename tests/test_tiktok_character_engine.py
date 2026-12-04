@@ -140,9 +140,11 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         lms_jobs = [j for j in sc.JOBS if j["repo"] == "last-map-standing-v22"]
         tt_jobs = [j for j in lms_jobs if j["inputs"].get("target") == "tiktok_only"]
         fb_jobs = [j for j in lms_jobs if j["inputs"].get("target") == "facebook_only"]
-        self.assertEqual(len(tt_jobs), 5)
-        self.assertEqual(len(fb_jobs), 5)
-        self.assertEqual({j["inputs"].get("fb_slot") for j in fb_jobs}, {"fb-1", "fb-2", "fb-3", "fb-4", "fb-5"})
+        self.assertEqual(len(tt_jobs), 3)
+        self.assertEqual(len(fb_jobs), 3)
+        self.assertEqual({(j["hour"], j["minute"]) for j in tt_jobs}, {(13, 15), (17, 30), (0, 15)})
+        self.assertEqual({(j["hour"], j["minute"]) for j in fb_jobs}, {(13, 37), (17, 52), (0, 37)})
+        self.assertEqual({j["inputs"].get("fb_slot") for j in fb_jobs}, {"fb-1", "fb-2", "fb-3"})
 
     def test_no_github_actions_workflow_uses_schedule_triggers(self):
         import glob
