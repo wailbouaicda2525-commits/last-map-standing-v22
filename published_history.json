@@ -44,7 +44,8 @@
     "tiktok:hannibal_barca_alps_canna_218bce_183bce",
     "fb_reel_65s:dual_us_states_87ad3075",
     "tiktok:saladin_hattin_jerusalem_1137_1193",
-    "fb_reel_65s:th_us_states_e3f0ec3"
+    "fb_reel_65s:th_us_states_e3f0ec3",
+    "tiktok:oda_nobunaga_honnoji_1534_1582"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -86,11 +87,12 @@
     "He Crossed the Alps With Elephants & Trapped Rome \u2014 Yet Lost the War",
     "Double Crisis: NO COLD CHAIN + $75K SALARY \u2014 Who Survives to Day 365?",
     "How a Scholar-General Unified Fractured Rivals & Redefined Medieval War",
-    "Every Border Imposes 100% Export Ban Test \u2014 Does Your U.S. State Make the Cut?"
+    "Every Border Imposes 100% Export Ban Test \u2014 Does Your U.S. State Make the Cut?",
+    "The Samurai Warlord Who Replaced Honor Codes With Gunpowder \u2014 Then Fell to Betrayal"
   ],
-  "count": 45,
-  "last_updated_utc": "2026-12-03T20:01:47.227785+00:00",
-  "last_video_id": "1145520741734147",
+  "count": 46,
+  "last_updated_utc": "2026-12-04T00:13:47.194203+00:00",
+  "last_video_id": "6b1205ba5d26d3b54ce963b7",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -282,6 +284,14 @@
       "post_id": "6b11c26abc1152233c77223b",
       "scenario_id": "saladin_hattin_jerusalem_1137_1193",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-04",
+      "utc": "00:13:47",
+      "due_at": "2026-12-04T00:14:43Z",
+      "post_id": "6b1205ba5d26d3b54ce963b7",
+      "scenario_id": "oda_nobunaga_honnoji_1534_1582",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -396,6 +406,13 @@
       "cover_file": "HX_TIKTOK_65S_saladin_hattin_jerusalem_1137_1193.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-03T19:26:35.147472+00:00"
+    },
+    {
+      "scenario_id": "oda_nobunaga_honnoji_1534_1582",
+      "sha256": "b6bb995c7010406ca20f50e8b2027d17c3a4bafd0cc75a5159c0e2e0e63bbbda",
+      "cover_file": "HX_TIKTOK_65S_oda_nobunaga_honnoji_1534_1582.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-04T00:13:47.195996+00:00"
     }
   ]
 }
