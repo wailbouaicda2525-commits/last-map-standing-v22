@@ -46,7 +46,8 @@
     "tiktok:saladin_hattin_jerusalem_1137_1193",
     "fb_reel_65s:th_us_states_e3f0ec3",
     "tiktok:oda_nobunaga_honnoji_1534_1582",
-    "fb_reel_65s:mx_us_states_1825_d3a3108"
+    "fb_reel_65s:mx_us_states_1825_d3a3108",
+    "tiktok:augustus_caesar_principate_44bce_14ce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -90,11 +91,12 @@
     "How a Scholar-General Unified Fractured Rivals & Redefined Medieval War",
     "Every Border Imposes 100% Export Ban Test \u2014 Does Your U.S. State Make the Cut?",
     "The Samurai Warlord Who Replaced Honor Codes With Gunpowder \u2014 Then Fell to Betrayal",
-    "Refrigeration & Cold Chains Stops (1825 Days) \u2014 Who Is Left Standing?"
+    "Refrigeration & Cold Chains Stops (1825 Days) \u2014 Who Is Left Standing?",
+    "The Teenager Who Outmaneuvered Every Roman General and Disguised an Empire as a Republic"
   ],
-  "count": 47,
-  "last_updated_utc": "2026-12-04T00:47:38.668577+00:00",
-  "last_video_id": "1618141087026775",
+  "count": 48,
+  "last_updated_utc": "2026-12-04T05:01:21.723184+00:00",
+  "last_video_id": "6b12492155e39afb9a4828cf",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -301,6 +303,14 @@
       "post_id": "6b1205ba5d26d3b54ce963b7",
       "scenario_id": "oda_nobunaga_honnoji_1534_1582",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-04",
+      "utc": "05:01:21",
+      "due_at": "2026-12-04T05:11:01Z",
+      "post_id": "6b12492155e39afb9a4828cf",
+      "scenario_id": "augustus_caesar_principate_44bce_14ce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -422,6 +432,13 @@
       "cover_file": "HX_TIKTOK_65S_oda_nobunaga_honnoji_1534_1582.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-04T00:13:47.195996+00:00"
+    },
+    {
+      "scenario_id": "augustus_caesar_principate_44bce_14ce",
+      "sha256": "ec45973abe6cbc84ca4e787fb91cdc7ae1faf67771eb0320a4b6ad8e82860f1f",
+      "cover_file": "HX_TIKTOK_65S_augustus_caesar_principate_44bce_14ce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-04T05:01:21.725030+00:00"
     }
   ]
 }
