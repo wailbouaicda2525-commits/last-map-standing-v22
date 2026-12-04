@@ -45,7 +45,8 @@
     "fb_reel_65s:dual_us_states_87ad3075",
     "tiktok:saladin_hattin_jerusalem_1137_1193",
     "fb_reel_65s:th_us_states_e3f0ec3",
-    "tiktok:oda_nobunaga_honnoji_1534_1582"
+    "tiktok:oda_nobunaga_honnoji_1534_1582",
+    "fb_reel_65s:mx_us_states_1825_d3a3108"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -88,11 +89,12 @@
     "Double Crisis: NO COLD CHAIN + $75K SALARY \u2014 Who Survives to Day 365?",
     "How a Scholar-General Unified Fractured Rivals & Redefined Medieval War",
     "Every Border Imposes 100% Export Ban Test \u2014 Does Your U.S. State Make the Cut?",
-    "The Samurai Warlord Who Replaced Honor Codes With Gunpowder \u2014 Then Fell to Betrayal"
+    "The Samurai Warlord Who Replaced Honor Codes With Gunpowder \u2014 Then Fell to Betrayal",
+    "Refrigeration & Cold Chains Stops (1825 Days) \u2014 Who Is Left Standing?"
   ],
-  "count": 46,
-  "last_updated_utc": "2026-12-04T00:13:47.194203+00:00",
-  "last_video_id": "6b1205ba5d26d3b54ce963b7",
+  "count": 47,
+  "last_updated_utc": "2026-12-04T00:47:38.668577+00:00",
+  "last_video_id": "1618141087026775",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -170,6 +172,13 @@
       "slot": "fb-5",
       "video_id": "1145520741734147",
       "scenario_id": "th_us_states_e3f0ec3"
+    },
+    {
+      "date": "2026-12-04",
+      "utc": "00:47",
+      "slot": "fb-1",
+      "video_id": "1618141087026775",
+      "scenario_id": "mx_us_states_1825_d3a3108"
     }
   ],
   "tiktok_warmup": [
