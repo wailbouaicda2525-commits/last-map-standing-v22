@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-03T06:31:31Z",
+  "updated_utc": "2026-12-04T06:31:27Z",
   "trends": {
-    "updated_utc": "2026-12-03T06:31:16Z",
-    "headline_ar": "وورين بافيت يهيمن على البحث العالمي اليوم",
+    "updated_utc": "2026-12-04T06:31:14Z",
+    "headline_ar": "وورين بافيت يهيمن على عناوين اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How a secret 1970s CIA money‑laundering scheme paved the way for Warren Buffett’s empire.",
-          "Declassified files reveal Michael Caine’s wartime espionage role and its link to today’s Hollywood intrigue.",
-          "The hidden Cold War rivalry behind China’s red‑carpet welcome to Kim Jong Un and its covert economic payoff."
+          "How a secret Cold War ledger helped Warren Buffett amass his fortune.",
+          "Declassified CIA files reveal Michael Caine’s real‑life espionage ties.",
+          "The hidden Soviet operation behind the ‘Prairie madness’ cult phenomenon."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana’s lost kingdom compared to modern corporate dynasties like the Buffett family.",
-          "The forgotten origins of the Caine surname traced back to ancient Mesopotamian traders.",
-          "How the mythic battle of the Mahabharata mirrors today’s Ukraine‑Russia conflict."
+          "Ramayana’s hidden verses predict modern power shifts in South Asia.",
+          "Prairie madness: the 19th‑century frontier cult that mirrors today’s internet echo chambers.",
+          "The secret lineage linking Ansel Adams’ ancestors to a lost Maya city."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the U.S. had never split the Korean peninsula? A map‑flip scenario after China’s red‑carpet diplomacy.",
-          "Imagining a world where Botswana’s water crisis reshapes African borders.",
-          "A ‘what‑if’ map: If the EU banned all U.S. social‑media platforms, how would Europe’s political landscape redraw itself?"
+          "If Jeff Bezos claimed a new continent on Mars, how would Earth’s borders react?",
+          "A speculative map: What if the Europa Clipper’s findings sparked a race for a Jovian moon colony?",
+          "Re‑drawing the US‑Mexico border after a hypothetical asteroid impact in Central Oregon."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon of a meteor crashing into Oregon, prompting a panic‑selling AI bot that trades crypto on a super‑moon.",
-          "Satirical episode where Warren Buffett’s avatar becomes a meme‑coin guru while the world chases a fake ‘Billion‑Dollar’ asteroid.",
-          "A goofy AI‑run newsroom covering the China‑North Korea red‑carpet gala, accidentally sending a hologram of Kim Jong Un to a kindergarten."
+          "Warren Buffett battles AI‑driven robo‑traders in a Wall Street 3D showdown.",
+          "Michael Caine’s hologram teaches ‘How to act like a spy in 2027’ in a satirical cartoon.",
+          "Tardigrade‑powered Mars tourists get stuck in a virtual reality game after a meteor shower."
         ]
       },
-      "top_global_headline_ar": "وورين بافيت يهيمن على البحث العالمي اليوم"
+      "top_global_headline_ar": "وورين بافيت يهيمن على عناوين اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-03T06:31:22Z",
+    "updated_utc": "2026-12-04T06:31:19Z",
     "total_outliers": 7,
     "top_outliers": [
       {
         "channel": "Nutshell Animations",
         "video_id": "yJ2hgJHv_hA",
         "title": "Hello Mom ❤️ (Animation Meme) Anim: Mansurella #shorts",
-        "views": 7187367,
-        "median": 1202538,
-        "multiplier": 5.98
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "IaXKgPdoZwQ",
-        "title": "People are reporting Ozempic babies now...",
-        "views": 884692,
-        "median": 209969,
-        "multiplier": 4.21
+        "views": 8028895,
+        "median": 1239769,
+        "multiplier": 6.48
       },
       {
         "channel": "The Infographics Show",
         "video_id": "mYfm059EHHU",
         "title": "Boeing and Airbus Are Facing a Windowless Challenger",
-        "views": 873705,
-        "median": 209969,
-        "multiplier": 4.16
+        "views": 905054,
+        "median": 230801,
+        "multiplier": 3.92
+      },
+      {
+        "channel": "The Infographics Show",
+        "video_id": "IaXKgPdoZwQ",
+        "title": "People are reporting Ozempic babies now...",
+        "views": 897286,
+        "median": 230801,
+        "multiplier": 3.89
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mdRzyiweZY0",
         "title": "Did You Know… 😂 (Animation Meme) Anim: RedFlowerCrown #shorts",
-        "views": 4127480,
-        "median": 1202538,
+        "views": 4255629,
+        "median": 1239769,
         "multiplier": 3.43
       },
       {
-        "channel": "The Land Of Boggs",
-        "video_id": "vKKifNxhLVA",
-        "title": "Splitting The Tab",
-        "views": 3105066,
-        "median": 1201756,
-        "multiplier": 2.58
+        "channel": "Nutshell Animations",
+        "video_id": "lqkq_FlzQn4",
+        "title": "Ouch 😅 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 3661323,
+        "median": 1239769,
+        "multiplier": 2.95
       }
     ]
   }
