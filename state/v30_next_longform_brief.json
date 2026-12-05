@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-04T21:26:08Z",
+  "updated_utc": "2026-12-05T21:26:01Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 164.8,
+  "source_short_vpd": 145.1,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore how each state's unique energy mix, infrastructure resilience, and local resources would affect survival in a nationwide blackout, using data-driven simulations to reveal hidden economic and geographic strengths. The documentary also examines historical precedents of grid failures and the societal shifts that would arise when only one state remains powered.",
-  "cold_open_12s_script": "Imagine waking up to total darkness across America—no lights, no phones, no power. In the next hour, we’ll reveal which state could actually survive when the grid dies, and why it matters to every one of us.",
+  "expanded_angle": "Explore the cascading socioeconomic, environmental, and geopolitical fallout of a total U.S. power outage, using granular state-by-state simulations to reveal which region could realistically sustain itself and why. Dive into infrastructure resilience, resource distribution, and human adaptability, contrasting the lone survivor's hidden advantages with the systemic vulnerabilities of the other 49 states.",
+  "cold_open_12s_script": "Imagine the lights flicker out across America in an instant—no power, no internet, no hope. One state will rise from the darkness while the rest crumble. This is the ultimate survival showdown.",
   "titles_abc": [
     "America's Darkest Day: Which State Would Survive?",
-    "When the Grid Fails: The Last State Standing",
-    "Power Outage Apocalypse: The Lone Survivor State"
+    "Power Outage Apocalypse: The Last State Standing",
+    "When the Grid Fails: The Lone Survivor State"
   ],
-  "bridge_comment_for_short": "Curious which state could keep the lights on? Dive into the full simulation and find out why it matters 👉 {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state would outlast a nationwide blackout? Watch the full simulation and find out why only one can survive 👉 {LONG_URL}"
 }
