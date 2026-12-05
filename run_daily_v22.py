@@ -80,6 +80,9 @@ from tiktok_v22 import (
 from facebook_v22 import (
     fb_is_configured,
     upload_fb_reel,
+    upload_fb_story_for_publication,
+    build_fb_reel_first_comment,
+    post_fb_comment,
     upload_fb_photo_carousel,
     upload_fb_text_post,
     render_fb_carousel_slides,
@@ -164,12 +167,30 @@ def _facebook_reels_warmup_slot_available(dry_run: bool) -> bool:
         cap = max(0, int(os.environ.get("FB_WARMUP_DAILY_CAP", "0") or 0))
     except ValueError:
         cap = 0
+    try:
+        weekly_cap = max(0, int(os.environ.get("FB_WARMUP_WEEKLY_CAP", "30") or 0))
+    except ValueError:
+        weekly_cap = 30
     if slot and any(r.get("slot") == slot for r in today_rows):
         print(f"[FB WARM-UP GUARD] Slot {slot} already published today — clean no-op.", flush=True)
         return False
     if cap and len(today_rows) >= cap:
         print(f"[FB WARM-UP GUARD] Daily cap {cap} already reached — clean no-op.", flush=True)
         return False
+    if weekly_cap and not slot.startswith("owner-"):
+        cur_iso_yr, cur_iso_wk, _ = now.date().isocalendar()
+        week_rows = []
+        for r in rows:
+            if isinstance(r, dict) and r.get("date"):
+                try:
+                    rd = datetime.date.fromisoformat(str(r["date"]))
+                    if rd.isocalendar()[:2] == (cur_iso_yr, cur_iso_wk):
+                        week_rows.append(r)
+                except Exception:
+                    pass
+        if len(week_rows) >= weekly_cap:
+            print(f"[FB WEEKLY GUARD] Weekly cap {weekly_cap}/week already reached ({len(week_rows)}) — clean no-op.", flush=True)
+            return False
     if (
         os.environ.get("FB_ENDLESS_4_5H_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
         and not slot.startswith("owner-")
@@ -186,16 +207,22 @@ def _facebook_reels_warmup_slot_available(dry_run: bool) -> bool:
                     pass
         if last_ts is not None:
             elapsed_m = (now - last_ts).total_seconds() / 60.0
-            if elapsed_m < 245.0:
+            if elapsed_m < 238.0:
                 print(
-                    f"[FB 4-5H CADENCE GUARD] Last FB Reel was {elapsed_m:.1f}m ago (<245m) — skipping to keep 4-5h cadence.",
+                    f"[FB 4-5H CADENCE GUARD] Last FB Reel was {elapsed_m:.1f}m ago (<238m) — skipping to keep >=4h cadence.",
                     flush=True,
                 )
                 return False
     return True
 
 
-def _record_facebook_reels_warmup_slot(video_id: str, scenario_id: str) -> None:
+def _record_facebook_reels_warmup_slot(
+    video_id: str,
+    scenario_id: str,
+    story_id: str | None = None,
+    story_type: str | None = None,
+    comment_id: str | None = None,
+) -> None:
     hist_path = os.path.join(BASE_DIR, "published_history.json")
     hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -206,6 +233,12 @@ def _record_facebook_reels_warmup_slot(video_id: str, scenario_id: str) -> None:
         "video_id": str(video_id),
         "scenario_id": str(scenario_id),
     }
+    if story_id:
+        row["story_id"] = str(story_id)
+    if story_type:
+        row["story_type"] = str(story_type)
+    if comment_id:
+        row["comment_id"] = str(comment_id)
     hist.setdefault("facebook_reels_warmup", []).append(row)
     with open(hist_path, "w", encoding="utf-8") as fh:
         json.dump(hist, fh, indent=2)
@@ -436,9 +469,37 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
     if not fb_vid:
         raise RuntimeError("Facebook Reel upload returned no video id; warm-up history will not advance")
     print(f"[FB REEL 65s+ LIVE] id={fb_vid} (Facebook Reels only; zero YouTube Shorts)", flush=True)
+
+    # Automatic Story for every Facebook publication (Video Story <=45s primary, Photo Story 9:16 fallback)
+    story_res = upload_fb_story_for_publication(
+        out_mp4,
+        thumb_path=short_thumb_jpg,
+        story_out_path=os.path.join(out_dir, f"LMS_STORY_{sc['id']}.mp4"),
+    ) or {}
+    story_id = story_res.get("story_id")
+    story_type = story_res.get("story_type")
+
+    # Automatic First Comment on every Facebook publication
+    comment_text = build_fb_reel_first_comment(sim)
+    comment_id = post_fb_comment(str(fb_vid), comment_text)
+
     mark_published(sc, mode="fb_reel_65s", video_id=str(fb_vid))
-    _record_facebook_reels_warmup_slot(str(fb_vid), sc["id"])
-    send_telegram(f"🗺️📘 <b>LAST MAP STANDING — Facebook Reel 65s+ LIVE!</b>\n{sc['title_short']}\n📘 FB Reel ID: <code>{fb_vid}</code> (YouTube = Pure Long-Form Only)")
+    _record_facebook_reels_warmup_slot(
+        str(fb_vid),
+        sc["id"],
+        story_id=story_id,
+        story_type=story_type,
+        comment_id=comment_id,
+    )
+    _story_tag = f"{story_type}:{story_id}" if story_id else "skipped/warn"
+    _cmt_tag = comment_id if comment_id else "skipped/warn"
+    send_telegram(
+        f"🗺️📘 <b>LAST MAP STANDING — Facebook Reel 65s+ LIVE!</b>\n"
+        f"{sc['title_short']}\n"
+        f"📘 Reel ID: <code>{fb_vid}</code>\n"
+        f"📲 Story: <code>{_story_tag}</code>\n"
+        f"💬 First Comment: <code>{_cmt_tag}</code>"
+    )
     return out_mp4, fb_vid
 
 

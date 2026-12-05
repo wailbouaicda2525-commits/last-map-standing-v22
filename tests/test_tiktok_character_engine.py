@@ -141,10 +141,10 @@ class SocialWorkflowSeparationTests(unittest.TestCase):
         tt_jobs = [j for j in lms_jobs if j["inputs"].get("target") == "tiktok_only"]
         fb_jobs = [j for j in lms_jobs if j["inputs"].get("target") == "facebook_only"]
         self.assertEqual(len(tt_jobs), 3)
-        self.assertEqual(len(fb_jobs), 3)
+        self.assertEqual(len(fb_jobs), 5)
         self.assertEqual({(j["hour"], j["minute"]) for j in tt_jobs}, {(13, 15), (17, 30), (0, 15)})
-        self.assertEqual({(j["hour"], j["minute"]) for j in fb_jobs}, {(13, 37), (17, 52), (0, 37)})
-        self.assertEqual({j["inputs"].get("fb_slot") for j in fb_jobs}, {"fb-1", "fb-2", "fb-3"})
+        self.assertEqual({(j["hour"], j["minute"]) for j in fb_jobs}, {(13, 37), (17, 52), (0, 37), (5, 15), (9, 30)})
+        self.assertEqual({j["inputs"].get("fb_slot") for j in fb_jobs}, {"fb-1", "fb-2", "fb-3", "fb-4", "fb-5"})
 
     def test_no_github_actions_workflow_uses_schedule_triggers(self):
         import glob
@@ -341,6 +341,76 @@ class VoiceAndTemplateDiversityTests(unittest.TestCase):
             )
             self.assertIsNone(pub_id)
             self.assertTrue(os.path.isfile(out_mp4))
+
+
+class FacebookWeekly30StoryCommentTests(unittest.TestCase):
+    def test_facebook_weekly_30_cap_and_story_plus_comment(self):
+        import datetime as dt
+        import facebook_v22 as fb
+        import run_daily_v22 as rd
+
+        now = dt.datetime.now(dt.timezone.utc)
+        today_str = now.strftime("%Y-%m-%d")
+        with tempfile.TemporaryDirectory() as td:
+            hp = os.path.join(td, "published_history.json")
+            rows = [
+                {"date": today_str, "utc": "00:10", "slot": f"s-{i}", "video_id": str(i), "scenario_id": f"sc-{i}"}
+                for i in range(30)
+            ]
+            with open(hp, "w", encoding="utf-8") as fh:
+                json.dump({"facebook_reels_warmup": rows}, fh)
+
+            with mock.patch.object(rd, "BASE_DIR", td), mock.patch.dict(
+                os.environ,
+                {
+                    "FB_WARMUP_SLOT": "fb-1",
+                    "FB_WARMUP_DAILY_CAP": "50",
+                    "FB_WARMUP_WEEKLY_CAP": "30",
+                    "FB_ENDLESS_4_5H_MODE": "0",
+                },
+            ):
+                self.assertFalse(rd._facebook_reels_warmup_slot_available(dry_run=False))
+
+        # Test first comment builder + comment poster + Story fallback
+        sim = {
+            "scenario": {"id": "ww_test", "title_short": "WHO SURVIVES ZERO OIL?", "arena": "world"},
+            "winner": {"name": "Norway"},
+            "runner_up": {"name": "Brazil"},
+            "first_out": [{"name": "Singapore"}],
+        }
+        cmt = fb.build_fb_reel_first_comment(sim)
+        self.assertIn("WHO SURVIVES ZERO OIL?", cmt)
+        self.assertIn("Norway", cmt)
+
+        with mock.patch.dict(
+            os.environ,
+            {
+                "FB_PAGE_ID": "12345",
+                "FB_PAGE_ACCESS_TOKEN": "tok",
+                "SUPERNOVA_ALLOW_PUBLISH": "1",
+            },
+        ):
+            with mock.patch("facebook_v22.assert_publish_unlocked", return_value=None), mock.patch(
+                "facebook_v22.create_story_teaser_clip", return_value="/tmp/story.mp4"
+            ), mock.patch("facebook_v22.upload_fb_video_story", side_effect=RuntimeError("video_stories disabled")), mock.patch(
+                "facebook_v22.upload_fb_photo_story", return_value="photo_story_99"
+            ):
+                with tempfile.NamedTemporaryFile(suffix=".jpg") as tf:
+                    res = fb.upload_fb_story_for_publication("/tmp/reel.mp4", thumb_path=tf.name)
+                    self.assertEqual(res, {"story_id": "photo_story_99", "story_type": "photo_story"})
+
+            class _FakeResp:
+                status_code = 200
+                text = '{"id": "cmt_777"}'
+                def json(self):
+                    return {"id": "cmt_777"}
+
+            with mock.patch("facebook_v22.assert_publish_unlocked", return_value=None), mock.patch(
+                "time.sleep", return_value=None
+            ), mock.patch("requests.post", return_value=_FakeResp()) as mpost:
+                cid = fb.post_fb_comment("vid_111", cmt)
+                self.assertEqual(cid, "cmt_777")
+                self.assertIn("/vid_111/comments", mpost.call_args[0][0])
 
 
 if __name__ == "__main__":
