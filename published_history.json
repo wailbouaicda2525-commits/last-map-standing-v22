@@ -55,7 +55,8 @@
     "tiktok:elizabeth_i_armada_1558_1603",
     "tiktok:robert_oppenheimer_trinity_1942_1954",
     "fb_reel_65s:th_us_states_21f49fa",
-    "tiktok:mustafa_kemal_ataturk_1915_1938"
+    "tiktok:mustafa_kemal_ataturk_1915_1938",
+    "tiktok:catherine_the_great_russia_1762_1796"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -108,11 +109,12 @@
     "Imprisoned in the Tower at Twenty \u2014 Then Outlasted Europe's Superpower",
     "He Built the Atomic Bomb in 27 Months \u2014 Then Lost His Security Clearance",
     "Raising a Family of 4 on $70K Across Every U.S. State \u2014 Who Makes It to Day 365?",
-    "He Defied Allied Partition and Rebuilt a Shattered Empire Into a Modern Republic"
+    "He Defied Allied Partition and Rebuilt a Shattered Empire Into a Modern Republic",
+    "A Minor German Princess Who Overthrew Her Husband and Expanded Russia to the Black Sea"
   ],
-  "count": 56,
-  "last_updated_utc": "2026-12-05T14:31:24.281689+00:00",
-  "last_video_id": "CVK5lSooLQA",
+  "count": 57,
+  "last_updated_utc": "2026-12-05T17:34:13.728013+00:00",
+  "last_video_id": "6b144b156f7991d6c5c792df",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -388,6 +390,14 @@
       "post_id": "6b140f37b72dcf877c339626",
       "scenario_id": "mustafa_kemal_ataturk_1915_1938",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-05",
+      "utc": "17:34:13",
+      "due_at": "2026-12-05T17:41:53Z",
+      "post_id": "6b144b156f7991d6c5c792df",
+      "scenario_id": "catherine_the_great_russia_1762_1796",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -558,6 +568,13 @@
       "cover_file": "FCA_THUMB_hashima_island_gunkanjima_1890_1974.jpg",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-05T14:31:24.283525+00:00"
+    },
+    {
+      "scenario_id": "catherine_the_great_russia_1762_1796",
+      "sha256": "bb0d18b7d44404f7561c8dc9670ffa26307773d0776e9b0dbf36600569acb4ce",
+      "cover_file": "HX_TIKTOK_65S_catherine_the_great_russia_1762_1796.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-05T17:34:13.730985+00:00"
     }
   ]
 }
