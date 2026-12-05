@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-04T06:31:27Z",
+  "updated_utc": "2026-12-05T06:31:27Z",
   "trends": {
-    "updated_utc": "2026-12-04T06:31:14Z",
-    "headline_ar": "وورين بافيت يهيمن على عناوين اليوم",
+    "updated_utc": "2026-12-05T06:31:16Z",
+    "headline_ar": "وورين بافيت يهيمن على الأخبار العالمية اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How a secret Cold War ledger helped Warren Buffett amass his fortune.",
-          "Declassified CIA files reveal Michael Caine’s real‑life espionage ties.",
-          "The hidden Soviet operation behind the ‘Prairie madness’ cult phenomenon."
+          "Warren Buffett’s secret Cold War‑era CIA portfolio resurfaced – what the elite don’t want you to know",
+          "Michael Caine’s “spy‑craft” roles decoded: hidden messages that mirror real 1960s intel ops",
+          "Jensen Huang’s AI chips traced to a classified Pentagon program that could rewrite the next arms race"
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana’s hidden verses predict modern power shifts in South Asia.",
-          "Prairie madness: the 19th‑century frontier cult that mirrors today’s internet echo chambers.",
-          "The secret lineage linking Ansel Adams’ ancestors to a lost Maya city."
+          "Ramayana (2026) revives an ancient war myth that mirrors today’s South Asian border disputes",
+          "Maatrubhumi’s ‘May War’ uncovers a forgotten 17th‑century empire that once ruled the same valley",
+          "The death list of 2026 reveals a hidden lineage linking modern politicians to the lost city of Mohenjo‑Daro"
         ]
       },
       "last_map_standing": {
         "angles": [
-          "If Jeff Bezos claimed a new continent on Mars, how would Earth’s borders react?",
-          "A speculative map: What if the Europa Clipper’s findings sparked a race for a Jovian moon colony?",
-          "Re‑drawing the US‑Mexico border after a hypothetical asteroid impact in Central Oregon."
+          "A speculative map shows what the world would look like if Avengers: Doomsday’s villain seized Antarctica",
+          "The rise of Indian blockbusters reshapes the cultural borders of Southeast Asia in a new geopolitical model",
+          "A ‘what‑if’ scenario: If Warren Buffett’s empire bought sovereign land, how would global power lines shift?"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "Warren Buffett battles AI‑driven robo‑traders in a Wall Street 3D showdown.",
-          "Michael Caine’s hologram teaches ‘How to act like a spy in 2027’ in a satirical cartoon.",
-          "Tardigrade‑powered Mars tourists get stuck in a virtual reality game after a meteor shower."
+          "A 3‑D cartoon of Warren Buffett as a crypto‑obsessed AI overlord, parodying today’s meme‑stock frenzy",
+          "Michael Caine’s AI clone tries to audition for .xxx movies, exposing the absurdity of deep‑fake porn bots",
+          "Jensen Huang’s robot sidekick goes rogue, turning the office into a sitcom about AI‑driven office politics"
         ]
       },
-      "top_global_headline_ar": "وورين بافيت يهيمن على عناوين اليوم"
+      "top_global_headline_ar": "وورين بافيت يهيمن على الأخبار العالمية اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-04T06:31:19Z",
-    "total_outliers": 7,
+    "updated_utc": "2026-12-05T06:31:20Z",
+    "total_outliers": 6,
     "top_outliers": [
       {
         "channel": "Nutshell Animations",
         "video_id": "yJ2hgJHv_hA",
         "title": "Hello Mom ❤️ (Animation Meme) Anim: Mansurella #shorts",
-        "views": 8028895,
-        "median": 1239769,
-        "multiplier": 6.48
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "mYfm059EHHU",
-        "title": "Boeing and Airbus Are Facing a Windowless Challenger",
-        "views": 905054,
-        "median": 230801,
-        "multiplier": 3.92
+        "views": 9608981,
+        "median": 1283111,
+        "multiplier": 7.49
       },
       {
         "channel": "The Infographics Show",
         "video_id": "IaXKgPdoZwQ",
         "title": "People are reporting Ozempic babies now...",
-        "views": 897286,
-        "median": 230801,
-        "multiplier": 3.89
-      },
-      {
-        "channel": "Nutshell Animations",
-        "video_id": "mdRzyiweZY0",
-        "title": "Did You Know… 😂 (Animation Meme) Anim: RedFlowerCrown #shorts",
-        "views": 4255629,
-        "median": 1239769,
-        "multiplier": 3.43
+        "views": 901939,
+        "median": 217992,
+        "multiplier": 4.14
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "lqkq_FlzQn4",
         "title": "Ouch 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 3661323,
-        "median": 1239769,
-        "multiplier": 2.95
+        "views": 4459834,
+        "median": 1283111,
+        "multiplier": 3.48
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "mdRzyiweZY0",
+        "title": "Did You Know… 😂 (Animation Meme) Anim: RedFlowerCrown #shorts",
+        "views": 4339267,
+        "median": 1283111,
+        "multiplier": 3.38
+      },
+      {
+        "channel": "The Infographics Show",
+        "video_id": "DGPt7QEc0lc",
+        "title": "Real Reason War in Ukraine is Still Not Over",
+        "views": 626350,
+        "median": 217992,
+        "multiplier": 2.87
       }
     ]
   }
