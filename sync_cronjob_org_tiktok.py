@@ -57,7 +57,7 @@ JOBS = [
         "minute": 15,
         "inputs": {"external_cron": "true", "target": "tiktok_only", "wait_minutes": "20"},
     },
-    # Facebook Reels — Last Map Standing: 3x/day US Prime (Morning / Lunch / Dinner EST)
+    # Facebook Reels — Last Map Standing: 30/week (4/day Mon-Fri + 5/day Sat-Sun) + Story + Comment
     {
         "title": "Arena • LMS Facebook Reels (13:37 UTC • US Morning)",
         "legacy_titles": [
@@ -93,6 +93,28 @@ JOBS = [
         "hour": 0,
         "minute": 37,
         "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-3"},
+    },
+    {
+        "title": "Arena • LMS Facebook Reels (05:15 UTC • Slot 4)",
+        "legacy_titles": [
+            "Arena • LMS Facebook Reels (05:25 UTC)",
+        ],
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 5,
+        "minute": 15,
+        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-4"},
+    },
+    {
+        "title": "Arena • LMS Facebook Reels (09:30 UTC • Weekend 30/wk)",
+        "legacy_titles": [
+            "Arena • LMS Facebook Reels (19:49 UTC)",
+        ],
+        "repo": "last-map-standing-v22",
+        "workflow": "social_autopilot.yml",
+        "hour": 9,
+        "minute": 30,
+        "inputs": {"external_cron": "true", "target": "facebook_only", "fb_slot": "fb-5"},
     },
     {
         "title": "Arena • EMPIRE V30 Daily Radar (06:30 UTC)",

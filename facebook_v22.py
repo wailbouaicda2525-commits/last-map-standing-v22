@@ -132,6 +132,203 @@ def upload_fb_reel(mp4_path, description, thumb_path=None):
 
 
 # =====================================================================
+# 1B) FACEBOOK PAGE STORY FOR EVERY PUBLICATION (VIDEO STORY + PHOTO FALLBACK)
+# =====================================================================
+def create_story_teaser_clip(mp4_path, story_mp4_path, max_sec=45.0):
+    """Slice a <=60s (default 45s) vertical 9:16 clip from a rendered Reel for Facebook Page Stories."""
+    import subprocess
+    dur_s = f"{min(58.0, max(5.0, float(max_sec))):.2f}"
+    cmd_copy = [
+        "ffmpeg", "-y", "-i", str(mp4_path),
+        "-t", dur_s, "-c", "copy", "-movflags", "+faststart", str(story_mp4_path),
+    ]
+    r = subprocess.run(cmd_copy, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if r.returncode == 0 and os.path.isfile(story_mp4_path) and os.path.getsize(story_mp4_path) > 10_000:
+        return str(story_mp4_path)
+    cmd_enc = [
+        "ffmpeg", "-y", "-i", str(mp4_path),
+        "-t", dur_s, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(story_mp4_path),
+    ]
+    r2 = subprocess.run(cmd_enc, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if r2.returncode != 0 or not os.path.isfile(story_mp4_path):
+        raise RuntimeError(f"[FB STORY CLIP ERROR] {r2.stderr[-300:]}")
+    return str(story_mp4_path)
+
+
+def upload_fb_video_story(mp4_path):
+    """Publish a vertical 9:16 Video Story (<=60s) via Graph API /{page_id}/video_stories."""
+    assert_publish_unlocked("Facebook Video Story upload")
+    pid, tok = _fb_creds()
+    if not (pid and tok):
+        print("[FB VIDEO STORY] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not configured)")
+        return None
+
+    r1 = requests.post(
+        f"{GRAPH_URL}/{pid}/video_stories",
+        data={"upload_phase": "start", "access_token": tok},
+        timeout=60,
+    )
+    d1 = _check_fb_resp(r1, "VIDEO_STORY_START")
+    video_id = d1["video_id"]
+    upload_url = d1.get("upload_url") or f"https://rupload.facebook.com/video-upload/{GRAPH_VER}/{video_id}"
+
+    fsize = os.path.getsize(mp4_path)
+    with open(mp4_path, "rb") as fh:
+        r2 = requests.post(
+            upload_url,
+            headers={
+                "Authorization": f"OAuth {tok}",
+                "offset": "0",
+                "file_size": str(fsize),
+            },
+            data=fh,
+            timeout=300,
+        )
+    _check_fb_resp(r2, "VIDEO_STORY_UPLOAD")
+
+    r3 = requests.post(
+        f"{GRAPH_URL}/{pid}/video_stories",
+        data={
+            "upload_phase": "finish",
+            "video_id": video_id,
+            "access_token": tok,
+        },
+        timeout=120,
+    )
+    d3 = _check_fb_resp(r3, "VIDEO_STORY_FINISH")
+    story_id = str(d3.get("post_id") or video_id)
+    print(f"[FB VIDEO STORY LIVE!] story_id={story_id} resp={d3}")
+    return story_id
+
+
+def upload_fb_photo_story(image_path):
+    """Publish a 9:16 Photo Story via /{page_id}/photos (published=false) + /{page_id}/photo_stories."""
+    assert_publish_unlocked("Facebook Photo Story upload")
+    pid, tok = _fb_creds()
+    if not (pid and tok):
+        print("[FB PHOTO STORY] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not configured)")
+        return None
+
+    vert_path = _ensure_vertical_reel_cover(image_path)
+    with open(vert_path, "rb") as fh:
+        rp = requests.post(
+            f"{GRAPH_URL}/{pid}/photos",
+            data={"published": "false", "access_token": tok},
+            files={"source": (vert_path.name, fh, "image/jpeg")},
+            timeout=120,
+        )
+    dp = _check_fb_resp(rp, "STORY_PHOTO_STAGE")
+    photo_id = dp["id"]
+
+    rs = requests.post(
+        f"{GRAPH_URL}/{pid}/photo_stories",
+        data={"photo_id": photo_id, "access_token": tok},
+        timeout=90,
+    )
+    ds = _check_fb_resp(rs, "PHOTO_STORY_PUBLISH")
+    story_id = str(ds.get("post_id") or ds.get("id") or photo_id)
+    print(f"[FB PHOTO STORY LIVE!] story_id={story_id} resp={ds}")
+    return story_id
+
+
+def upload_fb_story_for_publication(mp4_path, thumb_path=None, story_out_path=None):
+    """Create and publish a Story for each Facebook publication (Video Story primary, Photo Story fallback)."""
+    assert_publish_unlocked("Facebook Story cross-post")
+    if not fb_is_configured():
+        print("[FB STORY] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not configured)")
+        return None
+
+    story_mp4 = story_out_path or (str(mp4_path) + "_story45s.mp4")
+    try:
+        clip_path = create_story_teaser_clip(mp4_path, story_mp4, max_sec=45.0)
+        sid = upload_fb_video_story(clip_path)
+        if sid:
+            return {"story_id": sid, "story_type": "video_story"}
+    except Exception as exc:
+        print(f"[FB VIDEO STORY WARN] Falling back to Photo Story: {exc}")
+
+    if thumb_path and os.path.exists(thumb_path):
+        try:
+            sid = upload_fb_photo_story(thumb_path)
+            if sid:
+                return {"story_id": sid, "story_type": "photo_story"}
+        except Exception as exc2:
+            print(f"[FB PHOTO STORY WARN] {exc2}")
+    return None
+
+
+# =====================================================================
+# 1C) FACEBOOK AUTOMATIC FIRST COMMENT ON EVERY PUBLICATION
+# =====================================================================
+def build_fb_reel_first_comment(sim):
+    """Build a scenario-specific, high-engagement first comment for each Last Map Standing Reel."""
+    sc = sim["scenario"]
+    win = short_name(sim["winner"]["name"])
+    ru = short_name(sim["runner_up"]["name"])
+    f1 = short_name(sim["first_out"][0]["name"])
+    unit = "state" if sc.get("arena") == "us_states" else "country"
+    variants = [
+        (
+            f"Before watching until the finale: which {unit} did you pick to win {sc['title_short']}? "
+            f"Did {f1} deserve to fall first, or did {ru} vs {win} surprise you? Drop your home {unit} below!"
+        ),
+        (
+            f"Quick poll on {sc['title_short']}: where are you watching from, and how long did your home {unit} survive? "
+            f"Let us know if you think {win} really beats {ru}!"
+        ),
+        (
+            f"Comment your home {unit} before the final showdown! "
+            f"In our simulation, {f1} fell early while {win} outlasted {ru}. Agree or disagree?"
+        ),
+    ]
+    idx = sum(ord(ch) for ch in str(sc.get("id", "lms"))) % len(variants)
+    return variants[idx]
+
+
+def post_fb_comment(target_id, message):
+    """Post an engagement comment on a published Facebook Reel/video/post (non-blocking with retry)."""
+    assert_publish_unlocked("Facebook comment")
+    pid, tok = _fb_creds()
+    if not (pid and tok) or not target_id or not str(message or "").strip():
+        print("[FB COMMENT] Skipped (missing credentials, target_id, or message)")
+        return None
+
+    import time as _t
+    msg_clean = str(message).strip()[:3500]
+    candidate_ids = [str(target_id)]
+    for attempt in range(3):
+        _t.sleep(3.0 if attempt == 0 else 4.0)
+        cur_id = candidate_ids[min(attempt, len(candidate_ids) - 1)]
+        try:
+            rc = requests.post(
+                f"{GRAPH_URL}/{cur_id}/comments",
+                data={"message": msg_clean, "access_token": tok},
+                timeout=60,
+            )
+            dc = _check_fb_resp(rc, f"COMMENT_{attempt + 1}")
+            cid = str(dc.get("id") or "")
+            print(f"[FB COMMENT LIVE!] target={cur_id} comment_id={cid}")
+            return cid or "posted"
+        except Exception as exc:
+            print(f"[FB COMMENT WARN attempt {attempt + 1}] {exc}")
+            if len(candidate_ids) == 1:
+                try:
+                    rg = requests.get(
+                        f"{GRAPH_URL}/{target_id}",
+                        params={"fields": "post_id,permalink_url", "access_token": tok},
+                        timeout=30,
+                    )
+                    if rg.status_code < 400:
+                        post_id = rg.json().get("post_id")
+                        if post_id and str(post_id) not in candidate_ids:
+                            candidate_ids.append(str(post_id))
+                except Exception:
+                    pass
+    return None
+
+
+# =====================================================================
 # 2) FACEBOOK LONG-FORM VIDEO UPLOAD (CHUNKED RESUMABLE + CUSTOM THUMB)
 # =====================================================================
 def upload_fb_long_video(mp4_path, title, description, thumb_path=None):
