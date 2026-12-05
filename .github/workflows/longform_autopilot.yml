@@ -1,4 +1,4 @@
-name: Forgotten Cities Archives — YouTube Long-Form Daily (No Shorts)
+name: Facts About Dogs — YouTube Long-Form Daily (No Shorts)
 
 on:
   # cron-job.org is the only automatic trigger authority.
@@ -33,8 +33,16 @@ on:
         options:
           - 'true'
           - 'false'
+      topic:
+        description: 'Long-form topic (dogs = Facts About Dogs Breed 101; cities = Forgotten Cities rollback)'
+        required: false
+        default: 'dogs'
+        type: choice
+        options:
+          - 'dogs'
+          - 'cities'
       scenario_id:
-        description: 'Optional specific scenario_id (leave blank for auto-next)'
+        description: 'Optional breed/comparison id for dogs (e.g. labrador_retriever, labrador_vs_golden) or city id for cities (leave blank for auto-next)'
         required: false
         default: ''
       privacy:
@@ -102,7 +110,7 @@ jobs:
               out.write(f"immediate={str(immediate).lower()}\n")
               out.write(f"phase={phase}\n")
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write('### Last Map Standing — YouTube policy\n')
+              summary.write('### Facts About Dogs — YouTube policy\n')
               summary.write(f'- **Phase:** `{phase}`\n- **Run:** `{str(run_now).lower()}`\n')
               summary.write('- **Daily target:** `1 long-form video`\n')
               summary.write('- **YouTube Shorts:** `permanently blocked`\n- **Duration:** `indefinite`\n')
@@ -130,7 +138,7 @@ jobs:
         if: steps.policy.outputs.run == 'true'
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Build and publish one SUPERNOVA geospatial long-form video
+      - name: Build and publish one Facts About Dogs long-form video
         if: steps.policy.outputs.run == 'true'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -145,6 +153,7 @@ jobs:
           SUPERNOVA_PUBLISH_ENABLED: 'true'
           SUPERNOVA_APPROVAL_TOKEN: 'OWNER-APPROVED-SUPERNOVA-GO-LIVE'
           LMS_YOUTUBE_LONGFORM_ONLY: 'true'
+          LMS_LONGFORM_TOPIC: ${{ github.event.inputs.topic || 'dogs' }}
           REQUIRE_YOUTUBE_MINIATURE: '1'
           LMS_LONGFORM_PUBLISH_NOW: ${{ steps.policy.outputs.immediate }}
           FORCE_PUBLISH: ${{ steps.policy.outputs.immediate == 'true' && '1' || '0' }}
@@ -157,7 +166,7 @@ jobs:
             EXTRA="$EXTRA --dry-run"
           fi
           PRIV="${{ github.event.inputs.privacy || 'public' }}"
-          python3 run_daily_v22.py --mode longform --privacy "$PRIV" $EXTRA
+          python3 run_daily_v22.py --mode longform --topic "${{ github.event.inputs.topic || 'dogs' }}" --privacy "$PRIV" $EXTRA
 
       - name: Persist publication history and long-form state safely
         if: steps.policy.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
@@ -179,7 +188,7 @@ jobs:
             cp -a "/tmp/lms-longform-state/$path" "$path"
           done < /tmp/lms-longform-state-paths.txt
 
-          git config user.name "LastMapStanding Long-Form Bot"
+          git config user.name "FactsAboutDogs Long-Form Bot"
           git config user.email "longform@lastmapstanding.local"
           git add state/ thumbs_v40/ 2>/dev/null || true
           if ! git diff --staged --quiet; then

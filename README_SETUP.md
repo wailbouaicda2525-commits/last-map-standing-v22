@@ -21,3 +21,14 @@
 - **Facebook Reels (`Last Map Standing`):** 65s+ vertical map simulations via `social_autopilot.yml`.
 - **YouTube (`Last Map Standing`):** Daily 10–14 minute Long-Form Documentary (zero YouTube Shorts).
 - **Auto-commits `published_history.json`** after every upload so GitHub Actions stays active indefinitely.
+
+## 4) YouTube Long-Form = FACTS ABOUT DOGS (Dog Breed 101)
+
+The daily long-form workflow now publishes **dog** videos by default, copying the
+proven `@FactsaboutCatsVideos` formulas 1:1 (`{Breed} 101 - Watch This Before Getting One`,
+`Must Watch BEFORE Getting a {Breed}`, `{Breed} Vs {Breed}`). See **DOG_CHANNEL_PIVOT.md**
+for the full Arabic guide, launch calendar (40 videos), and brand kit in `brand/dog/`.
+
+- `python3 run_daily_v22.py --mode doglongform --breed-id labrador_retriever --dry-run --demo-fast`
+- Rollback to Forgotten Cities: `--topic cities` (or workflow input `topic=cities`).
+- TikTok/Facebook map pipelines are untouched.

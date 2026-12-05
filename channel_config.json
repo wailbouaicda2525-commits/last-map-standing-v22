@@ -1,6 +1,31 @@
 {
   "channel_name": "LAST MAP STANDING",
   "handle": "@LastMapStanding",
+  "longform_topic": "dogs",
+  "dog_longform": {
+    "channel_name": "Facts about Dogs",
+    "handle": "@FactsAboutDogsVideos",
+    "logo_text": "woof!",
+    "category_id": "15",
+    "voice_rate_long": "+1%",
+    "long_hashtags": "#Dogs101 #DogBreeds #FactsAboutDogs #DogCare #BeforeYouBuyADog",
+    "default_tags": [
+      "dog breeds 101",
+      "facts about dogs",
+      "must watch before getting a dog",
+      "dog breed guide",
+      "best dog breeds for families",
+      "dog health problems honest",
+      "dog ownership cost",
+      "puppy buying guide",
+      "dog temperament explained",
+      "first dog guide"
+    ],
+    "description_footer": "🐶 FACTS ABOUT DOGS (woof!) — Honest, complete Dog Breed 101 guides BEFORE you buy: temperament, energy, training, health problems nobody advertises, grooming, and the real yearly cost of every breed.\n\n🐾 New full-length breed guide every day — plus weekly Breed Vs Breed battles.\n\n👇 Which dog breed should we cover next? Comment below with the breed name.\n\nSubscribe to Facts About Dogs and never buy the wrong dog again.",
+    "default_target_min": 11,
+    "min_real_photos": 15,
+    "min_real_clips": 5
+  },
   "style": "saul_bass_paper_cut_atlas",
   "voice": "en-US-AndrewNeural",
   "voice_roster": [

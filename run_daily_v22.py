@@ -61,6 +61,18 @@ from forgotten_cities_renderer import (
     render_city_longform_16x9,
     render_city_thumbnail_16x9,
 )
+from dog_catalog import (
+    pick_next_dog,
+    generate_dog_longform_acts,
+    build_dog_youtube_metadata,
+)
+from dog_renderer import (
+    fetch_dog_archive_plates,
+    fetch_dog_video_clips,
+    get_last_dog_fetch_stats,
+    render_dog_longform_16x9,
+    render_dog_thumbnail_16x9,
+)
 from renderer_v23_geocine import (
     render_thumbnail_16x9,
     render_short_thumbnail_9x16,
@@ -503,9 +515,10 @@ def run_short(cfg, sim, out_dir, dry_run=False, privacy="public"):
     return out_mp4, fb_vid
 
 
-def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, privacy="public", force_city_id=None):
+def _run_city_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, privacy="public", force_city_id=None):
     """
     Build & publish a calm 16:9 Long-Form Documentary for FORGOTTEN CITIES ARCHIVES:
+    (Retained as the rollback engine: select with --topic cities or LMS_LONGFORM_TOPIC=cities.)
       - Real Before & After archival photography (Wikimedia Commons / Wikipedia)
       - 20 distinct Neural English voices + 20 Behance 16:9 templates with anti-repeat memory
       - Official Forgotten Cities Archives transparent Filigrane watermark
@@ -718,6 +731,253 @@ def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, pr
         f"https://www.youtube.com/watch?v={vid_id}{_sched_note}"
     )
     return out_mp4, vid_id
+
+
+def run_dog_longform(cfg, out_dir=None, dry_run=False, demo_fast=False, privacy="public", force_dog_id=None):
+    """
+    Build & publish a 16:9 Long-Form Dog Breed 101 video for FACTS ABOUT DOGS.
+
+    This is the cat-channel formula from the reference screenshot ported to dogs:
+    evergreen "Breed 101 - Watch This BEFORE Getting a ..." guides and
+    "Breed Vs Breed" comparisons, monetized by Watch Page (mid-roll) ads.
+      - Real breed photography/video (Wikipedia/Wikimedia, editorial fallback)
+      - 12-chapter honest guide: origins, looks, temperament, energy, training,
+        health, grooming, real cost, home fit, mistakes, verdict (~10-12 min, like the cat 101 guides)
+      - 1280x720 high-CTR thumbnail ("LABRADOR 101" / "WATCH BEFORE YOU BUY")
+      - Same owner guards as cities: SUPERNOVA lock, V100 gate, 1/day guard,
+        unique-miniature check, zero YouTube Shorts
+    """
+    dry_run = force_dry_run(dry_run)
+    if scheduled_build_is_held():
+        print("[SUPERNOVA BUILD LOCK] Scheduled production is paused. Manual QA builds only; zero publishing.", flush=True)
+        return None, None
+    if not release_gate_allows(dry_run=dry_run):
+        print("[V100] Facts About Dogs held cleanly until the approved scheduled day.", flush=True)
+        return None, None
+    _force_pub = os.environ.get("FORCE_PUBLISH", "0") == "1" or os.environ.get("LMS_LONGFORM_PUBLISH_NOW", "").strip().lower() in {"1", "true", "yes", "on"}
+    if not dry_run and not _force_pub:
+        from datetime import datetime as _dt_g, timezone as _tz_g
+        _today_utc = _dt_g.now(_tz_g.utc).strftime("%Y-%m-%d")
+        _lf_guard_p = os.path.join("state", "lms_longform_daily_guard.json")
+        if os.path.exists(_lf_guard_p):
+            try:
+                if json.load(open(_lf_guard_p)).get("last_date_utc") == _today_utc:
+                    print(f"[DAILY GUARD] A Long-Form already published on {_today_utc} — skipping duplicate cleanly!", flush=True)
+                    return None, None
+            except Exception:
+                pass
+
+    dog_cfg = cfg.get("dog_longform") or {}
+    episode = pick_next_dog(force_id=force_dog_id, mode="longform")
+    ep_voice, ep_fallbacks = pick_episode_voice(cfg, episode)
+    _, recent_templates = _load_recent_style_history()
+    montage_tpl = select_montage_template(episode["episode_id"], recent_templates=recent_templates)
+    cache_dir = os.path.join(out_dir, f"dog_archive_cache_{episode['episode_id']}")
+
+    print(
+        f"[DOGS 101 16:9] Episode: {episode['episode_id']} | {episode['name']} ({episode['episode_kind']}) | "
+        f"Voice: {ep_voice} | Template: {montage_tpl['id']}"
+    )
+
+    # 1) Fetch real breed photos + video clips (fallback plates guarantee a render)
+    plates = fetch_dog_archive_plates(episode, cache_dir=cache_dir, target_count=34)
+    video_clips = fetch_dog_video_clips(episode, cache_dir=cache_dir, target_count=12)
+    fstats = get_last_dog_fetch_stats()
+    print(
+        f"[DOGS 101 16:9] Media Loaded: "
+        f"{fstats['real_count']}/{fstats['total_count']} real photos + "
+        f"{fstats['real_video_count']}/{fstats['total_video_count']} real video clips"
+    )
+    if not dry_run and not demo_fast:
+        min_photos = int(dog_cfg.get("min_real_photos", 15))
+        min_clips = int(dog_cfg.get("min_real_clips", 5))
+        if fstats.get("real_count", 0) < min_photos:
+            raise RuntimeError(
+                f"[DOGS 101 16:9] Real photo check failed: {fstats.get('real_count', 0)} < {min_photos} required"
+            )
+        if fstats.get("real_video_count", 0) < min_clips:
+            raise RuntimeError(
+                f"[DOGS 101 16:9] Real video clip check failed: {fstats.get('real_video_count', 0)} < {min_clips} required"
+            )
+
+    # 2) High-CTR thumbnail + unique miniature fingerprint check
+    thumb_jpg = os.path.join(out_dir, f"DOG_THUMB_{episode['episode_id']}.jpg")
+    render_dog_thumbnail_16x9(episode, thumb_jpg, cache_dir=cache_dir, montage_template=montage_tpl, plates=plates)
+    longform_miniature_sha256 = _miniature_digest(thumb_jpg)
+    _assert_unique_episode_miniature(longform_miniature_sha256, f"longform:{episode['episode_id']}")
+    print(f"[DOGS 101 16:9] Unique thumbnail rendered: {thumb_jpg} sha256={longform_miniature_sha256[:16]}…")
+
+    # 3) 12-chapter Breed-101 script & voice (10-12 min default; DOG_CHANNEL_TARGET_MIN overrides)
+    _tgt_min_env = os.environ.get("DOG_CHANNEL_TARGET_MIN", "").strip()
+    _tgt_min = float(_tgt_min_env) if _tgt_min_env else None
+    acts = generate_dog_longform_acts(episode, demo_fast=demo_fast, target_minutes=_tgt_min)
+    act_spans = []
+    all_words = []
+    act_mp3s = []
+    cur_t = 0.0
+    for act in acts:
+        amp3 = os.path.join(out_dir, f"dog_act_{act['act_id']}.mp3")
+        awords = synthesize_voice(
+            act["text"],
+            amp3,
+            voice=ep_voice,
+            fallbacks=ep_fallbacks,
+            rate=dog_cfg.get("voice_rate_long", cfg.get("voice_rate_long", "-3%")),
+            pitch=cfg.get("voice_pitch", "-2Hz"),
+        )
+        adur = get_audio_duration(amp3)
+        for w in awords:
+            all_words.append({"word": w["word"], "start": w["start"] + cur_t, "end": w["end"] + cur_t})
+        act_spans.append({
+            "act_id": act["act_id"],
+            "label": act["label"],
+            "year": act.get("year", ""),
+            "scene_type": act.get("scene_type", "editorial_dossier"),
+            "text": act["text"],
+            "start": cur_t,
+            "end": cur_t + adur,
+            "dur": adur,
+        })
+        act_mp3s.append(amp3)
+        cur_t += adur
+
+    concat_txt = os.path.join(out_dir, "dog_acts_concat.txt")
+    with open(concat_txt, "w", encoding="utf-8") as f:
+        for p in act_mp3s:
+            f.write(f"file '{os.path.abspath(p)}'\n")
+    full_voice = os.path.join(out_dir, "dog_long_voice.mp3")
+    subprocess.run(
+        [FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c", "copy", full_voice],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    total_dur = cur_t + 2.0
+    act_cues = [sp["start"] for sp in act_spans[1:]]
+    t_outro = act_spans[-1]["start"] + act_spans[-1]["dur"] * 0.45
+
+    sfx_wav = os.path.join(out_dir, "dog_long_sfx.wav")
+    mixed_m4a = os.path.join(out_dir, "dog_long_mixed.m4a")
+    synthesize_noir_documentary_soundscape(total_dur, act_cues, t_outro, sfx_wav)
+    mix_supernova_voice_and_sfx(full_voice, sfx_wav, mixed_m4a, total_dur)
+
+    out_mp4 = os.path.join(out_dir, f"DOG_LONG_{episode['episode_id']}.mp4")
+    print(
+        f"[DOGS 101 16:9] Rendering {total_dur / 60.0:.1f} min ({total_dur:.1f}s) "
+        f"[{montage_tpl['id']}] ({len(plates)} photos + {len(video_clips)} video clips @ 1920x1080 24fps)..."
+    )
+    render_dog_longform_16x9(
+        episode,
+        act_spans,
+        all_words,
+        mixed_m4a,
+        total_dur,
+        out_mp4,
+        fps=24,
+        cache_dir=cache_dir,
+        montage_template=montage_tpl,
+        plates=plates,
+        video_clips=video_clips,
+    )
+    print(f"[DOGS 101 16:9] Render complete: {out_mp4} ({os.path.getsize(out_mp4) / 1e6:.2f} MB)")
+    if not dry_run and not demo_fast:
+        rendered_dur = get_audio_duration(out_mp4)
+        min_allowed = max(5.0 * 60, _tgt_min * 0.75 * 60) if _tgt_min is not None else 8.0 * 60
+        if rendered_dur < min_allowed:
+            raise RuntimeError(
+                f"[DOGS 101 16:9] Duration QA failed: {rendered_dur / 60.0:.1f} min < {min_allowed / 60.0:.1f} min minimum"
+            )
+        if rendered_dur > 35.0 * 60:
+            raise RuntimeError(
+                f"[DOGS 101 16:9] Duration QA failed: {rendered_dur / 60.0:.1f} min > 35.0 min maximum"
+            )
+
+    if dry_run:
+        return out_mp4, thumb_jpg
+
+    meta = build_dog_youtube_metadata(
+        episode,
+        act_spans,
+        footer=dog_cfg.get("description_footer", ""),
+        hashtags=dog_cfg.get("long_hashtags", ""),
+    )
+    title = meta["title"]
+    desc = meta["description"]
+    tags = list(dict.fromkeys(meta["tags"] + list(dog_cfg.get("default_tags") or [])))[:25]
+
+    pub_at_iso = pick_us_prime_publish_at("last_map_standing") if privacy == "public" else None
+    if pub_at_iso:
+        print(f"[US PRIME ROTATION] Scheduling native YouTube go-live at {pub_at_iso}", flush=True)
+    vid_id = upload_video_to_youtube(
+        out_mp4,
+        title=title,
+        description=desc,
+        tags=tags,
+        privacy=privacy,
+        thumbnail_path=thumb_jpg,
+        category_id=dog_cfg.get("category_id", "15"),
+        publish_at=pub_at_iso,
+    )
+    mark_published({"id": episode["episode_id"], "title_short": title, "title_long": title}, mode="longform", video_id=vid_id)
+    _record_recent_style_history(voice=ep_voice, template_id=montage_tpl["id"])
+    _record_episode_miniature(longform_miniature_sha256, f"longform:{episode['episode_id']}", thumb_jpg)
+    try:
+        from datetime import datetime as _dt_g2, timezone as _tz_g2
+        os.makedirs("state", exist_ok=True)
+        json.dump(
+            {
+                "last_date_utc": _dt_g2.now(_tz_g2.utc).strftime("%Y-%m-%d"),
+                "brand": "Facts about Dogs",
+                "topic": "dogs",
+                "breed_id": episode.get("id"),
+                "episode_id": episode["episode_id"],
+                "episode_kind": episode.get("episode_kind"),
+                "rival_id": (episode.get("rival") or {}).get("id"),
+                "voice_id": ep_voice,
+                "montage_template_id": montage_tpl["id"],
+                "video_id": vid_id,
+                "title": title,
+            },
+            open("state/lms_longform_daily_guard.json", "w"),
+            indent=2,
+        )
+    except Exception:
+        pass
+    try:
+        from v30_apex_engine import on_longform_published
+        _segs = [(float(sp.get("start", 0)), float(sp.get("end", sp.get("start", 0) + 30)), sp.get("text", sp.get("label", ""))) for sp in act_spans]
+        on_longform_published(
+            brand="last_map_standing", video_id=vid_id, mp4_path=out_mp4, thumb_path=thumb_jpg,
+            title=title, summary=episode.get("premise", ""), total_dur_sec=float(total_dur),
+            timed_segments=_segs, privacy=privacy, upload_wave1_teaser=False, publish_at_iso=pub_at_iso,
+        )
+    except Exception as _v30e:
+        print(f"[V30 APEX HOOK WARN] {_v30e}")
+
+    print("[FACEBOOK REELS-ONLY] Long-form cross-post is disabled by owner policy.", flush=True)
+    _sched_note = f"\n⏰ US Prime Go-Live: <code>{pub_at_iso}</code>" if pub_at_iso else ""
+    send_telegram(
+        f"🐶 <b>FACTS ABOUT DOGS (Long-Form LIVE!)</b>\n"
+        f"{title}\nVoice: {ep_voice} | Template: {montage_tpl['id']}\n"
+        f"https://www.youtube.com/watch?v={vid_id}{_sched_note}"
+    )
+    return out_mp4, vid_id
+
+
+def run_longform(cfg, sim=None, out_dir=None, dry_run=False, demo_fast=False, privacy="public", force_city_id=None, topic=None, force_dog_id=None):
+    """
+    Long-form dispatcher. Default topic is now DOGS (Facts About Dogs Breed 101),
+    per channel_config.json `longform_topic` / LMS_LONGFORM_TOPIC / --topic.
+    Use topic="cities" to roll back to the Forgotten Cities engine.
+    """
+    resolved = (topic or os.environ.get("LMS_LONGFORM_TOPIC", "") or cfg.get("longform_topic", "") or "dogs").strip().lower()
+    if resolved in {"dogs", "dog", "facts_about_dogs", "facts about dogs"}:
+        return run_dog_longform(
+            cfg, out_dir=out_dir, dry_run=dry_run, demo_fast=demo_fast, privacy=privacy,
+            force_dog_id=force_dog_id or force_city_id,
+        )
+    return _run_city_longform(
+        cfg, sim=sim, out_dir=out_dir, dry_run=dry_run, demo_fast=demo_fast,
+        privacy=privacy, force_city_id=force_city_id,
+    )
 
 
 def run_fb_carousel(cfg, sim, out_dir, dry_run=False):
@@ -978,7 +1238,9 @@ def run_tiktok_character_65s(cfg, char, out_dir, dry_run=False, demo_fast=False,
 
 def main():
     parser = argparse.ArgumentParser(description="Last Map Standing V22 Autopilot (YouTube + Facebook + TikTok Characters)")
-    parser.add_argument("--mode", choices=["short", "longform", "fb_versus_ab", "fb_before_after_whatif", "fb_before_after", "fb_what_if", "fb_carousel", "fb_text", "tiktok"], default="short")
+    parser.add_argument("--mode", choices=["short", "longform", "doglongform", "fb_versus_ab", "fb_before_after_whatif", "fb_before_after", "fb_what_if", "fb_carousel", "fb_text", "tiktok"], default="short")
+    parser.add_argument("--topic", choices=["dogs", "cities"], default=None, help="Long-form topic: dogs (Facts About Dogs Breed 101, default) or cities (Forgotten Cities rollback)")
+    parser.add_argument("--breed-id", default=None, help="Dog episode/breed id for --mode doglongform (e.g. labrador_retriever, labrador_vs_golden)")
     parser.add_argument("--scenario-id", default=None)
     parser.add_argument("--count", type=int, default=1, help="Number of Drafts to generate in one batch (TikTok mode: 1-5, default 3 in CI)")
     parser.add_argument("--dry-run", action="store_true")
@@ -1113,8 +1375,9 @@ def main():
                 time.sleep(6)
         return
 
-    if args.mode == "longform":
-        run_longform(cfg, sim=None, out_dir=out_dir, dry_run=args.dry_run, demo_fast=args.demo_fast, privacy=args.privacy, force_city_id=args.scenario_id)
+    if args.mode in ("longform", "doglongform"):
+        _topic = args.topic or ("dogs" if args.mode == "doglongform" else None)
+        run_longform(cfg, sim=None, out_dir=out_dir, dry_run=args.dry_run, demo_fast=args.demo_fast, privacy=args.privacy, force_city_id=args.scenario_id, topic=_topic, force_dog_id=args.breed_id or args.scenario_id)
         return
 
     selection_mode = "fb_reel_65s" if args.mode == "short" else args.mode
