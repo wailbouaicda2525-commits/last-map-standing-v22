@@ -237,5 +237,31 @@
         "new_thumb": "state/v30_ab/7MGfsWyQaPw/thumb_C_v31.jpg"
       }
     ]
+  },
+  "CVK5lSooLQA": {
+    "brand": "last_map_standing",
+    "published_utc": "2026-12-05T19:20:00Z",
+    "scheduled_publish_at": "2026-12-05T19:20:00Z",
+    "original_title": "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
+    "titles": [
+      "Inside Hashima Island: How the Crowdest City on Earth Emptied Overnight",
+      "Why Did Hashima Island Vanish Overnight?",
+      "The 90‑Day Exodus of the Ghost City"
+    ],
+    "thumbs": {
+      "A": "state/v30_ab/CVK5lSooLQA/thumb_A.jpg",
+      "B": "state/v30_ab/CVK5lSooLQA/thumb_B_v31.jpg",
+      "C": "state/v30_ab/CVK5lSooLQA/thumb_C_v31.jpg"
+    },
+    "locked_v40": false,
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "variant_started_utc": "2026-12-05T19:20:00Z",
+    "variant_start_views": 0,
+    "ab_results": {},
+    "active_variant": 0,
+    "debate_comment_posted": false,
+    "swap_history": [],
+    "pending_debate_comment": "Did the government really force everyone out, or was it just economics? Share your thoughts on who’s to blame for Hashima’s sudden emptiness."
   }
 }
