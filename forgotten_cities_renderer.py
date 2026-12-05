@@ -876,30 +876,35 @@ def render_city_longform_16x9(
     filigrane = _load_filigrane_rgba(size_px=92, white_variant=True)
     cap_chunks, cap_bitmaps = _build_caption_bitmap_cache(W, H, words, tpl)
 
-    # Pre-build per-beat overlays + lazy-decoded video clip caches by (clip_idx, pw, ph)
-    clip_frame_cache: Dict[Tuple[int, int, int], List[np.ndarray]] = {}
-    beat_cache = []
+    # Stream-build per-beat overlays + single-active video clip cache to keep peak RAM < 600 MB on 1080p renders
+    active_clip_key: Optional[Tuple[int, int, int]] = None
+    active_clip_frames: List[np.ndarray] = []
+    active_beat_idx = -1
+    active_beat_bundle = None
     kb_sign = 1 if tpl.get("kb_direction", "push_in") == "push_in" else -1
     total_chapters = max(1, len(act_spans))
 
-    for b in beats:
+    def _load_beat_bundle(beat_obj: Dict[str, Any]):
+        nonlocal active_clip_key, active_clip_frames
         ov_bgr, ov_pre_u16, inv_u16, regions, layout = _prepare_beat_overlay_and_regions(
-            W, H, city, b, len(beats), total_chapters, tpl, filigrane
+            W, H, city, beat_obj, len(beats), total_chapters, tpl, filigrane
         )
         reg_sources = []
-        c_idx = int(b.get("clip_idx", -1))
+        c_idx = int(beat_obj.get("clip_idx", -1))
         for r_idx, (pl_idx, px, py, pw, ph) in enumerate(regions):
             if r_idx == 0 and c_idx >= 0 and c_idx < len(video_clips):
                 ckey = (c_idx, pw, ph)
-                if ckey not in clip_frame_cache:
-                    clip_frame_cache[ckey] = _load_video_clip_frames(video_clips[c_idx], pw, ph, max_frames=220)
-                if clip_frame_cache[ckey]:
-                    reg_sources.append(("video", clip_frame_cache[ckey], px, py, pw, ph, True))
+                if ckey != active_clip_key:
+                    active_clip_frames = []
+                    active_clip_frames = _load_video_clip_frames(video_clips[c_idx], pw, ph, max_frames=160)
+                    active_clip_key = ckey
+                if active_clip_frames:
+                    reg_sources.append(("video", active_clip_frames, px, py, pw, ph, True))
                     continue
             src_fit = _fit_cover_cv(plates[pl_idx], pw, ph)
-            push = ((b["beat_idx"] + r_idx) % 2 == 0) if kb_sign > 0 else ((b["beat_idx"] + r_idx) % 2 == 1)
+            push = ((beat_obj["beat_idx"] + r_idx) % 2 == 0) if kb_sign > 0 else ((beat_obj["beat_idx"] + r_idx) % 2 == 1)
             reg_sources.append(("photo", src_fit, px, py, pw, ph, push))
-        beat_cache.append((ov_bgr, ov_pre_u16, inv_u16, reg_sources, layout))
+        return ov_bgr, ov_pre_u16, inv_u16, reg_sources, layout
 
     n_frames = max(1, int(round(total_dur * fps)))
     cmd = [
@@ -928,7 +933,10 @@ def render_city_longform_16x9(
         el = t - beat["start"]
         prog = max(0.0, min(1.0, el / b_dur))
 
-        ov_bgr, ov_pre_u16, inv_u16, reg_sources, layout = beat_cache[b_ptr]
+        if b_ptr != active_beat_idx or active_beat_bundle is None:
+            active_beat_bundle = _load_beat_bundle(beat)
+            active_beat_idx = b_ptr
+        ov_bgr, ov_pre_u16, inv_u16, reg_sources, layout = active_beat_bundle
 
         if layout == "cinema_widescreen":
             kind, src_obj, px, py, pw, ph, push = reg_sources[0]
