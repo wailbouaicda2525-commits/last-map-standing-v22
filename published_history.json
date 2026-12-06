@@ -58,7 +58,8 @@
     "tiktok:mustafa_kemal_ataturk_1915_1938",
     "tiktok:catherine_the_great_russia_1762_1796",
     "tiktok:tokugawa_ieyasu_sekigahara_1543_1616",
-    "tiktok:charlemagne_carolingian_768_814"
+    "tiktok:charlemagne_carolingian_768_814",
+    "tiktok:leonardo_da_vinci_notebooks_1452_1519"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -114,11 +115,12 @@
     "He Defied Allied Partition and Rebuilt a Shattered Empire Into a Modern Republic",
     "A Minor German Princess Who Overthrew Her Husband and Expanded Russia to the Black Sea",
     "A Child Hostage Who Waited Forty Years to Forge 260 Years of Peace",
-    "He Waged 50 Campaigns to Forge Medieval Europe \u2014 Yet Barely Learned to Write"
+    "He Waged 50 Campaigns to Forge Medieval Europe \u2014 Yet Barely Learned to Write",
+    "Why the Greatest Mind of the Renaissance Left Almost Everything Unfinished"
   ],
-  "count": 59,
-  "last_updated_utc": "2026-12-06T13:18:12.872275+00:00",
-  "last_video_id": "6b1560948f3fff7d72f66c14",
+  "count": 60,
+  "last_updated_utc": "2026-12-06T17:34:15.818256+00:00",
+  "last_video_id": "6b159c97584d9bf481e15837",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -418,6 +420,14 @@
       "post_id": "6b1560948f3fff7d72f66c14",
       "scenario_id": "charlemagne_carolingian_768_814",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-06",
+      "utc": "17:34:15",
+      "due_at": "2026-12-06T17:36:27Z",
+      "post_id": "6b159c97584d9bf481e15837",
+      "scenario_id": "leonardo_da_vinci_notebooks_1452_1519",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -609,6 +619,13 @@
       "cover_file": "HX_TIKTOK_65S_charlemagne_carolingian_768_814.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-06T13:18:12.874222+00:00"
+    },
+    {
+      "scenario_id": "leonardo_da_vinci_notebooks_1452_1519",
+      "sha256": "c5f70e5ad54c4e47a1d0733c3d06323b254999fd098bfd0506d52c88eed90b88",
+      "cover_file": "HX_TIKTOK_65S_leonardo_da_vinci_notebooks_1452_1519.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-06T17:34:15.961960+00:00"
     }
   ]
 }
