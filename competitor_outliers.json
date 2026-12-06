@@ -1,17 +1,17 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-12-02T03:19:02Z",
+  "updated_utc": "2026-12-06T06:31:16Z",
   "outliers": [
     {
       "channel": "Johnny Harris",
-      "video_id": "20CgG5pUv9Q",
-      "title": "Why Egypt Guards This River With an Army",
-      "views": 3017817,
-      "median": 76084,
-      "multiplier": 39.66
+      "video_id": "i92uBelzEZc",
+      "title": "The REAL reason the ocean is rising",
+      "views": 319581,
+      "median": 63847,
+      "multiplier": 5.01
     }
   ],
   "top_outlier_patterns": [
-    "(39.66x) Why Egypt Guards This River With an Army"
+    "(5.01x) The REAL reason the ocean is rising"
   ]
 }
