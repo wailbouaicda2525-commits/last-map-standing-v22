@@ -56,7 +56,8 @@
     "tiktok:robert_oppenheimer_trinity_1942_1954",
     "fb_reel_65s:th_us_states_21f49fa",
     "tiktok:mustafa_kemal_ataturk_1915_1938",
-    "tiktok:catherine_the_great_russia_1762_1796"
+    "tiktok:catherine_the_great_russia_1762_1796",
+    "tiktok:tokugawa_ieyasu_sekigahara_1543_1616"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -110,11 +111,12 @@
     "He Built the Atomic Bomb in 27 Months \u2014 Then Lost His Security Clearance",
     "Raising a Family of 4 on $70K Across Every U.S. State \u2014 Who Makes It to Day 365?",
     "He Defied Allied Partition and Rebuilt a Shattered Empire Into a Modern Republic",
-    "A Minor German Princess Who Overthrew Her Husband and Expanded Russia to the Black Sea"
+    "A Minor German Princess Who Overthrew Her Husband and Expanded Russia to the Black Sea",
+    "A Child Hostage Who Waited Forty Years to Forge 260 Years of Peace"
   ],
-  "count": 57,
-  "last_updated_utc": "2026-12-05T17:34:13.728013+00:00",
-  "last_video_id": "6b144b156f7991d6c5c792df",
+  "count": 58,
+  "last_updated_utc": "2026-12-06T00:19:08.778660+00:00",
+  "last_video_id": "6b14a9fc1835e1e9e9fd5da2",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -398,6 +400,14 @@
       "post_id": "6b144b156f7991d6c5c792df",
       "scenario_id": "catherine_the_great_russia_1762_1796",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-06",
+      "utc": "00:19:08",
+      "due_at": "2026-12-06T00:29:02Z",
+      "post_id": "6b14a9fc1835e1e9e9fd5da2",
+      "scenario_id": "tokugawa_ieyasu_sekigahara_1543_1616",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -575,6 +585,13 @@
       "cover_file": "HX_TIKTOK_65S_catherine_the_great_russia_1762_1796.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-05T17:34:13.730985+00:00"
+    },
+    {
+      "scenario_id": "tokugawa_ieyasu_sekigahara_1543_1616",
+      "sha256": "04e674cda0de1dcae906fbc41abb2f837890caed60f96401ce9bcb6373484cc3",
+      "cover_file": "HX_TIKTOK_65S_tokugawa_ieyasu_sekigahara_1543_1616.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-06T00:19:08.781625+00:00"
     }
   ]
 }
