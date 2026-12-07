@@ -59,7 +59,8 @@
     "tiktok:catherine_the_great_russia_1762_1796",
     "tiktok:tokugawa_ieyasu_sekigahara_1543_1616",
     "tiktok:charlemagne_carolingian_768_814",
-    "tiktok:leonardo_da_vinci_notebooks_1452_1519"
+    "tiktok:leonardo_da_vinci_notebooks_1452_1519",
+    "tiktok:abraham_lincoln_union_1861_1865"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -116,11 +117,12 @@
     "A Minor German Princess Who Overthrew Her Husband and Expanded Russia to the Black Sea",
     "A Child Hostage Who Waited Forty Years to Forge 260 Years of Peace",
     "He Waged 50 Campaigns to Forge Medieval Europe \u2014 Yet Barely Learned to Write",
-    "Why the Greatest Mind of the Renaissance Left Almost Everything Unfinished"
+    "Why the Greatest Mind of the Renaissance Left Almost Everything Unfinished",
+    "He Lost Election After Election \u2014 Then Held a Fractured Nation Through Civil War"
   ],
-  "count": 60,
-  "last_updated_utc": "2026-12-06T17:34:15.818256+00:00",
-  "last_video_id": "6b159c97584d9bf481e15837",
+  "count": 61,
+  "last_updated_utc": "2026-12-07T00:19:14.912896+00:00",
+  "last_video_id": "6b15fb82e154bdb5d434e828",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -428,6 +430,14 @@
       "post_id": "6b159c97584d9bf481e15837",
       "scenario_id": "leonardo_da_vinci_notebooks_1452_1519",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-07",
+      "utc": "00:19:14",
+      "due_at": "2026-12-07T00:26:54Z",
+      "post_id": "6b15fb82e154bdb5d434e828",
+      "scenario_id": "abraham_lincoln_union_1861_1865",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -626,6 +636,13 @@
       "cover_file": "HX_TIKTOK_65S_leonardo_da_vinci_notebooks_1452_1519.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-06T17:34:15.961960+00:00"
+    },
+    {
+      "scenario_id": "abraham_lincoln_union_1861_1865",
+      "sha256": "953a516fcc407db9d2bfc8843ea992df62a792fee0545bad86ed15b231b89b94",
+      "cover_file": "HX_TIKTOK_65S_abraham_lincoln_union_1861_1865.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-07T00:19:14.915745+00:00"
     }
   ]
 }
