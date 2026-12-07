@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-06T06:31:26Z",
+  "updated_utc": "2026-12-07T06:31:22Z",
   "trends": {
-    "updated_utc": "2026-12-06T06:31:10Z",
-    "headline_ar": "نضال حسن يثير الجدل عالميًا",
+    "updated_utc": "2026-12-07T06:31:08Z",
+    "headline_ar": "نيدال حسن يثير جدلاً عالميًا",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How a declassified Cold‑War file links the 2009 Fort Hood shooting to a secret US‑Pakistan intel operation.",
-          "The hidden AI sabotage plot behind the British spy chief’s warning – what the archives reveal.",
-          "Warren Buffett’s covert ties to the 2026 Ramayana film financing – a Cold‑War money‑laundering saga."
+          "Declassified: How Cold War spy networks inspired the 2009 Fort Hood shooter's tactics.",
+          "The hidden CIA file linking Nidal Hasan's radicalization to Soviet-era Afghan training.",
+          "Chuck Schumer's secret role in a 1970s covert operation that reshaped US intelligence policy."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "The real‑life empire that inspired the new Ramayana (2026) – uncovering a lost South‑Asian dynasty.",
-          "Maatrubhumi’s ‘May War’ echoes the ancient Mahabharata’s peace treaty – a forgotten parallel.",
-          "What the 2026 death toll tells us about the fall of the Roman Empire’s last provinces."
+          "Ramayana's 2026 reboot reveals a forgotten Bronze Age empire that mirrors today's India-Pakistan border clash.",
+          "Maatrubhumi's war story uncovers an ancient South Asian kingdom that vanished after a 15th-century plague.",
+          "The rise of .xxx domains parallels the Roman Empire's fall: how forbidden content reshapes cultural power."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "If the Strait of Hormuz closed tomorrow – a map‑by‑map simulation of global oil flow after Iran’s tankers strike.",
-          "What if Israel’s coalition collapsed on Dec 6? Redrawing the Middle‑East map in real time.",
-          "A ‘what‑if’ scenario: Russia’s nuclear research hub destroyed – how neighboring borders would shift."
+          "What if Warren Buffett's Berkshire owned the entire Midwest? A map-by-map analysis of wealth-driven borders.",
+          "Projected 2026 death-rate heat map: how demographic shifts could redraw Africa's political boundaries.",
+          "If the 2026 'You Can See Everything' surveillance grid became a sovereign state, which countries would lose territory?"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "AI‑overlord spy chief orders a robot army to ‘fix’ the world – cartoon chaos meets AP’s warning.",
-          "Cartoon miners in Pakistan get kidnapped by AI‑controlled drones – a satirical take on the copper‑gold raid.",
-          "The ‘Strait of Hormuz’ becomes a giant water slide for AI‑driven oil tankers – a goofy 3D parody."
+          "A 3-minute 3D cartoon where Nidal Hasan is a glitchy AI bot that keeps rebooting the 'terror-trend' algorithm.",
+          "Satirical episode: Chuck Schumer (a mash-up of Schumer and a meme lord) tries to legislate the .xxx internet kingdom.",
+          "Cartoon showdown: Emma Corrin's hologram battles a rogue 'You Can See Everything' drone over a virtual Hollywood set."
         ]
       },
-      "top_global_headline_ar": "نضال حسن يثير الجدل عالميًا"
+      "top_global_headline_ar": "نيدال حسن يثير جدلاً عالميًا"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-06T06:31:16Z",
-    "total_outliers": 7,
+    "updated_utc": "2026-12-07T06:31:13Z",
+    "total_outliers": 9,
     "top_outliers": [
-      {
-        "channel": "Nutshell Animations",
-        "video_id": "yJ2hgJHv_hA",
-        "title": "Hello Mom ❤️ (Animation Meme) Anim: Mansurella #shorts",
-        "views": 11488940,
-        "median": 1341674,
-        "multiplier": 8.56
-      },
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "The REAL reason the ocean is rising",
-        "views": 319581,
-        "median": 63847,
-        "multiplier": 5.01
+        "views": 752121,
+        "median": 64155,
+        "multiplier": 11.72
       },
       {
         "channel": "Nutshell Animations",
-        "video_id": "lqkq_FlzQn4",
-        "title": "Ouch 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 5397189,
-        "median": 1341674,
-        "multiplier": 4.02
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "IaXKgPdoZwQ",
-        "title": "People are reporting Ozempic babies now...",
-        "views": 904931,
-        "median": 237839,
-        "multiplier": 3.8
+        "video_id": "yJ2hgJHv_hA",
+        "title": "Hello Mom ❤️ (Animation Meme) Anim: Mansurella #shorts",
+        "views": 12603924,
+        "median": 1365386,
+        "multiplier": 9.23
       },
       {
         "channel": "The Infographics Show",
         "video_id": "kC9QN-9591w",
         "title": "Adobe Is (Finally) Paying for Its Subscription Traps...",
-        "views": 790640,
-        "median": 237839,
-        "multiplier": 3.32
+        "views": 1412807,
+        "median": 253823,
+        "multiplier": 5.57
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "lqkq_FlzQn4",
+        "title": "Ouch 😅 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 5989475,
+        "median": 1365386,
+        "multiplier": 4.39
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "sNcRBg6qbM0",
+        "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 5608419,
+        "median": 1365386,
+        "multiplier": 4.11
       }
     ]
   }
