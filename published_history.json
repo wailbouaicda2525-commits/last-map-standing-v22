@@ -61,7 +61,8 @@
     "tiktok:charlemagne_carolingian_768_814",
     "tiktok:leonardo_da_vinci_notebooks_1452_1519",
     "tiktok:abraham_lincoln_union_1861_1865",
-    "tiktok:nikola_tesla_current_war_1856_1943"
+    "tiktok:nikola_tesla_current_war_1856_1943",
+    "tiktok:ashoka_kalinga_transformation_268bce_232bce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -120,11 +121,12 @@
     "He Waged 50 Campaigns to Forge Medieval Europe \u2014 Yet Barely Learned to Write",
     "Why the Greatest Mind of the Renaissance Left Almost Everything Unfinished",
     "He Lost Election After Election \u2014 Then Held a Fractured Nation Through Civil War",
-    "He Electrified the Modern World \u2014 and Died Alone in a Hotel Room"
+    "He Electrified the Modern World \u2014 and Died Alone in a Hotel Room",
+    "A Ruthless Conqueror Who Saw the Dead of Kalinga and Carved Peace Into Stone"
   ],
-  "count": 62,
-  "last_updated_utc": "2026-12-07T13:17:41.153289+00:00",
-  "last_video_id": "6b16b1f47757bacd00b5d9c9",
+  "count": 63,
+  "last_updated_utc": "2026-12-07T17:34:10.132311+00:00",
+  "last_video_id": "6b16ee116adf7a9748c897cc",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -448,6 +450,14 @@
       "post_id": "6b16b1f47757bacd00b5d9c9",
       "scenario_id": "nikola_tesla_current_war_1856_1943",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-07",
+      "utc": "17:34:10",
+      "due_at": "2026-12-07T17:35:14Z",
+      "post_id": "6b16ee116adf7a9748c897cc",
+      "scenario_id": "ashoka_kalinga_transformation_268bce_232bce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -660,6 +670,13 @@
       "cover_file": "HX_TIKTOK_65S_nikola_tesla_current_war_1856_1943.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-07T13:17:41.155359+00:00"
+    },
+    {
+      "scenario_id": "ashoka_kalinga_transformation_268bce_232bce",
+      "sha256": "3f4f7007ae000a6bba37237c6ab2266aceac40a02f77af4f94cf48a9a2ec5172",
+      "cover_file": "HX_TIKTOK_65S_ashoka_kalinga_transformation_268bce_232bce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-07T17:34:10.134770+00:00"
     }
   ]
 }
