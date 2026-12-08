@@ -63,7 +63,8 @@
     "tiktok:abraham_lincoln_union_1861_1865",
     "tiktok:nikola_tesla_current_war_1856_1943",
     "tiktok:ashoka_kalinga_transformation_268bce_232bce",
-    "tiktok:qin_shi_huang_unification_247bce_210bce"
+    "tiktok:qin_shi_huang_unification_247bce_210bce",
+    "tiktok:joan_of_arc_orleans_1412_1431"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -124,11 +125,12 @@
     "He Lost Election After Election \u2014 Then Held a Fractured Nation Through Civil War",
     "He Electrified the Modern World \u2014 and Died Alone in a Hotel Room",
     "A Ruthless Conqueror Who Saw the Dead of Kalinga and Carved Peace Into Stone",
-    "He Unified China With One Script and One Wheel Width \u2014 While Seeking Immortality"
+    "He Unified China With One Script and One Wheel Width \u2014 While Seeking Immortality",
+    "A Teenage Peasant Who Broke the Siege of Orleans in Nine Days \u2014 Then Burned at 19"
   ],
-  "count": 64,
-  "last_updated_utc": "2026-12-08T00:19:03.202823+00:00",
-  "last_video_id": "6b174cf6b97aa26dc90b0353",
+  "count": 65,
+  "last_updated_utc": "2026-12-08T13:17:56.523025+00:00",
+  "last_video_id": "6b18038367ab4c31dcadd8b0",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -468,6 +470,14 @@
       "post_id": "6b174cf6b97aa26dc90b0353",
       "scenario_id": "qin_shi_huang_unification_247bce_210bce",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-08",
+      "utc": "13:17:56",
+      "due_at": "2026-12-08T13:26:14Z",
+      "post_id": "6b18038367ab4c31dcadd8b0",
+      "scenario_id": "joan_of_arc_orleans_1412_1431",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -694,6 +704,13 @@
       "cover_file": "HX_TIKTOK_65S_qin_shi_huang_unification_247bce_210bce.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-08T00:19:03.205552+00:00"
+    },
+    {
+      "scenario_id": "joan_of_arc_orleans_1412_1431",
+      "sha256": "cd7e26ad8dbd1703976fc7595d1a48cf6b1bf37184afd5cce6e6b8122ccb81ac",
+      "cover_file": "HX_TIKTOK_65S_joan_of_arc_orleans_1412_1431.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-08T13:17:56.525315+00:00"
     }
   ]
 }
