@@ -62,7 +62,8 @@
     "tiktok:leonardo_da_vinci_notebooks_1452_1519",
     "tiktok:abraham_lincoln_union_1861_1865",
     "tiktok:nikola_tesla_current_war_1856_1943",
-    "tiktok:ashoka_kalinga_transformation_268bce_232bce"
+    "tiktok:ashoka_kalinga_transformation_268bce_232bce",
+    "tiktok:qin_shi_huang_unification_247bce_210bce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -122,11 +123,12 @@
     "Why the Greatest Mind of the Renaissance Left Almost Everything Unfinished",
     "He Lost Election After Election \u2014 Then Held a Fractured Nation Through Civil War",
     "He Electrified the Modern World \u2014 and Died Alone in a Hotel Room",
-    "A Ruthless Conqueror Who Saw the Dead of Kalinga and Carved Peace Into Stone"
+    "A Ruthless Conqueror Who Saw the Dead of Kalinga and Carved Peace Into Stone",
+    "He Unified China With One Script and One Wheel Width \u2014 While Seeking Immortality"
   ],
-  "count": 63,
-  "last_updated_utc": "2026-12-07T17:34:10.132311+00:00",
-  "last_video_id": "6b16ee116adf7a9748c897cc",
+  "count": 64,
+  "last_updated_utc": "2026-12-08T00:19:03.202823+00:00",
+  "last_video_id": "6b174cf6b97aa26dc90b0353",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -458,6 +460,14 @@
       "post_id": "6b16ee116adf7a9748c897cc",
       "scenario_id": "ashoka_kalinga_transformation_268bce_232bce",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-08",
+      "utc": "00:19:03",
+      "due_at": "2026-12-08T00:29:00Z",
+      "post_id": "6b174cf6b97aa26dc90b0353",
+      "scenario_id": "qin_shi_huang_unification_247bce_210bce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -677,6 +687,13 @@
       "cover_file": "HX_TIKTOK_65S_ashoka_kalinga_transformation_268bce_232bce.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-07T17:34:10.134770+00:00"
+    },
+    {
+      "scenario_id": "qin_shi_huang_unification_247bce_210bce",
+      "sha256": "d0e5a3bd660adf25c2fbe48ddf1fe33bf32afb15987263d73a83237c7296205a",
+      "cover_file": "HX_TIKTOK_65S_qin_shi_huang_unification_247bce_210bce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-08T00:19:03.205552+00:00"
     }
   ]
 }
