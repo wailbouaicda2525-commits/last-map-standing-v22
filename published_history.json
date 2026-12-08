@@ -64,7 +64,8 @@
     "tiktok:nikola_tesla_current_war_1856_1943",
     "tiktok:ashoka_kalinga_transformation_268bce_232bce",
     "tiktok:qin_shi_huang_unification_247bce_210bce",
-    "tiktok:joan_of_arc_orleans_1412_1431"
+    "tiktok:joan_of_arc_orleans_1412_1431",
+    "tiktok:niccolo_machiavelli_florence_1469_1527"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -126,11 +127,12 @@
     "He Electrified the Modern World \u2014 and Died Alone in a Hotel Room",
     "A Ruthless Conqueror Who Saw the Dead of Kalinga and Carved Peace Into Stone",
     "He Unified China With One Script and One Wheel Width \u2014 While Seeking Immortality",
-    "A Teenage Peasant Who Broke the Siege of Orleans in Nine Days \u2014 Then Burned at 19"
+    "A Teenage Peasant Who Broke the Siege of Orleans in Nine Days \u2014 Then Burned at 19",
+    "Tortured by the Medici, He Wrote the Most Brutally Honest Book About Power"
   ],
-  "count": 65,
-  "last_updated_utc": "2026-12-08T13:17:56.523025+00:00",
-  "last_video_id": "6b18038367ab4c31dcadd8b0",
+  "count": 66,
+  "last_updated_utc": "2026-12-08T17:33:54.026741+00:00",
+  "last_video_id": "6b183f81972b31be513031fa",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -478,6 +480,14 @@
       "post_id": "6b18038367ab4c31dcadd8b0",
       "scenario_id": "joan_of_arc_orleans_1412_1431",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-08",
+      "utc": "17:33:54",
+      "due_at": "2026-12-08T17:40:02Z",
+      "post_id": "6b183f81972b31be513031fa",
+      "scenario_id": "niccolo_machiavelli_florence_1469_1527",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -711,6 +721,13 @@
       "cover_file": "HX_TIKTOK_65S_joan_of_arc_orleans_1412_1431.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-08T13:17:56.525315+00:00"
+    },
+    {
+      "scenario_id": "niccolo_machiavelli_florence_1469_1527",
+      "sha256": "adac6975704777fc3f39cd8e77f60ea8804b601cbada70e55ee068eb4383d0c8",
+      "cover_file": "HX_TIKTOK_65S_niccolo_machiavelli_florence_1469_1527.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-08T17:33:54.029014+00:00"
     }
   ]
 }
