@@ -263,7 +263,7 @@
     },
     "locked_v40": false,
     "ab_version": "v31",
-    "ab_status": "TESTING",
+    "ab_status": "WINNER_LOCKED",
     "variant_started_utc": "2026-12-07T21:26:11Z",
     "variant_start_views": 2,
     "ab_results": {
@@ -280,9 +280,16 @@
         "hours": 24.0,
         "vph": 0.042,
         "ended_utc": "2026-12-07T21:26:07Z"
+      },
+      "C": {
+        "title": "The 90‑Day Exodus of the Ghost City",
+        "views_gained": 1,
+        "hours": 24.0,
+        "vph": 0.042,
+        "ended_utc": "2026-12-08T21:26:03Z"
       }
     },
-    "active_variant": 2,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -303,6 +310,7 @@
         "new_title": "The 90‑Day Exodus of the Ghost City",
         "new_thumb": "state/v30_ab/CVK5lSooLQA/thumb_C_v31.jpg"
       }
-    ]
+    ],
+    "winner_variant": "B"
   }
 }
