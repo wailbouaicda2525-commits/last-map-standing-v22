@@ -168,9 +168,9 @@ def _facebook_reels_warmup_slot_available(dry_run: bool) -> bool:
     except ValueError:
         cap = 0
     try:
-        weekly_cap = max(0, int(os.environ.get("FB_WARMUP_WEEKLY_CAP", "30") or 0))
+        weekly_cap = max(0, int(os.environ.get("FB_WARMUP_WEEKLY_CAP", "0") or 0))
     except ValueError:
-        weekly_cap = 30
+        weekly_cap = 0
     if slot and any(r.get("slot") == slot for r in today_rows):
         print(f"[FB WARM-UP GUARD] Slot {slot} already published today — clean no-op.", flush=True)
         return False
