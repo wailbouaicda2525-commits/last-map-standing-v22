@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-07T06:31:22Z",
+  "updated_utc": "2026-12-08T06:31:28Z",
   "trends": {
-    "updated_utc": "2026-12-07T06:31:08Z",
-    "headline_ar": "نيدال حسن يثير جدلاً عالميًا",
+    "updated_utc": "2026-12-08T06:31:11Z",
+    "headline_ar": "قُتل جاكي جيه كاي ليانغ يثير ضجة عالمية",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Declassified: How Cold War spy networks inspired the 2009 Fort Hood shooter's tactics.",
-          "The hidden CIA file linking Nidal Hasan's radicalization to Soviet-era Afghan training.",
-          "Chuck Schumer's secret role in a 1970s covert operation that reshaped US intelligence policy."
+          "The secret CIA dossier on the Jacky Jie Cai Liang killing: Cold War‑era Chinese espionage finally declassified.",
+          "How Nidal Hasan’s 2022 files reveal a hidden link to a covert Israeli‑American weapons program.",
+          "The Eisenkot‑Biden back‑channel: undisclosed intel that could reshape the Middle‑East power balance."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana's 2026 reboot reveals a forgotten Bronze Age empire that mirrors today's India-Pakistan border clash.",
-          "Maatrubhumi's war story uncovers an ancient South Asian kingdom that vanished after a 15th-century plague.",
-          "The rise of .xxx domains parallels the Roman Empire's fall: how forbidden content reshapes cultural power."
+          "Ramayana 2026: What the new film uncovers about forgotten Vedic warfare tactics.",
+          "Maatrubhumi’s ‘May War’ – tracing the ancient South‑Asian peace treaty that inspired today’s ceasefire talks.",
+          "From the list of highest‑grossing Indian films to the lost empire of Kalinga: a hidden economic empire revealed."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if Warren Buffett's Berkshire owned the entire Midwest? A map-by-map analysis of wealth-driven borders.",
-          "Projected 2026 death-rate heat map: how demographic shifts could redraw Africa's political boundaries.",
-          "If the 2026 'You Can See Everything' surveillance grid became a sovereign state, which countries would lose territory?"
+          "If Israel’s Eisenkot succeeds: a speculative map of a new ‘Greater Levant’ after 2027 elections.",
+          "Germany’s unified candidate scenario – how a single party could redraw the EU’s eastern border.",
+          "Deaths in 2026 demographic shock: projecting the next decade’s shifting nation‑state populations."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "A 3-minute 3D cartoon where Nidal Hasan is a glitchy AI bot that keeps rebooting the 'terror-trend' algorithm.",
-          "Satirical episode: Chuck Schumer (a mash-up of Schumer and a meme lord) tries to legislate the .xxx internet kingdom.",
-          "Cartoon showdown: Emma Corrin's hologram battles a rogue 'You Can See Everything' drone over a virtual Hollywood set."
+          "3‑D cartoon of a .xxx domain virus that hijacks AI influencers for a viral dance challenge.",
+          "Space mirror named after a LOTR character goes rogue, blinding pilots – parody of sci‑fi hype.",
+          "Satire of the .xyz internet craze: a town where every resident’s name ends in .xyz and chaos ensues."
         ]
       },
-      "top_global_headline_ar": "نيدال حسن يثير جدلاً عالميًا"
+      "top_global_headline_ar": "قُتل جاكي جيه كاي ليانغ يثير ضجة عالمية"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-07T06:31:13Z",
-    "total_outliers": 9,
+    "updated_utc": "2026-12-08T06:31:18Z",
+    "total_outliers": 8,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "The REAL reason the ocean is rising",
-        "views": 752121,
-        "median": 64155,
-        "multiplier": 11.72
+        "views": 1059487,
+        "median": 64506,
+        "multiplier": 16.42
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "yJ2hgJHv_hA",
         "title": "Hello Mom ❤️ (Animation Meme) Anim: Mansurella #shorts",
-        "views": 12603924,
-        "median": 1365386,
-        "multiplier": 9.23
+        "views": 13102134,
+        "median": 1775181,
+        "multiplier": 7.38
       },
       {
         "channel": "The Infographics Show",
         "video_id": "kC9QN-9591w",
         "title": "Adobe Is (Finally) Paying for Its Subscription Traps...",
-        "views": 1412807,
-        "median": 253823,
-        "multiplier": 5.57
-      },
-      {
-        "channel": "Nutshell Animations",
-        "video_id": "lqkq_FlzQn4",
-        "title": "Ouch 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 5989475,
-        "median": 1365386,
-        "multiplier": 4.39
+        "views": 1880510,
+        "median": 280865,
+        "multiplier": 6.7
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "sNcRBg6qbM0",
         "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 5608419,
-        "median": 1365386,
-        "multiplier": 4.11
+        "views": 5854709,
+        "median": 1775181,
+        "multiplier": 3.3
+      },
+      {
+        "channel": "The Infographics Show",
+        "video_id": "IaXKgPdoZwQ",
+        "title": "People are reporting Ozempic babies now...",
+        "views": 909147,
+        "median": 280865,
+        "multiplier": 3.24
       }
     ]
   }
