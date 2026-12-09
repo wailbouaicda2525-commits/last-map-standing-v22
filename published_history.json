@@ -66,7 +66,8 @@
     "tiktok:qin_shi_huang_unification_247bce_210bce",
     "tiktok:joan_of_arc_orleans_1412_1431",
     "tiktok:niccolo_machiavelli_florence_1469_1527",
-    "tiktok:peter_the_great_st_petersburg_1672_1725"
+    "tiktok:peter_the_great_st_petersburg_1672_1725",
+    "tiktok:otto_von_bismarck_realpolitik_1862_1898"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -130,11 +131,12 @@
     "He Unified China With One Script and One Wheel Width \u2014 While Seeking Immortality",
     "A Teenage Peasant Who Broke the Siege of Orleans in Nine Days \u2014 Then Burned at 19",
     "Tortured by the Medici, He Wrote the Most Brutally Honest Book About Power",
-    "The Tsar Who Worked Incognito in Dutch Shipyards and Built a Capital on a Swamp"
+    "The Tsar Who Worked Incognito in Dutch Shipyards and Built a Capital on a Swamp",
+    "The Iron Chancellor Who United Germany in Three Wars \u2014 Then Predicted World War I"
   ],
-  "count": 67,
-  "last_updated_utc": "2026-12-09T00:18:33.211778+00:00",
-  "last_video_id": "6b189e58b87eb98b6da988a9",
+  "count": 68,
+  "last_updated_utc": "2026-12-09T04:57:41.320871+00:00",
+  "last_video_id": "6b18dfc46c8b830c75fd2b4b",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -498,6 +500,14 @@
       "post_id": "6b189e58b87eb98b6da988a9",
       "scenario_id": "peter_the_great_st_petersburg_1672_1725",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-09",
+      "utc": "04:57:41",
+      "due_at": "2026-12-09T04:59:05Z",
+      "post_id": "6b18dfc46c8b830c75fd2b4b",
+      "scenario_id": "otto_von_bismarck_realpolitik_1862_1898",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -745,6 +755,13 @@
       "cover_file": "HX_TIKTOK_65S_peter_the_great_st_petersburg_1672_1725.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-09T00:18:33.214790+00:00"
+    },
+    {
+      "scenario_id": "otto_von_bismarck_realpolitik_1862_1898",
+      "sha256": "ad6ccef5b0a661cd99473be5422c641385fe83e0409135045f9384402cd52262",
+      "cover_file": "HX_TIKTOK_65S_otto_von_bismarck_realpolitik_1862_1898.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-09T04:57:41.323456+00:00"
     }
   ]
 }
