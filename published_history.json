@@ -65,7 +65,8 @@
     "tiktok:ashoka_kalinga_transformation_268bce_232bce",
     "tiktok:qin_shi_huang_unification_247bce_210bce",
     "tiktok:joan_of_arc_orleans_1412_1431",
-    "tiktok:niccolo_machiavelli_florence_1469_1527"
+    "tiktok:niccolo_machiavelli_florence_1469_1527",
+    "tiktok:peter_the_great_st_petersburg_1672_1725"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -128,11 +129,12 @@
     "A Ruthless Conqueror Who Saw the Dead of Kalinga and Carved Peace Into Stone",
     "He Unified China With One Script and One Wheel Width \u2014 While Seeking Immortality",
     "A Teenage Peasant Who Broke the Siege of Orleans in Nine Days \u2014 Then Burned at 19",
-    "Tortured by the Medici, He Wrote the Most Brutally Honest Book About Power"
+    "Tortured by the Medici, He Wrote the Most Brutally Honest Book About Power",
+    "The Tsar Who Worked Incognito in Dutch Shipyards and Built a Capital on a Swamp"
   ],
-  "count": 66,
-  "last_updated_utc": "2026-12-08T17:33:54.026741+00:00",
-  "last_video_id": "6b183f81972b31be513031fa",
+  "count": 67,
+  "last_updated_utc": "2026-12-09T00:18:33.211778+00:00",
+  "last_video_id": "6b189e58b87eb98b6da988a9",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -488,6 +490,14 @@
       "post_id": "6b183f81972b31be513031fa",
       "scenario_id": "niccolo_machiavelli_florence_1469_1527",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-09",
+      "utc": "00:18:33",
+      "due_at": "2026-12-09T00:21:39Z",
+      "post_id": "6b189e58b87eb98b6da988a9",
+      "scenario_id": "peter_the_great_st_petersburg_1672_1725",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -728,6 +738,13 @@
       "cover_file": "HX_TIKTOK_65S_niccolo_machiavelli_florence_1469_1527.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-08T17:33:54.029014+00:00"
+    },
+    {
+      "scenario_id": "peter_the_great_st_petersburg_1672_1725",
+      "sha256": "6427b8154b425c593075492e5a1e08c8392ee0aaef7978a42ef060754eae973f",
+      "cover_file": "HX_TIKTOK_65S_peter_the_great_st_petersburg_1672_1725.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-09T00:18:33.214790+00:00"
     }
   ]
 }
