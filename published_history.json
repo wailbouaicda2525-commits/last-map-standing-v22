@@ -68,7 +68,8 @@
     "tiktok:niccolo_machiavelli_florence_1469_1527",
     "tiktok:peter_the_great_st_petersburg_1672_1725",
     "tiktok:otto_von_bismarck_realpolitik_1862_1898",
-    "tiktok:sun_tzu_art_of_war_544bce_496bce"
+    "tiktok:sun_tzu_art_of_war_544bce_496bce",
+    "tiktok:marcus_aurelius_meditations_121_180"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -134,11 +135,12 @@
     "Tortured by the Medici, He Wrote the Most Brutally Honest Book About Power",
     "The Tsar Who Worked Incognito in Dutch Shipyards and Built a Capital on a Swamp",
     "The Iron Chancellor Who United Germany in Three Wars \u2014 Then Predicted World War I",
-    "The Ancient General Who Argued the Greatest Victory Wins Without Fighting"
+    "The Ancient General Who Argued the Greatest Victory Wins Without Fighting",
+    "He Ruled the Roman Empire During Plague and War \u2014 While Writing Secret Notes to Himself"
   ],
-  "count": 69,
-  "last_updated_utc": "2026-12-09T09:37:38.287470+00:00",
-  "last_video_id": "6b1921611e49d360850a8435",
+  "count": 70,
+  "last_updated_utc": "2026-12-09T14:18:38.919973+00:00",
+  "last_video_id": "6b19633e3d4cbb6b7bdc2ec3",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -518,6 +520,14 @@
       "post_id": "6b1921611e49d360850a8435",
       "scenario_id": "sun_tzu_art_of_war_544bce_496bce",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-09",
+      "utc": "14:18:38",
+      "due_at": "2026-12-09T14:23:19Z",
+      "post_id": "6b19633e3d4cbb6b7bdc2ec3",
+      "scenario_id": "marcus_aurelius_meditations_121_180",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -779,6 +789,13 @@
       "cover_file": "HX_TIKTOK_65S_sun_tzu_art_of_war_544bce_496bce.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-09T09:37:38.289549+00:00"
+    },
+    {
+      "scenario_id": "marcus_aurelius_meditations_121_180",
+      "sha256": "01d0b76c7c0b76745232a7cf73a4b0786b3d60a3afd9139a0ac50f18024d9fb8",
+      "cover_file": "HX_TIKTOK_65S_marcus_aurelius_meditations_121_180.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-09T14:18:38.923232+00:00"
     }
   ]
 }
