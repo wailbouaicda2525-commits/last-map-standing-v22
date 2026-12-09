@@ -69,7 +69,8 @@
     "tiktok:peter_the_great_st_petersburg_1672_1725",
     "tiktok:otto_von_bismarck_realpolitik_1862_1898",
     "tiktok:sun_tzu_art_of_war_544bce_496bce",
-    "tiktok:marcus_aurelius_meditations_121_180"
+    "tiktok:marcus_aurelius_meditations_121_180",
+    "tiktok:tamerlane_timur_samarkand_1336_1405"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -136,11 +137,12 @@
     "The Tsar Who Worked Incognito in Dutch Shipyards and Built a Capital on a Swamp",
     "The Iron Chancellor Who United Germany in Three Wars \u2014 Then Predicted World War I",
     "The Ancient General Who Argued the Greatest Victory Wins Without Fighting",
-    "He Ruled the Roman Empire During Plague and War \u2014 While Writing Secret Notes to Himself"
+    "He Ruled the Roman Empire During Plague and War \u2014 While Writing Secret Notes to Himself",
+    "A Limping Steppe Warrior Who Never Lost a Battle \u2014 and Built Samarkand From Ruins"
   ],
-  "count": 70,
-  "last_updated_utc": "2026-12-09T14:18:38.919973+00:00",
-  "last_video_id": "6b19633e3d4cbb6b7bdc2ec3",
+  "count": 71,
+  "last_updated_utc": "2026-12-09T18:58:50.033924+00:00",
+  "last_video_id": "6b19a4e95a3ac088e65c29e9",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -528,6 +530,14 @@
       "post_id": "6b19633e3d4cbb6b7bdc2ec3",
       "scenario_id": "marcus_aurelius_meditations_121_180",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-09",
+      "utc": "18:58:50",
+      "due_at": "2026-12-09T19:08:04Z",
+      "post_id": "6b19a4e95a3ac088e65c29e9",
+      "scenario_id": "tamerlane_timur_samarkand_1336_1405",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -796,6 +806,13 @@
       "cover_file": "HX_TIKTOK_65S_marcus_aurelius_meditations_121_180.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-09T14:18:38.923232+00:00"
+    },
+    {
+      "scenario_id": "tamerlane_timur_samarkand_1336_1405",
+      "sha256": "06a862838cf6e60a44f7e862b1ebef643210ecde62ceb2d5fe762212b3211f71",
+      "cover_file": "HX_TIKTOK_65S_tamerlane_timur_samarkand_1336_1405.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-09T18:58:50.036843+00:00"
     }
   ]
 }
