@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-09T06:31:26Z",
+  "updated_utc": "2026-12-10T06:31:31Z",
   "trends": {
-    "updated_utc": "2026-12-09T06:31:11Z",
-    "headline_ar": "تراكم بدائي يثير اهتمام عالمي كبير",
+    "updated_utc": "2026-12-10T06:31:15Z",
+    "headline_ar": "ارتفاع الاهتمام بالتراكم البدائي",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How the CIA’s secret ‘primitive accumulation’ ops of the 1950s set the stage for today’s tech monopolies.",
-          "Declassified: Frank Miller’s Cold War comics were a covert propaganda tool for US intel.",
-          "The hidden dossier on the killing of Jacky Jie Cai Liang – a spy‑war flashpoint that reshaped Southeast Asian alliances."
+          "Cold War intel behind the rise of primitive accumulation: declassified Soviet economic espionage",
+          "Frank Miller’s dystopian comics as covert propaganda in the US‑Soviet rivalry",
+          "The secret .xxx domain war: how the Cold War’s cyber‑shadow lives on today"
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana 2026: What the new film reveals about forgotten dynastic wars that echo modern power struggles.",
-          "Alexandria Ocasio‑Cortez’s name revisited: tracing the ancient Library of Alexandria’s lost political playbooks.",
-          "Maatrubhumi’s ‘May War Rest in Peace’ – uncovering a 17th‑century Indian peace treaty that pre‑dated the Treaty of Westphalia."
+          "Ancient humans vs. a 2.6‑million‑year‑old elephant: the forgotten ‘megafauna war’ that shaped early societies",
+          "Ramayana 2026 film uncovers lost Vedic battle tactics that mirror modern geopolitics",
+          "Velociraptor diversity revealed: what the new fossils tell us about the real ‘dinosaur empire’"
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the Saudi Kingdom Tower never fell? Redrawing the Gulf’s economic map in a post‑attack scenario.",
-          "Russia’s covert campaign against London’s financial district: a speculative map of Europe’s new power borders.",
-          "If the US Senate had rejected Trump’s Saudi nuclear deal, how would the Middle East’s alliance grid look today?"
+          "What if the BepiColombo Mercury outpost became a sovereign micro‑state?",
+          "Jeff Bezos’ orbital city: a map‑changing scenario for Earth’s territorial claims",
+          "The .xyz vs .xxx domain clash: could internet TLDs redraw digital borders?"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon of Ulrich Siegmund’s AfD rise: a far‑right hamster in a hamster‑wheel of EU politics.",
-          "Satire: Trump’s ‘third‑country deportation’ policy turned into a reality‑TV game show run by alien bots.",
-          "Space telescope’s first images become a cosmic meme war – scientists vs. influencers in a viral cartoon showdown."
+          "Avengers: Doomsday meets AI‑run apocalypse – a 3‑minute satire of superhero burnout",
+          "Meteor shower party gone wrong: cartoon characters chase 120 shooting stars and end up in a viral meme",
+          "NASA’s Moon Base habitat module turned into a reality‑TV showdown with alien roommates"
         ]
       },
-      "top_global_headline_ar": "تراكم بدائي يثير اهتمام عالمي كبير"
+      "top_global_headline_ar": "ارتفاع الاهتمام بالتراكم البدائي"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-09T06:31:17Z",
-    "total_outliers": 7,
+    "updated_utc": "2026-12-10T06:31:21Z",
+    "total_outliers": 8,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "The REAL reason the ocean is rising",
-        "views": 1226513,
-        "median": 53576,
-        "multiplier": 22.89
+        "views": 1337660,
+        "median": 53863,
+        "multiplier": 24.83
       },
       {
         "channel": "The Infographics Show",
         "video_id": "kC9QN-9591w",
         "title": "Adobe Is (Finally) Paying for Its Subscription Traps...",
-        "views": 2130923,
-        "median": 261064,
-        "multiplier": 8.16
+        "views": 2319225,
+        "median": 262258,
+        "multiplier": 8.84
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "sNcRBg6qbM0",
         "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6159843,
-        "median": 1253599,
-        "multiplier": 4.91
+        "views": 6410133,
+        "median": 1294650,
+        "multiplier": 4.95
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mqeDfQ9U4S0",
         "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 5374425,
-        "median": 1253599,
-        "multiplier": 4.29
+        "views": 5700938,
+        "median": 1294650,
+        "multiplier": 4.4
       },
       {
         "channel": "The Infographics Show",
         "video_id": "DGPt7QEc0lc",
         "title": "Real Reason War in Ukraine is Still Not Over",
-        "views": 721535,
-        "median": 261064,
-        "multiplier": 2.76
+        "views": 740930,
+        "median": 262258,
+        "multiplier": 2.83
       }
     ]
   }
