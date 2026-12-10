@@ -74,7 +74,8 @@
     "tiktok:mehmed_ii_constantinople_1432_1481",
     "tiktok:yi_sun_sin_korea_navy_1545_1598",
     "tiktok:spartacus_thracian_rebellion_73bce_71bce",
-    "tiktok:kublai_khan_yuan_china_1215_1294"
+    "tiktok:kublai_khan_yuan_china_1215_1294",
+    "tiktok:simon_bolivar_liberator_1783_1830"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -146,11 +147,12 @@
     "At Twenty-One He Hauled 70 Warships Over a Mountain to Capture Constantinople",
     "Tortured by His Own King, He Won 13 Against 130+ Warships Without Losing a Single Ship",
     "Seventy Gladiators With Kitchen Knives Built an Army That Terrified Rome",
-    "Genghis Khan's Grandson Conquered All of China \u2014 Then Lost Two Fleets to Typhoons"
+    "Genghis Khan's Grandson Conquered All of China \u2014 Then Lost Two Fleets to Typhoons",
+    "He Freed Six Nations Across the Andes \u2014 Then Died Saying He Had Ploughed the Sea"
   ],
-  "count": 75,
-  "last_updated_utc": "2026-12-10T14:18:42.543866+00:00",
-  "last_video_id": "6b1ab4c222d2ae62c4c53560",
+  "count": 76,
+  "last_updated_utc": "2026-12-10T18:58:44.031736+00:00",
+  "last_video_id": "6b1af661f45da9b16e718e60",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -578,6 +580,14 @@
       "post_id": "6b1ab4c222d2ae62c4c53560",
       "scenario_id": "kublai_khan_yuan_china_1215_1294",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "18:58:44",
+      "due_at": "2026-12-10T19:03:45Z",
+      "post_id": "6b1af661f45da9b16e718e60",
+      "scenario_id": "simon_bolivar_liberator_1783_1830",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -881,6 +891,13 @@
       "cover_file": "HX_TIKTOK_65S_kublai_khan_yuan_china_1215_1294.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-10T14:18:42.547193+00:00"
+    },
+    {
+      "scenario_id": "simon_bolivar_liberator_1783_1830",
+      "sha256": "3a7cedfadeb70b641c64be270e162bd958e0f41dc136650cf9ad8cf57c220b2f",
+      "cover_file": "HX_TIKTOK_65S_simon_bolivar_liberator_1783_1830.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-10T18:58:44.038512+00:00"
     }
   ]
 }
