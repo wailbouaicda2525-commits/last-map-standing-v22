@@ -73,7 +73,8 @@
     "tiktok:tamerlane_timur_samarkand_1336_1405",
     "tiktok:mehmed_ii_constantinople_1432_1481",
     "tiktok:yi_sun_sin_korea_navy_1545_1598",
-    "tiktok:spartacus_thracian_rebellion_73bce_71bce"
+    "tiktok:spartacus_thracian_rebellion_73bce_71bce",
+    "tiktok:kublai_khan_yuan_china_1215_1294"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -144,11 +145,12 @@
     "A Limping Steppe Warrior Who Never Lost a Battle \u2014 and Built Samarkand From Ruins",
     "At Twenty-One He Hauled 70 Warships Over a Mountain to Capture Constantinople",
     "Tortured by His Own King, He Won 13 Against 130+ Warships Without Losing a Single Ship",
-    "Seventy Gladiators With Kitchen Knives Built an Army That Terrified Rome"
+    "Seventy Gladiators With Kitchen Knives Built an Army That Terrified Rome",
+    "Genghis Khan's Grandson Conquered All of China \u2014 Then Lost Two Fleets to Typhoons"
   ],
-  "count": 74,
-  "last_updated_utc": "2026-12-10T09:37:42.498865+00:00",
-  "last_video_id": "6b1a72e55249862a549479e3",
+  "count": 75,
+  "last_updated_utc": "2026-12-10T14:18:42.543866+00:00",
+  "last_video_id": "6b1ab4c222d2ae62c4c53560",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -568,6 +570,14 @@
       "post_id": "6b1a72e55249862a549479e3",
       "scenario_id": "spartacus_thracian_rebellion_73bce_71bce",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "14:18:42",
+      "due_at": "2026-12-10T14:26:38Z",
+      "post_id": "6b1ab4c222d2ae62c4c53560",
+      "scenario_id": "kublai_khan_yuan_china_1215_1294",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -864,6 +874,13 @@
       "cover_file": "HX_TIKTOK_65S_spartacus_thracian_rebellion_73bce_71bce.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-10T09:37:42.501438+00:00"
+    },
+    {
+      "scenario_id": "kublai_khan_yuan_china_1215_1294",
+      "sha256": "2ea23cf1169765d6871f51c0f4743e4b3f2a02c6a6e1be075ea04d4f1950d37b",
+      "cover_file": "HX_TIKTOK_65S_kublai_khan_yuan_china_1215_1294.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-10T14:18:42.547193+00:00"
     }
   ]
 }
