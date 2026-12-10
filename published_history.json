@@ -70,7 +70,8 @@
     "tiktok:otto_von_bismarck_realpolitik_1862_1898",
     "tiktok:sun_tzu_art_of_war_544bce_496bce",
     "tiktok:marcus_aurelius_meditations_121_180",
-    "tiktok:tamerlane_timur_samarkand_1336_1405"
+    "tiktok:tamerlane_timur_samarkand_1336_1405",
+    "tiktok:mehmed_ii_constantinople_1432_1481"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -138,11 +139,12 @@
     "The Iron Chancellor Who United Germany in Three Wars \u2014 Then Predicted World War I",
     "The Ancient General Who Argued the Greatest Victory Wins Without Fighting",
     "He Ruled the Roman Empire During Plague and War \u2014 While Writing Secret Notes to Himself",
-    "A Limping Steppe Warrior Who Never Lost a Battle \u2014 and Built Samarkand From Ruins"
+    "A Limping Steppe Warrior Who Never Lost a Battle \u2014 and Built Samarkand From Ruins",
+    "At Twenty-One He Hauled 70 Warships Over a Mountain to Capture Constantinople"
   ],
-  "count": 71,
-  "last_updated_utc": "2026-12-09T18:58:50.033924+00:00",
-  "last_video_id": "6b19a4e95a3ac088e65c29e9",
+  "count": 72,
+  "last_updated_utc": "2026-12-10T00:19:29.640228+00:00",
+  "last_video_id": "6b19f01098a36609c6ce02ff",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -538,6 +540,14 @@
       "post_id": "6b19a4e95a3ac088e65c29e9",
       "scenario_id": "tamerlane_timur_samarkand_1336_1405",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "00:19:29",
+      "due_at": "2026-12-10T00:21:50Z",
+      "post_id": "6b19f01098a36609c6ce02ff",
+      "scenario_id": "mehmed_ii_constantinople_1432_1481",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -813,6 +823,13 @@
       "cover_file": "HX_TIKTOK_65S_tamerlane_timur_samarkand_1336_1405.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-09T18:58:50.036843+00:00"
+    },
+    {
+      "scenario_id": "mehmed_ii_constantinople_1432_1481",
+      "sha256": "816d5d5a3251c47d739926f3978b9b62cb01df85bad1fa048fd9dd760aad558e",
+      "cover_file": "HX_TIKTOK_65S_mehmed_ii_constantinople_1432_1481.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-10T00:19:29.642242+00:00"
     }
   ]
 }
