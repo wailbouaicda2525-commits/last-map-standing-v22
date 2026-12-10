@@ -72,7 +72,8 @@
     "tiktok:marcus_aurelius_meditations_121_180",
     "tiktok:tamerlane_timur_samarkand_1336_1405",
     "tiktok:mehmed_ii_constantinople_1432_1481",
-    "tiktok:yi_sun_sin_korea_navy_1545_1598"
+    "tiktok:yi_sun_sin_korea_navy_1545_1598",
+    "tiktok:spartacus_thracian_rebellion_73bce_71bce"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -142,11 +143,12 @@
     "He Ruled the Roman Empire During Plague and War \u2014 While Writing Secret Notes to Himself",
     "A Limping Steppe Warrior Who Never Lost a Battle \u2014 and Built Samarkand From Ruins",
     "At Twenty-One He Hauled 70 Warships Over a Mountain to Capture Constantinople",
-    "Tortured by His Own King, He Won 13 Against 130+ Warships Without Losing a Single Ship"
+    "Tortured by His Own King, He Won 13 Against 130+ Warships Without Losing a Single Ship",
+    "Seventy Gladiators With Kitchen Knives Built an Army That Terrified Rome"
   ],
-  "count": 73,
-  "last_updated_utc": "2026-12-10T04:58:11.005222+00:00",
-  "last_video_id": "6b1a3162563a660e279b6e8a",
+  "count": 74,
+  "last_updated_utc": "2026-12-10T09:37:42.498865+00:00",
+  "last_video_id": "6b1a72e55249862a549479e3",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -558,6 +560,14 @@
       "post_id": "6b1a3162563a660e279b6e8a",
       "scenario_id": "yi_sun_sin_korea_navy_1545_1598",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-10",
+      "utc": "09:37:42",
+      "due_at": "2026-12-10T09:38:14Z",
+      "post_id": "6b1a72e55249862a549479e3",
+      "scenario_id": "spartacus_thracian_rebellion_73bce_71bce",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -847,6 +857,13 @@
       "cover_file": "HX_TIKTOK_65S_yi_sun_sin_korea_navy_1545_1598.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-10T04:58:11.008225+00:00"
+    },
+    {
+      "scenario_id": "spartacus_thracian_rebellion_73bce_71bce",
+      "sha256": "b3a020fe63a411bf2a94ab13bbc5c98022d89a6da89d17c80352fd37c45f92b5",
+      "cover_file": "HX_TIKTOK_65S_spartacus_thracian_rebellion_73bce_71bce.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-10T09:37:42.501438+00:00"
     }
   ]
 }
