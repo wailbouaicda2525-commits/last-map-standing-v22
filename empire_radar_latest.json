@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-10T06:31:31Z",
+  "updated_utc": "2026-12-11T06:31:27Z",
   "trends": {
-    "updated_utc": "2026-12-10T06:31:15Z",
-    "headline_ar": "ارتفاع الاهتمام بالتراكم البدائي",
+    "updated_utc": "2026-12-11T06:31:09Z",
+    "headline_ar": "إيمون هولمز يثير اهتمامًا عالميًا",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Cold War intel behind the rise of primitive accumulation: declassified Soviet economic espionage",
-          "Frank Miller’s dystopian comics as covert propaganda in the US‑Soviet rivalry",
-          "The secret .xxx domain war: how the Cold War’s cyber‑shadow lives on today"
+          "Cold War spies: Uncovering the secret intel that linked the Killing of Jacky Jie Cai Liang to Soviet operatives",
+          "Declassified files reveal how Benjamin Netanyahu’s 2026 strategies mirrored 1970s US‑Soviet brinkmanship",
+          "The hidden agenda behind Putin’s rambling chicken rant: a covert psy‑ops campaign traced to KGB legacy"
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ancient humans vs. a 2.6‑million‑year‑old elephant: the forgotten ‘megafauna war’ that shaped early societies",
-          "Ramayana 2026 film uncovers lost Vedic battle tactics that mirror modern geopolitics",
-          "Velociraptor diversity revealed: what the new fossils tell us about the real ‘dinosaur empire’"
+          "Ramayana 2026: How the ancient epic predicts today’s AI‑driven war narratives",
+          "Avengers: Doomsday and the forgotten myth of the 2026 solar cataclysm in Mesopotamian lore",
+          "Dune Part Three: The real desert empire that inspired Frank Herbert’s spice wars"
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the BepiColombo Mercury outpost became a sovereign micro‑state?",
-          "Jeff Bezos’ orbital city: a map‑changing scenario for Earth’s territorial claims",
-          "The .xyz vs .xxx domain clash: could internet TLDs redraw digital borders?"
+          "What if Jacky Jie Cai Liang’s death sparked a new border war in Southeast Asia? A map‑first analysis",
+          "Israel‑Palestine 2026: Netanyahu’s bold moves redraw the Middle‑East’s contested lines",
+          "Hezbollah‑Christian conflict escalates: a speculative map of a fragmented Lebanon and its spillover into Europe"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "Avengers: Doomsday meets AI‑run apocalypse – a 3‑minute satire of superhero burnout",
-          "Meteor shower party gone wrong: cartoon characters chase 120 shooting stars and end up in a viral meme",
-          "NASA’s Moon Base habitat module turned into a reality‑TV showdown with alien roommates"
+          "Trump invites Eisenkot: 3‑D cartoon of a White House summit that turns into an AI‑generated reality show",
+          "Geminid meteor shower vs. Mercury mission: a slapstick space race where rockets get tangled in holiday lights",
+          "Roman Space Telescope opens eyes: a parody where telescopes start gossiping about celebrity planets"
         ]
       },
-      "top_global_headline_ar": "ارتفاع الاهتمام بالتراكم البدائي"
+      "top_global_headline_ar": "إيمون هولمز يثير اهتمامًا عالميًا"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-10T06:31:21Z",
-    "total_outliers": 8,
+    "updated_utc": "2026-12-11T06:31:15Z",
+    "total_outliers": 6,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "The REAL reason the ocean is rising",
-        "views": 1337660,
-        "median": 53863,
-        "multiplier": 24.83
+        "views": 1416374,
+        "median": 54074,
+        "multiplier": 26.19
       },
       {
         "channel": "The Infographics Show",
         "video_id": "kC9QN-9591w",
         "title": "Adobe Is (Finally) Paying for Its Subscription Traps...",
-        "views": 2319225,
-        "median": 262258,
-        "multiplier": 8.84
+        "views": 2405316,
+        "median": 282412,
+        "multiplier": 8.52
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "sNcRBg6qbM0",
         "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6410133,
-        "median": 1294650,
-        "multiplier": 4.95
+        "views": 6634089,
+        "median": 1512861,
+        "multiplier": 4.39
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mqeDfQ9U4S0",
         "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 5700938,
-        "median": 1294650,
-        "multiplier": 4.4
+        "views": 6105510,
+        "median": 1512861,
+        "multiplier": 4.04
       },
       {
-        "channel": "The Infographics Show",
-        "video_id": "DGPt7QEc0lc",
-        "title": "Real Reason War in Ukraine is Still Not Over",
-        "views": 740930,
-        "median": 262258,
-        "multiplier": 2.83
+        "channel": "Weird History",
+        "video_id": "3i_D7psVb74",
+        "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
+        "views": 260975,
+        "median": 104671,
+        "multiplier": 2.49
       }
     ]
   }
