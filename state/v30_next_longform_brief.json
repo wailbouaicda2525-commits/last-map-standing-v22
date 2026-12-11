@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-10T21:26:04Z",
+  "updated_utc": "2026-12-11T21:26:05Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 90.9,
+  "source_short_vpd": 84.6,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore how each state's unique geography, infrastructure, and resource reserves would determine its survival odds in a total nationwide blackout, using real-world data and simulation models to reveal unexpected winners and losers. The documentary also examines the cascading social, economic, and environmental impacts over a year, highlighting resilience strategies and the hidden vulnerabilities of modern America.",
-  "cold_open_12s_script": "Imagine dawn breaking over America, and every light—city skylines, farms, hospitals—vanishes in an instant. One state will outlast the darkness—will it be you?",
+  "expanded_angle": "Explore the cascading economic, environmental, and societal impacts of a total U.S. power outage, using data-driven simulations to reveal which state’s geography, resources, and infrastructure could realistically sustain life for a full year while the rest crumble. The documentary will juxtapose real-world case studies of grid resilience, historic blackouts, and survival strategies to uncover why one state emerges as the ultimate survivor.",
+  "cold_open_12s_script": "Imagine sunrise across America, but every light flickers out in an instant. No phones, no hospitals, no internet—just darkness. In the next hour, we’ll see which state can defy the blackout and why.",
   "titles_abc": [
-    "America's Darkest Day: Which State Would Survive?",
-    "When the Grid Fails: The Last State Standing",
-    "Power Outage Apocalypse: The Lone Survivor State"
+    "America’s Darkest Day: Which State Would Survive a Total Power Outage?",
+    "One State, One Year: The Ultimate U.S. Blackout Survival Test",
+    "Powerless USA: The Race to Stay Alive After the Grid Fails"
   ],
-  "bridge_comment_for_short": "Curious which state would outlive a total U.S. blackout? Dive into the full 15‑minute analysis here: {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state could actually survive a nationwide blackout? Dive into the full simulation and find out why—watch the full episode here: {LONG_URL}"
 }
