@@ -78,7 +78,8 @@
     "tiktok:simon_bolivar_liberator_1783_1830",
     "tiktok:marie_curie_radium_1867_1934",
     "tiktok:alan_turing_bletchley_1912_1954",
-    "tiktok:benito_mussolini_fascism_1922_1945"
+    "tiktok:benito_mussolini_fascism_1922_1945",
+    "tiktok:mao_zedong_long_march_1949_1976"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -154,11 +155,12 @@
     "He Freed Six Nations Across the Andes \u2014 Then Died Saying He Had Ploughed the Sea",
     "Two Nobel Prizes in Two Different Sciences \u2014 While Working in a Leaky Shed",
     "He Helped Crack Enigma and Shortened WWII \u2014 Then State Law Destroyed Him",
-    "He Sold an Illusion of a New Roman Empire \u2014 While His Army Ran on Empty"
+    "He Sold an Illusion of a New Roman Empire \u2014 While His Army Ran on Empty",
+    "From Mountain Guerrilla Survival to Ideological Campaigns That Cost Millions of Lives"
   ],
-  "count": 79,
-  "last_updated_utc": "2026-12-11T09:38:04.151417+00:00",
-  "last_video_id": "6b1bc47b4e88544f8598cecf",
+  "count": 80,
+  "last_updated_utc": "2026-12-11T14:18:40.789226+00:00",
+  "last_video_id": "6b1c064084fb75f544057e31",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -618,6 +620,14 @@
       "post_id": "6b1bc47b4e88544f8598cecf",
       "scenario_id": "benito_mussolini_fascism_1922_1945",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-11",
+      "utc": "14:18:40",
+      "due_at": "2026-12-11T14:20:59Z",
+      "post_id": "6b1c064084fb75f544057e31",
+      "scenario_id": "mao_zedong_long_march_1949_1976",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -949,6 +959,13 @@
       "cover_file": "HX_TIKTOK_65S_benito_mussolini_fascism_1922_1945.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-11T09:38:04.155658+00:00"
+    },
+    {
+      "scenario_id": "mao_zedong_long_march_1949_1976",
+      "sha256": "5a00908803ec731305f641571a3265d8db81628c60a65379659848823c0a7e02",
+      "cover_file": "HX_TIKTOK_65S_mao_zedong_long_march_1949_1976.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-11T14:18:40.792075+00:00"
     }
   ]
 }
