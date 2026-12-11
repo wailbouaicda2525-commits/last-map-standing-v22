@@ -1,17 +1,17 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-12-10T06:31:21Z",
+  "updated_utc": "2026-12-11T06:31:15Z",
   "outliers": [
     {
       "channel": "Johnny Harris",
       "video_id": "i92uBelzEZc",
       "title": "The REAL reason the ocean is rising",
-      "views": 1337660,
-      "median": 53863,
-      "multiplier": 24.83
+      "views": 1416374,
+      "median": 54074,
+      "multiplier": 26.19
     }
   ],
   "top_outlier_patterns": [
-    "(24.83x) The REAL reason the ocean is rising"
+    "(26.19x) The REAL reason the ocean is rising"
   ]
 }
