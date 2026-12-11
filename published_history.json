@@ -75,7 +75,8 @@
     "tiktok:yi_sun_sin_korea_navy_1545_1598",
     "tiktok:spartacus_thracian_rebellion_73bce_71bce",
     "tiktok:kublai_khan_yuan_china_1215_1294",
-    "tiktok:simon_bolivar_liberator_1783_1830"
+    "tiktok:simon_bolivar_liberator_1783_1830",
+    "tiktok:marie_curie_radium_1867_1934"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -148,11 +149,12 @@
     "Tortured by His Own King, He Won 13 Against 130+ Warships Without Losing a Single Ship",
     "Seventy Gladiators With Kitchen Knives Built an Army That Terrified Rome",
     "Genghis Khan's Grandson Conquered All of China \u2014 Then Lost Two Fleets to Typhoons",
-    "He Freed Six Nations Across the Andes \u2014 Then Died Saying He Had Ploughed the Sea"
+    "He Freed Six Nations Across the Andes \u2014 Then Died Saying He Had Ploughed the Sea",
+    "Two Nobel Prizes in Two Different Sciences \u2014 While Working in a Leaky Shed"
   ],
-  "count": 76,
-  "last_updated_utc": "2026-12-10T18:58:44.031736+00:00",
-  "last_video_id": "6b1af661f45da9b16e718e60",
+  "count": 77,
+  "last_updated_utc": "2026-12-11T00:18:45.758584+00:00",
+  "last_video_id": "6b1b416503cb1d9c11a94780",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -588,6 +590,14 @@
       "post_id": "6b1af661f45da9b16e718e60",
       "scenario_id": "simon_bolivar_liberator_1783_1830",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-11",
+      "utc": "00:18:45",
+      "due_at": "2026-12-11T00:21:38Z",
+      "post_id": "6b1b416503cb1d9c11a94780",
+      "scenario_id": "marie_curie_radium_1867_1934",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -898,6 +908,13 @@
       "cover_file": "HX_TIKTOK_65S_simon_bolivar_liberator_1783_1830.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-10T18:58:44.038512+00:00"
+    },
+    {
+      "scenario_id": "marie_curie_radium_1867_1934",
+      "sha256": "a4dddd2d2fe668dc31c7ee644691268481b444ec5d55224a3de003bc53c08910",
+      "cover_file": "HX_TIKTOK_65S_marie_curie_radium_1867_1934.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-11T00:18:45.761581+00:00"
     }
   ]
 }
