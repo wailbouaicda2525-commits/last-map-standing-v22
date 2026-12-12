@@ -1,20 +1,20 @@
 {
-  "updated_at_dz": "2026-12-11 · 08:01 DZ",
+  "updated_at_dz": "2026-12-12 · 08:01 DZ",
   "youtube": {
     "behind_the_curtain": {
-      "subs": 30,
-      "views": 17727,
-      "videos": 39
+      "subs": 31,
+      "views": 17885,
+      "videos": 42
     },
     "history_unsealed": {
       "subs": 4,
-      "views": 3203,
-      "videos": 44
+      "views": 3253,
+      "videos": 47
     },
     "watch_block_ville": {
       "subs": 945,
-      "views": 11615,
-      "videos": 42
+      "views": 11673,
+      "videos": 45
     },
     "last_map_standing": {
       "subs": 5,
@@ -25,7 +25,7 @@
   "facebook": {
     "behind_the_curtain": 0,
     "history_unsealed": 0,
-    "last_map_standing": 20,
+    "last_map_standing": 21,
     "watch_block_ville": 0
   }
 }
