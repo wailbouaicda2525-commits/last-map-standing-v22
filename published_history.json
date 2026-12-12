@@ -82,7 +82,8 @@
     "tiktok:mao_zedong_long_march_1949_1976",
     "tiktok:nelson_mandela_robben_island_1918_2013",
     "tiktok:vlad_the_impaler_wallachia_1431_1476",
-    "tiktok:belisarius_byzantine_reconquest_505_565"
+    "tiktok:belisarius_byzantine_reconquest_505_565",
+    "tiktok:hernan_cortes_tenochtitlan_1485_1547"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -162,11 +163,12 @@
     "From Mountain Guerrilla Survival to Ideological Campaigns That Cost Millions of Lives",
     "Twenty-Seven Years in a Tiny Cell \u2014 Then Dismantled Apartheid Without Civil War",
     "Between Two Giant Empires, One Wallachian Prince Used Psychological Terror as Deterrence",
-    "He Reconquered North Africa and Rome With Tiny Armies \u2014 and Paid With Royal Paranoia"
+    "He Reconquered North Africa and Rome With Tiny Armies \u2014 and Paid With Royal Paranoia",
+    "How 500 Soldiers Toppled an Empire of Millions Through Indigenous Alliances and Disease"
   ],
-  "count": 83,
-  "last_updated_utc": "2026-12-12T04:58:09.244360+00:00",
-  "last_video_id": "6b1cd460e4127730e1401d51",
+  "count": 84,
+  "last_updated_utc": "2026-12-12T09:38:19.439100+00:00",
+  "last_video_id": "6b1d160bbc9ba00e325a438a",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -658,6 +660,14 @@
       "post_id": "6b1cd460e4127730e1401d51",
       "scenario_id": "belisarius_byzantine_reconquest_505_565",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-12",
+      "utc": "09:38:19",
+      "due_at": "2026-12-12T09:47:18Z",
+      "post_id": "6b1d160bbc9ba00e325a438a",
+      "scenario_id": "hernan_cortes_tenochtitlan_1485_1547",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1017,6 +1027,13 @@
       "cover_file": "HX_TIKTOK_65S_belisarius_byzantine_reconquest_505_565.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-12T04:58:09.248762+00:00"
+    },
+    {
+      "scenario_id": "hernan_cortes_tenochtitlan_1485_1547",
+      "sha256": "ceba765028c4f8ede8ef764f6ff6dcc3ad5baad1d50a2a0fbdbc966efea351e1",
+      "cover_file": "HX_TIKTOK_65S_hernan_cortes_tenochtitlan_1485_1547.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-12T09:38:19.441880+00:00"
     }
   ]
 }
