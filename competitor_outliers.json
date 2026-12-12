@@ -1,17 +1,17 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-12-11T06:31:15Z",
+  "updated_utc": "2026-12-12T06:31:18Z",
   "outliers": [
     {
       "channel": "Johnny Harris",
       "video_id": "i92uBelzEZc",
-      "title": "The REAL reason the ocean is rising",
-      "views": 1416374,
-      "median": 54074,
-      "multiplier": 26.19
+      "title": "How one tiny island could save our oceans",
+      "views": 1477128,
+      "median": 54287,
+      "multiplier": 27.21
     }
   ],
   "top_outlier_patterns": [
-    "(26.19x) The REAL reason the ocean is rising"
+    "(27.21x) How one tiny island could save our oceans"
   ]
 }
