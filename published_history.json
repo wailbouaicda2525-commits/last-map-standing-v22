@@ -83,7 +83,8 @@
     "tiktok:nelson_mandela_robben_island_1918_2013",
     "tiktok:vlad_the_impaler_wallachia_1431_1476",
     "tiktok:belisarius_byzantine_reconquest_505_565",
-    "tiktok:hernan_cortes_tenochtitlan_1485_1547"
+    "tiktok:hernan_cortes_tenochtitlan_1485_1547",
+    "tiktok:george_washington_republic_1732_1799"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -164,11 +165,12 @@
     "Twenty-Seven Years in a Tiny Cell \u2014 Then Dismantled Apartheid Without Civil War",
     "Between Two Giant Empires, One Wallachian Prince Used Psychological Terror as Deterrence",
     "He Reconquered North Africa and Rome With Tiny Armies \u2014 and Paid With Royal Paranoia",
-    "How 500 Soldiers Toppled an Empire of Millions Through Indigenous Alliances and Disease"
+    "How 500 Soldiers Toppled an Empire of Millions Through Indigenous Alliances and Disease",
+    "He Lost More Battles Than He Won \u2014 Until Walking Away Made Him Immortal"
   ],
-  "count": 84,
-  "last_updated_utc": "2026-12-12T09:38:19.439100+00:00",
-  "last_video_id": "6b1d160bbc9ba00e325a438a",
+  "count": 85,
+  "last_updated_utc": "2026-12-12T14:18:12.442357+00:00",
+  "last_video_id": "6b1d57a3e4127730e1670470",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -668,6 +670,14 @@
       "post_id": "6b1d160bbc9ba00e325a438a",
       "scenario_id": "hernan_cortes_tenochtitlan_1485_1547",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-12",
+      "utc": "14:18:12",
+      "due_at": "2026-12-12T14:22:38Z",
+      "post_id": "6b1d57a3e4127730e1670470",
+      "scenario_id": "george_washington_republic_1732_1799",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1034,6 +1044,13 @@
       "cover_file": "HX_TIKTOK_65S_hernan_cortes_tenochtitlan_1485_1547.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-12T09:38:19.441880+00:00"
+    },
+    {
+      "scenario_id": "george_washington_republic_1732_1799",
+      "sha256": "1f93de26ab4d9684b55f6b6ca581323adb08e300184f8f969f4045c4766cdd2e",
+      "cover_file": "HX_TIKTOK_65S_george_washington_republic_1732_1799.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-12T14:18:12.444965+00:00"
     }
   ]
 }
