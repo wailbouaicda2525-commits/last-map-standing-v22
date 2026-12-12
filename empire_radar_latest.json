@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-11T06:31:27Z",
+  "updated_utc": "2026-12-12T06:31:26Z",
   "trends": {
-    "updated_utc": "2026-12-11T06:31:09Z",
-    "headline_ar": "إيمون هولمز يثير اهتمامًا عالميًا",
+    "updated_utc": "2026-12-12T06:31:14Z",
+    "headline_ar": "أبرز حدث اليوم هو جوائز الألعاب 2026.",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Cold War spies: Uncovering the secret intel that linked the Killing of Jacky Jie Cai Liang to Soviet operatives",
-          "Declassified files reveal how Benjamin Netanyahu’s 2026 strategies mirrored 1970s US‑Soviet brinkmanship",
-          "The hidden agenda behind Putin’s rambling chicken rant: a covert psy‑ops campaign traced to KGB legacy"
+          "The Game Awards 2026 unveiled a prototype AI weapon that traces back to a secret Cold War project.",
+          "Declassified files reveal how Don McLean’s new hit was used as a covert morale‑boosting tool during the last Soviet‑US standoff.",
+          "Inside Gadi Eisenkot’s hidden cyber‑espionage unit: the real story behind Israel’s latest border ops."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana 2026: How the ancient epic predicts today’s AI‑driven war narratives",
-          "Avengers: Doomsday and the forgotten myth of the 2026 solar cataclysm in Mesopotamian lore",
-          "Dune Part Three: The real desert empire that inspired Frank Herbert’s spice wars"
+          "Ramayana’s 2026 reboot mirrors the rise and fall of the Mauryan Empire—what the studios left out.",
+          "Avengers: Doomsday re‑creates the mythic battle of Gilgamesh and the gods, a forgotten Sumerian saga.",
+          "Grand Theft Auto VI’s fictional city is a digital reconstruction of the ancient trade hub of Carthage."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if Jacky Jie Cai Liang’s death sparked a new border war in Southeast Asia? A map‑first analysis",
-          "Israel‑Palestine 2026: Netanyahu’s bold moves redraw the Middle‑East’s contested lines",
-          "Hezbollah‑Christian conflict escalates: a speculative map of a fragmented Lebanon and its spillover into Europe"
+          "What if the 2026 Game Awards were held in a disputed border zone—redrawing the map of cultural influence.",
+          "A ‘what‑if’ scenario: Benjamin Netanyahu’s 2026 peace plan reshapes the Middle East borders overnight.",
+          "Gadi Eisenkot’s new defense doctrine could push Israel’s frontier into the Syrian desert—map the consequences."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "Trump invites Eisenkot: 3‑D cartoon of a White House summit that turns into an AI‑generated reality show",
-          "Geminid meteor shower vs. Mercury mission: a slapstick space race where rockets get tangled in holiday lights",
-          "Roman Space Telescope opens eyes: a parody where telescopes start gossiping about celebrity planets"
+          "3‑D cartoon of a monkey named Punch trying to hack the Game Awards livestream and accidentally launching a virtual apocalypse.",
+          "Satirical GTA VI trailer where the player must dodge AI‑generated award trophies while the city glitches into .xxx‑rated chaos.",
+          "A goofy Avengers: Doomsday parody where the heroes argue over who gets the biggest YouTube ad revenue share."
         ]
       },
-      "top_global_headline_ar": "إيمون هولمز يثير اهتمامًا عالميًا"
+      "top_global_headline_ar": "أبرز حدث اليوم هو جوائز الألعاب 2026."
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-11T06:31:15Z",
-    "total_outliers": 6,
+    "updated_utc": "2026-12-12T06:31:18Z",
+    "total_outliers": 8,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
-        "title": "The REAL reason the ocean is rising",
-        "views": 1416374,
-        "median": 54074,
-        "multiplier": 26.19
+        "title": "How one tiny island could save our oceans",
+        "views": 1477128,
+        "median": 54287,
+        "multiplier": 27.21
       },
       {
         "channel": "The Infographics Show",
         "video_id": "kC9QN-9591w",
         "title": "Adobe Is (Finally) Paying for Its Subscription Traps...",
-        "views": 2405316,
-        "median": 282412,
-        "multiplier": 8.52
+        "views": 2452398,
+        "median": 219418,
+        "multiplier": 11.18
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "sNcRBg6qbM0",
         "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6634089,
-        "median": 1512861,
-        "multiplier": 4.39
+        "views": 6884601,
+        "median": 1771592,
+        "multiplier": 3.89
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mqeDfQ9U4S0",
         "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6105510,
-        "median": 1512861,
-        "multiplier": 4.04
+        "views": 6525630,
+        "median": 1771592,
+        "multiplier": 3.68
       },
       {
-        "channel": "Weird History",
-        "video_id": "3i_D7psVb74",
-        "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
-        "views": 260975,
-        "median": 104671,
-        "multiplier": 2.49
+        "channel": "The Infographics Show",
+        "video_id": "vY6W3wUdN6Y",
+        "title": "If US yields hit eight f***ing percent...",
+        "views": 564679,
+        "median": 219418,
+        "multiplier": 2.57
       }
     ]
   }
