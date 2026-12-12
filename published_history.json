@@ -84,7 +84,8 @@
     "tiktok:vlad_the_impaler_wallachia_1431_1476",
     "tiktok:belisarius_byzantine_reconquest_505_565",
     "tiktok:hernan_cortes_tenochtitlan_1485_1547",
-    "tiktok:george_washington_republic_1732_1799"
+    "tiktok:george_washington_republic_1732_1799",
+    "tiktok:franklin_roosevelt_new_deal_1933_1945"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -166,11 +167,12 @@
     "Between Two Giant Empires, One Wallachian Prince Used Psychological Terror as Deterrence",
     "He Reconquered North Africa and Rome With Tiny Armies \u2014 and Paid With Royal Paranoia",
     "How 500 Soldiers Toppled an Empire of Millions Through Indigenous Alliances and Disease",
-    "He Lost More Battles Than He Won \u2014 Until Walking Away Made Him Immortal"
+    "He Lost More Battles Than He Won \u2014 Until Walking Away Made Him Immortal",
+    "Paralyzed From the Waist Down, He Guided America Through Both Economic Collapse and World War"
   ],
-  "count": 85,
-  "last_updated_utc": "2026-12-12T14:18:12.442357+00:00",
-  "last_video_id": "6b1d57a3e4127730e1670470",
+  "count": 86,
+  "last_updated_utc": "2026-12-12T18:58:12.444306+00:00",
+  "last_video_id": "6b1d9943bc9ba00e3281c851",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -678,6 +680,14 @@
       "post_id": "6b1d57a3e4127730e1670470",
       "scenario_id": "george_washington_republic_1732_1799",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-12",
+      "utc": "18:58:12",
+      "due_at": "2026-12-12T19:07:12Z",
+      "post_id": "6b1d9943bc9ba00e3281c851",
+      "scenario_id": "franklin_roosevelt_new_deal_1933_1945",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1051,6 +1061,13 @@
       "cover_file": "HX_TIKTOK_65S_george_washington_republic_1732_1799.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-12T14:18:12.444965+00:00"
+    },
+    {
+      "scenario_id": "franklin_roosevelt_new_deal_1933_1945",
+      "sha256": "8cfdbbcf94ec32213ea2a7e3909396e13a7b2b82426fc1605ad51426a4980427",
+      "cover_file": "HX_TIKTOK_65S_franklin_roosevelt_new_deal_1933_1945.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-12T18:58:12.446919+00:00"
     }
   ]
 }
