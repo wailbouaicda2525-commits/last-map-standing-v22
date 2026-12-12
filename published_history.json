@@ -80,7 +80,8 @@
     "tiktok:alan_turing_bletchley_1912_1954",
     "tiktok:benito_mussolini_fascism_1922_1945",
     "tiktok:mao_zedong_long_march_1949_1976",
-    "tiktok:nelson_mandela_robben_island_1918_2013"
+    "tiktok:nelson_mandela_robben_island_1918_2013",
+    "tiktok:vlad_the_impaler_wallachia_1431_1476"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -158,11 +159,12 @@
     "He Helped Crack Enigma and Shortened WWII \u2014 Then State Law Destroyed Him",
     "He Sold an Illusion of a New Roman Empire \u2014 While His Army Ran on Empty",
     "From Mountain Guerrilla Survival to Ideological Campaigns That Cost Millions of Lives",
-    "Twenty-Seven Years in a Tiny Cell \u2014 Then Dismantled Apartheid Without Civil War"
+    "Twenty-Seven Years in a Tiny Cell \u2014 Then Dismantled Apartheid Without Civil War",
+    "Between Two Giant Empires, One Wallachian Prince Used Psychological Terror as Deterrence"
   ],
-  "count": 81,
-  "last_updated_utc": "2026-12-11T18:58:07.449028+00:00",
-  "last_video_id": "6b1c47be8f298016c658eecf",
+  "count": 82,
+  "last_updated_utc": "2026-12-12T00:18:29.035323+00:00",
+  "last_video_id": "6b1c92d4f30f22d70698be5c",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -638,6 +640,14 @@
       "post_id": "6b1c47be8f298016c658eecf",
       "scenario_id": "nelson_mandela_robben_island_1918_2013",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-12",
+      "utc": "00:18:29",
+      "due_at": "2026-12-12T00:25:36Z",
+      "post_id": "6b1c92d4f30f22d70698be5c",
+      "scenario_id": "vlad_the_impaler_wallachia_1431_1476",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -983,6 +993,13 @@
       "cover_file": "HX_TIKTOK_65S_nelson_mandela_robben_island_1918_2013.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-11T18:58:07.451547+00:00"
+    },
+    {
+      "scenario_id": "vlad_the_impaler_wallachia_1431_1476",
+      "sha256": "e121d5ea47e230b5b71c8980d544287d8ea97efcf8b86dc3774698d0cafe499f",
+      "cover_file": "HX_TIKTOK_65S_vlad_the_impaler_wallachia_1431_1476.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-12T00:18:29.038732+00:00"
     }
   ]
 }
