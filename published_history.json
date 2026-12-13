@@ -89,7 +89,8 @@
     "tiktok:che_guevara_bolivia_1928_1967",
     "tiktok:emperor_constantine_nicea_272_337",
     "tiktok:khalid_ibn_al_walid_hx_089",
-    "tiktok:harun_al_rashid_hx_090"
+    "tiktok:harun_al_rashid_hx_090",
+    "tiktok:ibn_khaldun_hx_091"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -176,11 +177,12 @@
     "An Asthmatic Doctor Who Helped Topple Cuba \u2014 Then Failed to Export Revolution",
     "He Moved Rome's Capital East and Legalized a Persecuted Faith to Unite an Empire",
     "Khalid ibn al-Walid: The Turning Point That Changed History",
-    "Harun al-Rashid: The Turning Point That Changed History"
+    "Harun al-Rashid: The Turning Point That Changed History",
+    "Ibn Khaldun: The Turning Point That Changed History"
   ],
-  "count": 90,
-  "last_updated_utc": "2026-12-13T14:18:48.525975+00:00",
-  "last_video_id": "6b1ea947cc218f1d97ad420b",
+  "count": 91,
+  "last_updated_utc": "2026-12-13T18:59:28.591081+00:00",
+  "last_video_id": "6b1eeb0f4e5641fbccdd4034",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -728,6 +730,14 @@
       "post_id": "6b1ea947cc218f1d97ad420b",
       "scenario_id": "harun_al_rashid_hx_090",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-13",
+      "utc": "18:59:28",
+      "due_at": "2026-12-13T19:09:00Z",
+      "post_id": "6b1eeb0f4e5641fbccdd4034",
+      "scenario_id": "ibn_khaldun_hx_091",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1136,6 +1146,13 @@
       "cover_file": "HX_TIKTOK_65S_harun_al_rashid_hx_090.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-13T14:18:48.529315+00:00"
+    },
+    {
+      "scenario_id": "ibn_khaldun_hx_091",
+      "sha256": "e3311a0c9c8fd6072a56b5ce3bd7b94b90efbe843f66d40f34bafbbfca6a76e3",
+      "cover_file": "HX_TIKTOK_65S_ibn_khaldun_hx_091.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-13T18:59:28.595029+00:00"
     }
   ]
 }
