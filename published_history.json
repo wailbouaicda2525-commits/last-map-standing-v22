@@ -85,7 +85,8 @@
     "tiktok:belisarius_byzantine_reconquest_505_565",
     "tiktok:hernan_cortes_tenochtitlan_1485_1547",
     "tiktok:george_washington_republic_1732_1799",
-    "tiktok:franklin_roosevelt_new_deal_1933_1945"
+    "tiktok:franklin_roosevelt_new_deal_1933_1945",
+    "tiktok:che_guevara_bolivia_1928_1967"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -168,11 +169,12 @@
     "He Reconquered North Africa and Rome With Tiny Armies \u2014 and Paid With Royal Paranoia",
     "How 500 Soldiers Toppled an Empire of Millions Through Indigenous Alliances and Disease",
     "He Lost More Battles Than He Won \u2014 Until Walking Away Made Him Immortal",
-    "Paralyzed From the Waist Down, He Guided America Through Both Economic Collapse and World War"
+    "Paralyzed From the Waist Down, He Guided America Through Both Economic Collapse and World War",
+    "An Asthmatic Doctor Who Helped Topple Cuba \u2014 Then Failed to Export Revolution"
   ],
-  "count": 86,
-  "last_updated_utc": "2026-12-12T18:58:12.444306+00:00",
-  "last_video_id": "6b1d9943bc9ba00e3281c851",
+  "count": 87,
+  "last_updated_utc": "2026-12-13T00:18:29.497859+00:00",
+  "last_video_id": "6b1de454bee0e9daaead9e83",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -688,6 +690,14 @@
       "post_id": "6b1d9943bc9ba00e3281c851",
       "scenario_id": "franklin_roosevelt_new_deal_1933_1945",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-13",
+      "utc": "00:18:29",
+      "due_at": "2026-12-13T00:21:43Z",
+      "post_id": "6b1de454bee0e9daaead9e83",
+      "scenario_id": "che_guevara_bolivia_1928_1967",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1068,6 +1078,13 @@
       "cover_file": "HX_TIKTOK_65S_franklin_roosevelt_new_deal_1933_1945.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-12T18:58:12.446919+00:00"
+    },
+    {
+      "scenario_id": "che_guevara_bolivia_1928_1967",
+      "sha256": "6225ea58b5df0a4b5639e9beb5fdd48029f6fdbbe02186be3a9279df5aca8727",
+      "cover_file": "HX_TIKTOK_65S_che_guevara_bolivia_1928_1967.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-13T00:18:29.501108+00:00"
     }
   ]
 }
