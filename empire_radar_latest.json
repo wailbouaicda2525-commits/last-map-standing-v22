@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-12T06:31:26Z",
+  "updated_utc": "2026-12-13T06:31:27Z",
   "trends": {
-    "updated_utc": "2026-12-12T06:31:14Z",
-    "headline_ar": "أبرز حدث اليوم هو جوائز الألعاب 2026.",
+    "updated_utc": "2026-12-13T06:31:11Z",
+    "headline_ar": "أنطوني جوشوا يثير ضجة عالمية",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "The Game Awards 2026 unveiled a prototype AI weapon that traces back to a secret Cold War project.",
-          "Declassified files reveal how Don McLean’s new hit was used as a covert morale‑boosting tool during the last Soviet‑US standoff.",
-          "Inside Gadi Eisenkot’s hidden cyber‑espionage unit: the real story behind Israel’s latest border ops."
+          "Declassified CIA memos reveal Cold‑War era covert ops that manipulated heavyweight boxing matches – the hidden power games behind Anthony Joshua’s rise.",
+          "Secret Soviet intel on the 2026 Serbian explosives plant: how Cold‑War surveillance networks predicted the massive blast that killed 11.",
+          "The JonBenét Ramsey murder revisited: newly released KGB files suggest a Cold‑War espionage twist behind the 1990s tragedy."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana’s 2026 reboot mirrors the rise and fall of the Mauryan Empire—what the studios left out.",
-          "Avengers: Doomsday re‑creates the mythic battle of Gilgamesh and the gods, a forgotten Sumerian saga.",
-          "Grand Theft Auto VI’s fictional city is a digital reconstruction of the ancient trade hub of Carthage."
+          "From Roman gladiators to modern heavyweight champs: tracing the ancient empire’s influence on today’s boxing legends like Tyson Fury.",
+          "Ancient Indian tiger worship versus today’s escaped tiger saga – a forgotten cultural link that explains why the beast roamed free.",
+          "Meteor showers in myth: how ancient civilizations interpreted sky fire, and why the 2026 peak is echoing those legends."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the 2026 Game Awards were held in a disputed border zone—redrawing the map of cultural influence.",
-          "A ‘what‑if’ scenario: Benjamin Netanyahu’s 2026 peace plan reshapes the Middle East borders overnight.",
-          "Gadi Eisenkot’s new defense doctrine could push Israel’s frontier into the Syrian desert—map the consequences."
+          "What if the Serbian factory blast redrew Balkan borders? A speculative map showing new territories after the 2026 disaster.",
+          "Canada‑India tariff elimination: a what‑if scenario where the trade deal reshapes South Asian borders and creates a new economic corridor.",
+          "Israel’s diplomatic reset with the Eisenkot government – imagined border swaps that could reshape the Middle East map."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon of a monkey named Punch trying to hack the Game Awards livestream and accidentally launching a virtual apocalypse.",
-          "Satirical GTA VI trailer where the player must dodge AI‑generated award trophies while the city glitches into .xxx‑rated chaos.",
-          "A goofy Avengers: Doomsday parody where the heroes argue over who gets the biggest YouTube ad revenue share."
+          "3D cartoon showdown: AI‑powered boxing robots challenge Anthony Joshua’s ghost in a satirical ring‑battle gone viral.",
+          "The runaway tiger in India becomes a chaotic 3D city traffic jam, with citizens using drones and memes to chase it down.",
+          "Space nerds panic as Voyager 1 streams a ‘selfie’ of Earth, prompting a cartoon AI to demand a moon villa makeover."
         ]
       },
-      "top_global_headline_ar": "أبرز حدث اليوم هو جوائز الألعاب 2026."
+      "top_global_headline_ar": "أنطوني جوشوا يثير ضجة عالمية"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-12T06:31:18Z",
-    "total_outliers": 8,
+    "updated_utc": "2026-12-13T06:31:17Z",
+    "total_outliers": 11,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one tiny island could save our oceans",
-        "views": 1477128,
-        "median": 54287,
-        "multiplier": 27.21
+        "views": 1532207,
+        "median": 54500,
+        "multiplier": 28.11
       },
       {
         "channel": "The Infographics Show",
         "video_id": "kC9QN-9591w",
         "title": "Adobe Is (Finally) Paying for Its Subscription Traps...",
-        "views": 2452398,
-        "median": 219418,
-        "multiplier": 11.18
+        "views": 2486748,
+        "median": 201339,
+        "multiplier": 12.35
       },
       {
-        "channel": "Nutshell Animations",
-        "video_id": "sNcRBg6qbM0",
-        "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6884601,
-        "median": 1771592,
-        "multiplier": 3.89
+        "channel": "The Land Of Boggs",
+        "video_id": "KMbECbqswCs",
+        "title": "Pumpkin Spice Boggo Returns!",
+        "views": 3053221,
+        "median": 929203,
+        "multiplier": 3.29
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mqeDfQ9U4S0",
         "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6525630,
-        "median": 1771592,
-        "multiplier": 3.68
+        "views": 7100758,
+        "median": 2323805,
+        "multiplier": 3.06
       },
       {
-        "channel": "The Infographics Show",
-        "video_id": "vY6W3wUdN6Y",
-        "title": "If US yields hit eight f***ing percent...",
-        "views": 564679,
-        "median": 219418,
-        "multiplier": 2.57
+        "channel": "Nutshell Animations",
+        "video_id": "sNcRBg6qbM0",
+        "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 7114119,
+        "median": 2323805,
+        "multiplier": 3.06
       }
     ]
   }
