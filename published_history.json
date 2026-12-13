@@ -88,7 +88,8 @@
     "tiktok:franklin_roosevelt_new_deal_1933_1945",
     "tiktok:che_guevara_bolivia_1928_1967",
     "tiktok:emperor_constantine_nicea_272_337",
-    "tiktok:khalid_ibn_al_walid_hx_089"
+    "tiktok:khalid_ibn_al_walid_hx_089",
+    "tiktok:harun_al_rashid_hx_090"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -174,11 +175,12 @@
     "Paralyzed From the Waist Down, He Guided America Through Both Economic Collapse and World War",
     "An Asthmatic Doctor Who Helped Topple Cuba \u2014 Then Failed to Export Revolution",
     "He Moved Rome's Capital East and Legalized a Persecuted Faith to Unite an Empire",
-    "Khalid ibn al-Walid: The Turning Point That Changed History"
+    "Khalid ibn al-Walid: The Turning Point That Changed History",
+    "Harun al-Rashid: The Turning Point That Changed History"
   ],
-  "count": 89,
-  "last_updated_utc": "2026-12-13T09:39:16.751194+00:00",
-  "last_video_id": "6b1e67c474fb133409434a5b",
+  "count": 90,
+  "last_updated_utc": "2026-12-13T14:18:48.525975+00:00",
+  "last_video_id": "6b1ea947cc218f1d97ad420b",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -718,6 +720,14 @@
       "post_id": "6b1e67c474fb133409434a5b",
       "scenario_id": "khalid_ibn_al_walid_hx_089",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-13",
+      "utc": "14:18:48",
+      "due_at": "2026-12-13T14:26:37Z",
+      "post_id": "6b1ea947cc218f1d97ad420b",
+      "scenario_id": "harun_al_rashid_hx_090",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1119,6 +1129,13 @@
       "cover_file": "HX_TIKTOK_65S_khalid_ibn_al_walid_hx_089.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-13T09:39:16.754986+00:00"
+    },
+    {
+      "scenario_id": "harun_al_rashid_hx_090",
+      "sha256": "ef8e948f2ae8e2b53237dbbc4d35596f0af916df7e83fde33cbbe9c8d981a8d1",
+      "cover_file": "HX_TIKTOK_65S_harun_al_rashid_hx_090.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-13T14:18:48.529315+00:00"
     }
   ]
 }
