@@ -87,7 +87,8 @@
     "tiktok:george_washington_republic_1732_1799",
     "tiktok:franklin_roosevelt_new_deal_1933_1945",
     "tiktok:che_guevara_bolivia_1928_1967",
-    "tiktok:emperor_constantine_nicea_272_337"
+    "tiktok:emperor_constantine_nicea_272_337",
+    "tiktok:khalid_ibn_al_walid_hx_089"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -172,11 +173,12 @@
     "He Lost More Battles Than He Won \u2014 Until Walking Away Made Him Immortal",
     "Paralyzed From the Waist Down, He Guided America Through Both Economic Collapse and World War",
     "An Asthmatic Doctor Who Helped Topple Cuba \u2014 Then Failed to Export Revolution",
-    "He Moved Rome's Capital East and Legalized a Persecuted Faith to Unite an Empire"
+    "He Moved Rome's Capital East and Legalized a Persecuted Faith to Unite an Empire",
+    "Khalid ibn al-Walid: The Turning Point That Changed History"
   ],
-  "count": 88,
-  "last_updated_utc": "2026-12-13T04:57:46.645785+00:00",
-  "last_video_id": "6b1e25ca74fb133409310873",
+  "count": 89,
+  "last_updated_utc": "2026-12-13T09:39:16.751194+00:00",
+  "last_video_id": "6b1e67c474fb133409434a5b",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -708,6 +710,14 @@
       "post_id": "6b1e25ca74fb133409310873",
       "scenario_id": "emperor_constantine_nicea_272_337",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-13",
+      "utc": "09:39:16",
+      "due_at": "2026-12-13T09:44:52Z",
+      "post_id": "6b1e67c474fb133409434a5b",
+      "scenario_id": "khalid_ibn_al_walid_hx_089",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1102,6 +1112,13 @@
       "cover_file": "HX_TIKTOK_65S_emperor_constantine_nicea_272_337.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-13T04:57:46.650131+00:00"
+    },
+    {
+      "scenario_id": "khalid_ibn_al_walid_hx_089",
+      "sha256": "01f02b6b792a57dffa59414d79ca19a49bb6912bc75ac299d6d0adc822cebe80",
+      "cover_file": "HX_TIKTOK_65S_khalid_ibn_al_walid_hx_089.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-13T09:39:16.754986+00:00"
     }
   ]
 }
