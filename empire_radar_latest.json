@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-13T06:31:27Z",
+  "updated_utc": "2026-12-14T06:31:21Z",
   "trends": {
-    "updated_utc": "2026-12-13T06:31:11Z",
-    "headline_ar": "أنطوني جوشوا يثير ضجة عالمية",
+    "updated_utc": "2026-12-14T06:31:06Z",
+    "headline_ar": "لي ماجورز يهيمن على الترند اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Declassified CIA memos reveal Cold‑War era covert ops that manipulated heavyweight boxing matches – the hidden power games behind Anthony Joshua’s rise.",
-          "Secret Soviet intel on the 2026 Serbian explosives plant: how Cold‑War surveillance networks predicted the massive blast that killed 11.",
-          "The JonBenét Ramsey murder revisited: newly released KGB files suggest a Cold‑War espionage twist behind the 1990s tragedy."
+          "The Cold War Secrets Behind Lee Majors’ ‘Six Million Dollar Man’ Stunts",
+          "Declassified Files: How the JonBenét Ramsey Case Mirrors Soviet Kidnapping Tactics",
+          "Operation ‘UFC 335’: CIA’s Hidden Role in the Global Fight‑Club Arms Race"
         ]
       },
       "history_unsealed": {
         "angles": [
-          "From Roman gladiators to modern heavyweight champs: tracing the ancient empire’s influence on today’s boxing legends like Tyson Fury.",
-          "Ancient Indian tiger worship versus today’s escaped tiger saga – a forgotten cultural link that explains why the beast roamed free.",
-          "Meteor showers in myth: how ancient civilizations interpreted sky fire, and why the 2026 peak is echoing those legends."
+          "Ramayana 2026: Uncovering the Real Ancient Kingdom That Inspired the Film",
+          "Dick Van Dyke’s Forgotten WWII Propaganda Roots Revealed",
+          "Ansel Adams and the Lost Empires of the American West"
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the Serbian factory blast redrew Balkan borders? A speculative map showing new territories after the 2026 disaster.",
-          "Canada‑India tariff elimination: a what‑if scenario where the trade deal reshapes South Asian borders and creates a new economic corridor.",
-          "Israel’s diplomatic reset with the Eisenkot government – imagined border swaps that could reshape the Middle East map."
+          "What If the ‘Avengers: Doomsday’ Battle Redrew the Middle‑East Borders?",
+          "Deaths in 2026: Mapping the New Frontlines of a Global Conflict",
+          "UFC 335’s Host City: A ‘What‑If’ Scenario of Territory Swaps Between Nations"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3D cartoon showdown: AI‑powered boxing robots challenge Anthony Joshua’s ghost in a satirical ring‑battle gone viral.",
-          "The runaway tiger in India becomes a chaotic 3D city traffic jam, with citizens using drones and memes to chase it down.",
-          "Space nerds panic as Voyager 1 streams a ‘selfie’ of Earth, prompting a cartoon AI to demand a moon villa makeover."
+          "3D Cartoon: .xxx Site Becomes AI‑Powered Dating App Disaster",
+          "Satire: UFC 335 Fighters Compete in a Virtual Reality ‘TikTok’ Fight League",
+          "Parody: Lee Majors’ Bionic Suit Gets Hacked by a Rogue Chatbot"
         ]
       },
-      "top_global_headline_ar": "أنطوني جوشوا يثير ضجة عالمية"
+      "top_global_headline_ar": "لي ماجورز يهيمن على الترند اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-13T06:31:17Z",
-    "total_outliers": 11,
+    "updated_utc": "2026-12-14T06:31:12Z",
+    "total_outliers": 8,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one tiny island could save our oceans",
-        "views": 1532207,
-        "median": 54500,
-        "multiplier": 28.11
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "kC9QN-9591w",
-        "title": "Adobe Is (Finally) Paying for Its Subscription Traps...",
-        "views": 2486748,
-        "median": 201339,
-        "multiplier": 12.35
+        "views": 1575890,
+        "median": 54766,
+        "multiplier": 28.77
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "KMbECbqswCs",
         "title": "Pumpkin Spice Boggo Returns!",
-        "views": 3053221,
-        "median": 929203,
-        "multiplier": 3.29
+        "views": 3089190,
+        "median": 942802,
+        "multiplier": 3.28
+      },
+      {
+        "channel": "Weird History",
+        "video_id": "3i_D7psVb74",
+        "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
+        "views": 282017,
+        "median": 97328,
+        "multiplier": 2.9
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "mqeDfQ9U4S0",
         "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 7100758,
-        "median": 2323805,
-        "multiplier": 3.06
+        "views": 7589220,
+        "median": 2702919,
+        "multiplier": 2.81
       },
       {
-        "channel": "Nutshell Animations",
-        "video_id": "sNcRBg6qbM0",
-        "title": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 7114119,
-        "median": 2323805,
-        "multiplier": 3.06
+        "channel": "The Infographics Show",
+        "video_id": "vY6W3wUdN6Y",
+        "title": "If US yields hit eight f***ing percent...",
+        "views": 619822,
+        "median": 231204,
+        "multiplier": 2.68
       }
     ]
   }
