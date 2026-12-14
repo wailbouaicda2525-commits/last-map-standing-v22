@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-13T21:25:54Z",
+  "updated_utc": "2026-12-14T21:26:06Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 74.2,
+  "source_short_vpd": 70.0,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore how each state's unique geography, resource base, and social infrastructure would influence survival after a total national blackout, using real‑world data and simulation models to predict a year‑long race to sustainability. The documentary will contrast the winning state's adaptive strategies with the cascading failures of the others, revealing hidden vulnerabilities and unexpected strengths across America.",
-  "cold_open_12s_script": "Imagine every light in America snuffed out in an instant—no phones, no hospitals, no power. In the next 365 days, only ONE state will outlive the darkness. This is the race against total blackout.",
+  "expanded_angle": "Explore the cascading economic, infrastructural, and human impacts of a total nationwide blackout, using data-driven simulations to reveal which state could realistically sustain itself and why, while weaving in historical precedents of grid failures and resilience strategies.",
+  "cold_open_12s_script": "Imagine the lights flicker out across America in an instant—no power, no communication, no way back. One state will rise from the darkness; will it be you? The race for survival begins now.",
   "titles_abc": [
-    "America's Darkest Day: Which State Survives?",
-    "Blackout Survival: The Last State Standing",
-    "Powerless USA: The Fight to Stay Alive"
+    "America's Blackout: Which State Will Survive?",
+    "When the Grid Fails: The Last State Standing",
+    "U.S. Power Collapse: The Ultimate Survival Map"
   ],
-  "bridge_comment_for_short": "Curious how ONE state could outlast a nationwide blackout? Dive into the full simulation and find out why—watch the full episode here: {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state could actually survive a total U.S. blackout? Dive into the full simulation and find out here: {LONG_URL}"
 }
