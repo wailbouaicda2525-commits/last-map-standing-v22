@@ -94,7 +94,8 @@
     "tiktok:tariq_ibn_ziyad_hx_092",
     "tiktok:socrates_hx_093",
     "tiktok:albert_einstein_hx_094",
-    "tiktok:isaac_newton_hx_095"
+    "tiktok:isaac_newton_hx_095",
+    "tiktok:galileo_galilei_hx_096"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -186,11 +187,12 @@
     "Tariq ibn Ziyad: The Turning Point That Changed History",
     "Socrates: The Turning Point That Changed History",
     "Albert Einstein: The Turning Point That Changed History",
-    "Isaac Newton: The Turning Point That Changed History"
+    "Isaac Newton: The Turning Point That Changed History",
+    "Galileo Galilei: The Turning Point That Changed History"
   ],
-  "count": 95,
-  "last_updated_utc": "2026-12-14T14:18:55.722078+00:00",
-  "last_video_id": "6b1ffacffbcd0651a0c2097c",
+  "count": 96,
+  "last_updated_utc": "2026-12-14T18:58:34.201948+00:00",
+  "last_video_id": "6b203c59076ac237e8f75639",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -778,6 +780,14 @@
       "post_id": "6b1ffacffbcd0651a0c2097c",
       "scenario_id": "isaac_newton_hx_095",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-14",
+      "utc": "18:58:34",
+      "due_at": "2026-12-14T19:08:01Z",
+      "post_id": "6b203c59076ac237e8f75639",
+      "scenario_id": "galileo_galilei_hx_096",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1221,6 +1231,13 @@
       "cover_file": "HX_TIKTOK_65S_isaac_newton_hx_095.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-14T14:18:55.725563+00:00"
+    },
+    {
+      "scenario_id": "galileo_galilei_hx_096",
+      "sha256": "1999ebf3d06e1f40b8ca957c2a64f697ca778981f48b87ab933ac924ab43b2e5",
+      "cover_file": "HX_TIKTOK_65S_galileo_galilei_hx_096.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-14T18:58:34.204980+00:00"
     }
   ]
 }
