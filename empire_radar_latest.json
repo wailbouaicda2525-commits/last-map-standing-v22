@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-14T06:31:21Z",
+  "updated_utc": "2026-12-15T06:31:24Z",
   "trends": {
-    "updated_utc": "2026-12-14T06:31:06Z",
-    "headline_ar": "لي ماجورز يهيمن على الترند اليوم",
+    "updated_utc": "2026-12-15T06:31:10Z",
+    "headline_ar": "لي ماجورز يحقق أعلى اهتمام عالمي اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "The Cold War Secrets Behind Lee Majors’ ‘Six Million Dollar Man’ Stunts",
-          "Declassified Files: How the JonBenét Ramsey Case Mirrors Soviet Kidnapping Tactics",
-          "Operation ‘UFC 335’: CIA’s Hidden Role in the Global Fight‑Club Arms Race"
+          "How the CIA’s secret ‘Six Million Dollar Man’ program inspired the tech behind today’s super‑human drones.",
+          "Declassified files reveal the Cold‑War espionage battle hidden behind the G20 summit’s showdown with Putin.",
+          "The untold story of a covert operation that linked the 2026 ‘Avengers: Doomsday’ script to a real‑world weapons test."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ramayana 2026: Uncovering the Real Ancient Kingdom That Inspired the Film",
-          "Dick Van Dyke’s Forgotten WWII Propaganda Roots Revealed",
-          "Ansel Adams and the Lost Empires of the American West"
+          "The Ramayana’s 2026 film revival mirrors the rise and fall of ancient trade empires that once spanned the G20 corridor.",
+          "What JonBenét Ramsey’s tragic case tells us about medieval royal succession crises and hidden family secrets.",
+          "From Deen Castronovo’s 2026 comeback to the forgotten drums of the Silk Road – a rhythm that shaped empires."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What If the ‘Avengers: Doomsday’ Battle Redrew the Middle‑East Borders?",
-          "Deaths in 2026: Mapping the New Frontlines of a Global Conflict",
-          "UFC 335’s Host City: A ‘What‑If’ Scenario of Territory Swaps Between Nations"
+          "If the G20 summit had redrawn borders after Putin’s ultimatum – a speculative map of a new Cold‑War Europe.",
+          "Colombia’s break with Cuba and Nicaragua: what the map of South America would look like if the split became permanent.",
+          "A ‘what‑if’ scenario: Serbia’s mysterious explosion triggers a new Russian‑backed corridor through the Balkans."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3D Cartoon: .xxx Site Becomes AI‑Powered Dating App Disaster",
-          "Satire: UFC 335 Fighters Compete in a Virtual Reality ‘TikTok’ Fight League",
-          "Parody: Lee Majors’ Bionic Suit Gets Hacked by a Rogue Chatbot"
+          "3‑D cartoon of Lee Majors’ bionic arm accidentally hacking the SpaceX Starship launch, causing a viral meme frenzy.",
+          "Satirical episode where the .xxx website becomes the UN’s secret diplomatic channel during the G20 summit.",
+          "A goofy superhero team called ‘Avengers: Doomsday’ tries to stop a meteor shower, only to get distracted by a reality‑TV style interview with a talking dinosaur."
         ]
       },
-      "top_global_headline_ar": "لي ماجورز يهيمن على الترند اليوم"
+      "top_global_headline_ar": "لي ماجورز يحقق أعلى اهتمام عالمي اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-14T06:31:12Z",
-    "total_outliers": 8,
+    "updated_utc": "2026-12-15T06:31:15Z",
+    "total_outliers": 7,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one tiny island could save our oceans",
-        "views": 1575890,
-        "median": 54766,
-        "multiplier": 28.77
-      },
-      {
-        "channel": "The Land Of Boggs",
-        "video_id": "KMbECbqswCs",
-        "title": "Pumpkin Spice Boggo Returns!",
-        "views": 3089190,
-        "median": 942802,
-        "multiplier": 3.28
-      },
-      {
-        "channel": "Weird History",
-        "video_id": "3i_D7psVb74",
-        "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
-        "views": 282017,
-        "median": 97328,
-        "multiplier": 2.9
-      },
-      {
-        "channel": "Nutshell Animations",
-        "video_id": "mqeDfQ9U4S0",
-        "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 7589220,
-        "median": 2702919,
-        "multiplier": 2.81
+        "views": 1608098,
+        "median": 54990,
+        "multiplier": 29.24
       },
       {
         "channel": "The Infographics Show",
         "video_id": "vY6W3wUdN6Y",
         "title": "If US yields hit eight f***ing percent...",
-        "views": 619822,
-        "median": 231204,
-        "multiplier": 2.68
+        "views": 642946,
+        "median": 205944,
+        "multiplier": 3.12
+      },
+      {
+        "channel": "Weird History",
+        "video_id": "3i_D7psVb74",
+        "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
+        "views": 289773,
+        "median": 98008,
+        "multiplier": 2.96
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "mqeDfQ9U4S0",
+        "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 7778666,
+        "median": 2865124,
+        "multiplier": 2.71
+      },
+      {
+        "channel": "The Infographics Show",
+        "video_id": "kA-gs5v9q_A",
+        "title": "The Distance Between Galaxies Is Worse Than You Think",
+        "views": 520843,
+        "median": 205944,
+        "multiplier": 2.53
       }
     ]
   }
