@@ -97,7 +97,8 @@
     "tiktok:isaac_newton_hx_095",
     "tiktok:galileo_galilei_hx_096",
     "tiktok:ramesses_ii_hx_097",
-    "tiktok:hatshepsut_hx_098"
+    "tiktok:hatshepsut_hx_098",
+    "tiktok:scipio_africanus_hx_099"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -192,11 +193,12 @@
     "Isaac Newton: The Turning Point That Changed History",
     "Galileo Galilei: The Turning Point That Changed History",
     "Ramesses II: The Turning Point That Changed History",
-    "Hatshepsut: The Turning Point That Changed History"
+    "Hatshepsut: The Turning Point That Changed History",
+    "Scipio Africanus: The Turning Point That Changed History"
   ],
-  "count": 98,
-  "last_updated_utc": "2026-12-15T04:59:00.056984+00:00",
-  "last_video_id": "6b20c913eb329bc9ebc5b194",
+  "count": 99,
+  "last_updated_utc": "2026-12-15T09:38:34.225053+00:00",
+  "last_video_id": "6b210a99e8a49a7f8b885414",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -808,6 +810,14 @@
       "post_id": "6b20c913eb329bc9ebc5b194",
       "scenario_id": "hatshepsut_hx_098",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-15",
+      "utc": "09:38:34",
+      "due_at": "2026-12-15T09:46:48Z",
+      "post_id": "6b210a99e8a49a7f8b885414",
+      "scenario_id": "scipio_africanus_hx_099",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1272,6 +1282,13 @@
       "cover_file": "HX_TIKTOK_65S_hatshepsut_hx_098.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-15T04:59:00.061360+00:00"
+    },
+    {
+      "scenario_id": "scipio_africanus_hx_099",
+      "sha256": "6bf3f92416c2bbcc5c1ee96770edc9398af4eb7870fd76d352316d782bf28de7",
+      "cover_file": "HX_TIKTOK_65S_scipio_africanus_hx_099.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-15T09:38:34.229656+00:00"
     }
   ]
 }
