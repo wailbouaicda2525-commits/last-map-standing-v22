@@ -99,7 +99,8 @@
     "tiktok:ramesses_ii_hx_097",
     "tiktok:hatshepsut_hx_098",
     "tiktok:scipio_africanus_hx_099",
-    "tiktok:attila_hx_100"
+    "tiktok:attila_hx_100",
+    "tiktok:leonidas_i_hx_101"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -196,11 +197,12 @@
     "Ramesses II: The Turning Point That Changed History",
     "Hatshepsut: The Turning Point That Changed History",
     "Scipio Africanus: The Turning Point That Changed History",
-    "Attila: The Turning Point That Changed History"
+    "Attila: The Turning Point That Changed History",
+    "Leonidas I: The Turning Point That Changed History"
   ],
-  "count": 100,
-  "last_updated_utc": "2026-12-15T14:18:47.420393+00:00",
-  "last_video_id": "6b214c466c5820fefbeddc1e",
+  "count": 101,
+  "last_updated_utc": "2026-12-15T18:58:07.273083+00:00",
+  "last_video_id": "6b218dbe775bf43bef0403be",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -828,6 +830,14 @@
       "post_id": "6b214c466c5820fefbeddc1e",
       "scenario_id": "attila_hx_100",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-15",
+      "utc": "18:58:07",
+      "due_at": "2026-12-15T18:59:59Z",
+      "post_id": "6b218dbe775bf43bef0403be",
+      "scenario_id": "leonidas_i_hx_101",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1306,6 +1316,13 @@
       "cover_file": "HX_TIKTOK_65S_attila_hx_100.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-15T14:18:47.423312+00:00"
+    },
+    {
+      "scenario_id": "leonidas_i_hx_101",
+      "sha256": "4da6acfa27f17be42251dd80cd4d33ba3fa845a9f13527a4d7f57c7a06820c0e",
+      "cover_file": "HX_TIKTOK_65S_leonidas_i_hx_101.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-15T18:58:07.276493+00:00"
     }
   ]
 }
