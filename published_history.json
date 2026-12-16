@@ -103,7 +103,8 @@
     "tiktok:leonidas_i_hx_101",
     "tiktok:pericles_hx_102",
     "tiktok:aristotle_hx_103",
-    "tiktok:archimedes_hx_104"
+    "tiktok:archimedes_hx_104",
+    "tiktok:confucius_hx_105"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -204,11 +205,12 @@
     "Leonidas I: The Turning Point That Changed History",
     "Pericles: The Turning Point That Changed History",
     "Aristotle: The Turning Point That Changed History",
-    "Archimedes: The Turning Point That Changed History"
+    "Archimedes: The Turning Point That Changed History",
+    "Confucius: The Turning Point That Changed History"
   ],
-  "count": 104,
-  "last_updated_utc": "2026-12-16T09:38:50.453072+00:00",
-  "last_video_id": "6b225c2978083b44cb26d584",
+  "count": 105,
+  "last_updated_utc": "2026-12-16T14:19:40.486538+00:00",
+  "last_video_id": "6b229dfb8148cfba39013a30",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -868,6 +870,14 @@
       "post_id": "6b225c2978083b44cb26d584",
       "scenario_id": "archimedes_hx_104",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-16",
+      "utc": "14:19:40",
+      "due_at": "2026-12-16T14:22:50Z",
+      "post_id": "6b229dfb8148cfba39013a30",
+      "scenario_id": "confucius_hx_105",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1374,6 +1384,13 @@
       "cover_file": "HX_TIKTOK_65S_archimedes_hx_104.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-16T09:38:50.456297+00:00"
+    },
+    {
+      "scenario_id": "confucius_hx_105",
+      "sha256": "907cd86b298fac2dbe0ae8c504b431a74bb523f5e64f80ad17b2b457af8032ad",
+      "cover_file": "HX_TIKTOK_65S_confucius_hx_105.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-16T14:19:40.489820+00:00"
     }
   ]
 }
