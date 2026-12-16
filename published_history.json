@@ -101,7 +101,8 @@
     "tiktok:scipio_africanus_hx_099",
     "tiktok:attila_hx_100",
     "tiktok:leonidas_i_hx_101",
-    "tiktok:pericles_hx_102"
+    "tiktok:pericles_hx_102",
+    "tiktok:aristotle_hx_103"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -200,11 +201,12 @@
     "Scipio Africanus: The Turning Point That Changed History",
     "Attila: The Turning Point That Changed History",
     "Leonidas I: The Turning Point That Changed History",
-    "Pericles: The Turning Point That Changed History"
+    "Pericles: The Turning Point That Changed History",
+    "Aristotle: The Turning Point That Changed History"
   ],
-  "count": 102,
-  "last_updated_utc": "2026-12-16T00:18:34.501495+00:00",
-  "last_video_id": "6b21d8d9a3d8710626807af1",
+  "count": 103,
+  "last_updated_utc": "2026-12-16T04:57:36.897042+00:00",
+  "last_video_id": "6b221a403bd148c2c9ac06f0",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -848,6 +850,14 @@
       "post_id": "6b21d8d9a3d8710626807af1",
       "scenario_id": "pericles_hx_102",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-16",
+      "utc": "04:57:36",
+      "due_at": "2026-12-16T05:01:41Z",
+      "post_id": "6b221a403bd148c2c9ac06f0",
+      "scenario_id": "aristotle_hx_103",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1340,6 +1350,13 @@
       "cover_file": "HX_TIKTOK_65S_pericles_hx_102.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-16T00:18:34.505152+00:00"
+    },
+    {
+      "scenario_id": "aristotle_hx_103",
+      "sha256": "8b6a4442707c5f1443c2003900db18b02376693693e539a443811e51089ae4d2",
+      "cover_file": "HX_TIKTOK_65S_aristotle_hx_103.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-16T04:57:36.899852+00:00"
     }
   ]
 }
