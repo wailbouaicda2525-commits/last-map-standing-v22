@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-15T06:31:24Z",
+  "updated_utc": "2026-12-16T06:31:25Z",
   "trends": {
-    "updated_utc": "2026-12-15T06:31:10Z",
-    "headline_ar": "لي ماجورز يحقق أعلى اهتمام عالمي اليوم",
+    "updated_utc": "2026-12-16T06:31:09Z",
+    "headline_ar": "أقوى صراع اليوم هو أفينجرز: داومسداي",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How the CIA’s secret ‘Six Million Dollar Man’ program inspired the tech behind today’s super‑human drones.",
-          "Declassified files reveal the Cold‑War espionage battle hidden behind the G20 summit’s showdown with Putin.",
-          "The untold story of a covert operation that linked the 2026 ‘Avengers: Doomsday’ script to a real‑world weapons test."
+          "How a secret Cold War project inspired the ‘Avengers: Doomsday’ storyline and what declassified files reveal about real‑world doomsday weapons.",
+          "The hidden FBI and CIA files on the JonBenét Ramsey case: what the government never told the public.",
+          "The covert war over adult‑content domains: why .xxx became a battleground for intelligence agencies."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "The Ramayana’s 2026 film revival mirrors the rise and fall of ancient trade empires that once spanned the G20 corridor.",
-          "What JonBenét Ramsey’s tragic case tells us about medieval royal succession crises and hidden family secrets.",
-          "From Deen Castronovo’s 2026 comeback to the forgotten drums of the Silk Road – a rhythm that shaped empires."
+          "The real‑world hunt for a ‘Gollum’‑like artifact in ancient Mesopotamia that mirrors the new Lord of the Rings film.",
+          "Ramayana’s 2026 reboot uncovers forgotten trade routes that linked India to the Roman Empire.",
+          "What ‘Dune: Part Three’ gets right about the rise and fall of desert empires in history."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "If the G20 summit had redrawn borders after Putin’s ultimatum – a speculative map of a new Cold‑War Europe.",
-          "Colombia’s break with Cuba and Nicaragua: what the map of South America would look like if the split became permanent.",
-          "A ‘what‑if’ scenario: Serbia’s mysterious explosion triggers a new Russian‑backed corridor through the Balkans."
+          "If the G20 summit reshaped borders: a speculative map where new economic blocs redraw the world.",
+          "Jeff Bezos’s space empire: what Earth’s map looks like when a private billionaire claims lunar territory.",
+          "The ‘King’ (2026) film’s alternate timeline where monarchies survived the 20th century – a geopolitical what‑if."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon of Lee Majors’ bionic arm accidentally hacking the SpaceX Starship launch, causing a viral meme frenzy.",
-          "Satirical episode where the .xxx website becomes the UN’s secret diplomatic channel during the G20 summit.",
-          "A goofy superhero team called ‘Avengers: Doomsday’ tries to stop a meteor shower, only to get distracted by a reality‑TV style interview with a talking dinosaur."
+          "AI‑powered biologists go rogue: a cartoon where lab robots rewrite evolution while tweeting memes.",
+          "Titan’s new amino‑acid discovery becomes a viral dance challenge in a 3‑D satire of TikTok trends.",
+          "Bennu sample reveals ‘phosphorus life’ and the world’s governments scramble to patent alien toothpaste."
         ]
       },
-      "top_global_headline_ar": "لي ماجورز يحقق أعلى اهتمام عالمي اليوم"
+      "top_global_headline_ar": "أقوى صراع اليوم هو أفينجرز: داومسداي"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-15T06:31:15Z",
-    "total_outliers": 7,
+    "updated_utc": "2026-12-16T06:31:15Z",
+    "total_outliers": 5,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one tiny island could save our oceans",
-        "views": 1608098,
-        "median": 54990,
-        "multiplier": 29.24
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "vY6W3wUdN6Y",
-        "title": "If US yields hit eight f***ing percent...",
-        "views": 642946,
-        "median": 205944,
-        "multiplier": 3.12
+        "views": 1635175,
+        "median": 55145,
+        "multiplier": 29.65
       },
       {
         "channel": "Weird History",
         "video_id": "3i_D7psVb74",
         "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
-        "views": 289773,
-        "median": 98008,
-        "multiplier": 2.96
+        "views": 296540,
+        "median": 98631,
+        "multiplier": 3.01
       },
       {
-        "channel": "Nutshell Animations",
-        "video_id": "mqeDfQ9U4S0",
-        "title": "Commas Matter 😅 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 7778666,
-        "median": 2865124,
-        "multiplier": 2.71
+        "channel": "The Infographics Show",
+        "video_id": "vY6W3wUdN6Y",
+        "title": "If US yields hit eight f***ing percent...",
+        "views": 663411,
+        "median": 231326,
+        "multiplier": 2.87
       },
       {
         "channel": "The Infographics Show",
         "video_id": "kA-gs5v9q_A",
         "title": "The Distance Between Galaxies Is Worse Than You Think",
-        "views": 520843,
-        "median": 205944,
-        "multiplier": 2.53
+        "views": 540997,
+        "median": 231326,
+        "multiplier": 2.34
+      },
+      {
+        "channel": "The Land Of Boggs",
+        "video_id": "R30eEFRoqMU",
+        "title": "Too Old For The Kids Table",
+        "views": 2379043,
+        "median": 1056170,
+        "multiplier": 2.25
       }
     ]
   }
