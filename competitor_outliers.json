@@ -1,17 +1,17 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-12-16T06:31:15Z",
+  "updated_utc": "2026-12-17T06:31:29Z",
   "outliers": [
     {
       "channel": "Johnny Harris",
       "video_id": "i92uBelzEZc",
       "title": "How one tiny island could save our oceans",
-      "views": 1635175,
-      "median": 55145,
-      "multiplier": 29.65
+      "views": 1658132,
+      "median": 55297,
+      "multiplier": 29.99
     }
   ],
   "top_outlier_patterns": [
-    "(29.65x) How one tiny island could save our oceans"
+    "(29.99x) How one tiny island could save our oceans"
   ]
 }
