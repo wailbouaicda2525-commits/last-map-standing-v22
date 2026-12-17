@@ -106,7 +106,8 @@
     "tiktok:archimedes_hx_104",
     "tiktok:confucius_hx_105",
     "tiktok:al_khwarizmi_hx_106",
-    "tiktok:avicenna_hx_107"
+    "tiktok:avicenna_hx_107",
+    "tiktok:baibars_hx_108"
   ],
   "published_titles": [
     "If Every U.S. State Lost Electricity Tomorrow \u2014 Only 1 Survives",
@@ -210,11 +211,12 @@
     "Archimedes: The Turning Point That Changed History",
     "Confucius: The Turning Point That Changed History",
     "Al-Khwarizmi: The Turning Point That Changed History",
-    "Avicenna: The Turning Point That Changed History"
+    "Avicenna: The Turning Point That Changed History",
+    "Baibars: The Turning Point That Changed History"
   ],
-  "count": 107,
-  "last_updated_utc": "2026-12-17T04:58:24.388817+00:00",
-  "last_video_id": "6b236befb22d0a9fb2495c6a",
+  "count": 108,
+  "last_updated_utc": "2026-12-17T09:38:38.482666+00:00",
+  "last_video_id": "6b23ad9d6c1edebcc595b733",
   "facebook_reels_warmup": [
     {
       "date": "2026-11-30",
@@ -898,6 +900,14 @@
       "post_id": "6b236befb22d0a9fb2495c6a",
       "scenario_id": "avicenna_hx_107",
       "status": "accepted_by_buffer"
+    },
+    {
+      "date": "2026-12-17",
+      "utc": "09:38:38",
+      "due_at": "2026-12-17T09:42:53Z",
+      "post_id": "6b23ad9d6c1edebcc595b733",
+      "scenario_id": "baibars_hx_108",
+      "status": "accepted_by_buffer"
     }
   ],
   "episode_miniatures": [
@@ -1425,6 +1435,13 @@
       "cover_file": "HX_TIKTOK_65S_avicenna_hx_107.mp4",
       "visual_identity": "LMS GEO-DATA SATELLITE MAP",
       "recorded_at_utc": "2026-12-17T04:58:24.391914+00:00"
+    },
+    {
+      "scenario_id": "baibars_hx_108",
+      "sha256": "c45c782579a24bb15ead935a8eba0296252b14c19e8ad8d348fbab2e0d82980a",
+      "cover_file": "HX_TIKTOK_65S_baibars_hx_108.mp4",
+      "visual_identity": "LMS GEO-DATA SATELLITE MAP",
+      "recorded_at_utc": "2026-12-17T09:38:38.487404+00:00"
     }
   ]
 }
