@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-17T06:31:39Z",
+  "updated_utc": "2026-12-18T06:31:25Z",
   "trends": {
-    "updated_utc": "2026-12-17T06:31:24Z",
-    "headline_ar": "أفلام الأفنجرز تهيمن على الترند اليوم",
+    "updated_utc": "2026-12-18T06:31:11Z",
+    "headline_ar": "أفنجرز: يوم القيامة يهيمن على الترند العالمي اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Declassified: How a secret Cold War project inspired the Avengers: Doomsday storyline and what it reveals about hidden weapons programs.",
-          "Inside the CIA’s ‘Secret Wars’ file: parallels between real covert ops and Marvel’s upcoming Secret Wars saga.",
-          "From Dune to Doomsday: The untold Cold War intel that shaped the desert planet politics now echoing in Dune: Part Three."
+          "Declassified: How Cold‑War‑era mind‑control projects inspired the plot of ‘Avengers: Doomsday’.",
+          "The secret intel behind Iran’s sudden oil‑tanker strikes – a modern spy thriller uncovered.",
+          "UK’s hidden power play: the covert history of replacing the House of Lords with an elected Senate."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "The forgotten Ramayana empire: tracing the ancient kingdom’s real‑world borders and its surprising link to today’s geopolitical tensions.",
-          "Ansel Adams’ lost photographs of early 20th‑century ruins reveal a hidden civilization that inspired Marvel’s cosmic mythos.",
-          "The true story behind JonBenét Ramsey’s murder: a centuries‑old curse narrative that mirrors ancient royal succession wars."
+          "From the Ramayana to ‘Avengers: Secret Wars’: ancient epic tropes resurfacing in 2026 blockbusters.",
+          "The forgotten archive of Anna’s Archive – a digital Library Genesis for lost civilizations.",
+          "Survivor 51 and the myth of the 51st tribe: tracing the real‑world roots of the legendary survivors."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the 2026 ‘Deaths in 2026’ pandemic reshaped global borders? A speculative map showing new nation‑states emerging from the crisis.",
-          "Jeff Bezos’ space colonies vs. Earth’s dwindling resources: a what‑if map of territorial claims on the Moon and Mars by 2030.",
-          "Dune: Part Three’s Arrakis real‑world counterpart – mapping the desert regions that could become the next strategic oil‑free power zones."
+          "What if the UK’s elected Senate reshaped the Commonwealth map? A speculative border redraw.",
+          "Iran’s oil‑tanker offensive: mapping the new maritime frontlines in the Middle East.",
+          "Australia’s crocodile‑infested coast vs. climate‑driven border shifts – a what‑if scenario."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon showdown: Avengers: Doomsday meets .xxx domain chaos – a satire on how adult‑content AI bots hijack superhero hype.",
-          "The .xyz virus: a goofy AI that rewrites Marvel’s Secret Wars script, turning heroes into meme‑obsessed influencers.",
-          "Bucky Irving’s AI‑generated vlog goes viral, exposing the absurdity of celebrity culture in a world where every click is a data point."
+          "3‑D cartoon: ‘Avengers: Doomsday’ meets a rogue AI Senate that votes on super‑villain bans.",
+          "Satire sketch: ‘.xxx’ streaming service launches a ‘Dune: Part Three’ adult edition – chaos in the desert.",
+          "Crocodile‑attack news flash turned into a goofy courtroom where a kangaroo lawyer defends the swimmer."
         ]
       },
-      "top_global_headline_ar": "أفلام الأفنجرز تهيمن على الترند اليوم"
+      "top_global_headline_ar": "أفنجرز: يوم القيامة يهيمن على الترند العالمي اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-17T06:31:29Z",
+    "updated_utc": "2026-12-18T06:31:16Z",
     "total_outliers": 5,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one tiny island could save our oceans",
-        "views": 1658132,
-        "median": 55297,
-        "multiplier": 29.99
+        "views": 1677720,
+        "median": 55475,
+        "multiplier": 30.24
       },
       {
         "channel": "Weird History",
         "video_id": "3i_D7psVb74",
         "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
-        "views": 302846,
-        "median": 99237,
-        "multiplier": 3.05
+        "views": 308170,
+        "median": 99811,
+        "multiplier": 3.09
       },
       {
         "channel": "The Infographics Show",
         "video_id": "vY6W3wUdN6Y",
         "title": "If US yields hit eight f***ing percent...",
-        "views": 675393,
-        "median": 244481,
-        "multiplier": 2.76
+        "views": 681279,
+        "median": 223752,
+        "multiplier": 3.04
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "7La9bRmhHKc",
         "title": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 5890626,
-        "median": 2245944,
-        "multiplier": 2.62
+        "views": 6173995,
+        "median": 2295053,
+        "multiplier": 2.69
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 2685194,
-        "median": 1102469,
-        "multiplier": 2.44
+        "views": 2997806,
+        "median": 1143213,
+        "multiplier": 2.62
       }
     ]
   }
