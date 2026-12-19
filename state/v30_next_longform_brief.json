@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-18T21:26:00Z",
+  "updated_utc": "2026-12-19T21:26:30Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 56.9,
+  "source_short_vpd": 54.3,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore the cascading effects of a total U.S. power outage, analyzing which state’s geography, resources, and infrastructure could sustain life the longest, and how societies would adapt over a year of darkness. The documentary combines real-world data, expert interviews, and simulated scenarios to reveal the hidden resilience and vulnerabilities of each state.",
-  "cold_open_12s_script": "Imagine the lights flicker out across America in an instant. No phones, no hospitals, no internet—just darkness. Which state will rise from the ashes and become the last beacon of survival?",
+  "expanded_angle": "Explore the cascading effects of a total nationwide blackout, analyzing which state’s geography, resources, and infrastructure would enable it to outlast the rest over a year, and reveal the hidden vulnerabilities and resilient strategies of each region.",
+  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no power, no communication, no rescue. One state will rise from the darkness while the rest crumble. This is the ultimate survival showdown.",
   "titles_abc": [
-    "America in the Dark: Which State Would Survive?",
-    "Power Outage Apocalypse: The Last U.S. State Standing",
-    "Surviving the Great Grid Collapse: One State's Fight"
+    "America's Darkest Hour: Which State Would Survive a Total Blackout?",
+    "One State to Rule Them All: The 365-Day Power Outage Simulation",
+    "When the Grid Fails: The Last State Standing in the U.S."
   ],
-  "bridge_comment_for_short": "Curious which state would outlast a nationwide blackout? Watch the full deep‑dive now! {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state would outlast a nation‑wide blackout? Dive into the full 15‑minute deep dive here: {LONG_URL}"
 }
