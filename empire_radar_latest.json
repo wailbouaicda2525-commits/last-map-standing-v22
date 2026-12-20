@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-19T06:31:22Z",
+  "updated_utc": "2026-12-20T06:31:39Z",
   "trends": {
-    "updated_utc": "2026-12-19T06:31:10Z",
-    "headline_ar": "أفنجرز: يوم القيامة يهيمن على الترند اليوم",
+    "updated_utc": "2026-12-20T06:31:27Z",
+    "headline_ar": "أفنجرز يواجهون كارثة عالمية",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How a secret Cold War project inspired the Avengers: Doomsday storyline",
-          "Declassified Soviet intel on \"Project Doomsday\" that mirrors Marvel’s latest film",
-          "The hidden CIA operation that could have sparked a real‑world Doomsday scenario"
+          "Declassified: The secret Cold War project that inspired the Avengers’ Doomsday scenario – how a 1970s mind‑control experiment mirrors today’s multiverse threat.",
+          "Inside the CIA’s hidden Dune files: why the agency once mapped a ‘spice’ trade route in the Sahara and what it means for the upcoming Dune Part Three.",
+          "The untold story of Operation Postal Strike – a covert 1980s mission to sabotage communications, now resurfacing as the ‘Going Postal’ meme."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "The ancient Ramayana prophecy that predicts a modern Doomsday showdown",
-          "What the 2026 death toll reveals about forgotten empire collapses",
-          "Decrypting the \"Harvest now\" myth: a lost civilization’s warning for today"
+          "From the lost city of Atlantis to Avengers: Doomsday – uncover the ancient flood myth that predicts a modern superhero apocalypse.",
+          "How the real‑world empire of the Hittites prefigured Dune Part Three’s desert war – a forgotten parallel of sun‑god worship and spice trade.",
+          "The secret burial of JonBenét Ramsey’s case: a modern mystery echoing the ancient Egyptian practice of royal concealment."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if Japan’s new security policy redrew East Asian borders after a Doomsday crisis?",
-          "A map of the world if the India coal‑mine disaster sparked a regional power shift",
-          "How a €60 million EU aid to Serbia could reshape Balkan frontiers in a post‑war era"
+          "What if the Doomsday event in Avengers rewrote world borders? A speculative map showing new nations emerging from the fallout.",
+          "Dune Part Three’s spice wars reimagined as a 21st‑century geopolitical scramble for rare earths – map the shifting alliances.",
+          "Going Postal: visualizing a hypothetical global postal corridor that could become a strategic asset in future conflicts."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "Avengers: Doomsday – the AI director accidentally hires a villain as the lead animator",
-          "Dune Part Three: sandworms go viral on TikTok, causing a desert meme apocalypse",
-          "The XXX film series launches a 3D cartoon where every character is a literal “triple‑X” spy"
+          "3‑D cartoon of the Avengers trying to file a Doomsday insurance claim while an AI bot keeps rejecting them – satire on bureaucratic AI.",
+          "A goofy parody where Dune’s sandworms become giant Wi‑Fi routers, and the desert becomes a meme‑filled TikTok backdrop.",
+          "The .xxx beer brand launches a ‘post‑apocalypse’ brew; characters binge‑drink while the world ends – a tongue‑in‑cheek commentary on viral marketing."
         ]
       },
-      "top_global_headline_ar": "أفنجرز: يوم القيامة يهيمن على الترند اليوم"
+      "top_global_headline_ar": "أفنجرز يواجهون كارثة عالمية"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-19T06:31:15Z",
-    "total_outliers": 6,
+    "updated_utc": "2026-12-20T06:31:31Z",
+    "total_outliers": 10,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one tiny island could save our oceans",
-        "views": 1694819,
-        "median": 55625,
-        "multiplier": 30.47
+        "views": 1710061,
+        "median": 55770,
+        "multiplier": 30.66
       },
       {
-        "channel": "The Land Of Boggs",
-        "video_id": "R30eEFRoqMU",
-        "title": "Too Old For The Kids Table",
-        "views": 3164573,
-        "median": 1013717,
-        "multiplier": 3.12
-      },
-      {
-        "channel": "Weird History",
-        "video_id": "3i_D7psVb74",
-        "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
-        "views": 311364,
-        "median": 100330,
-        "multiplier": 3.1
+        "channel": "Johnny Harris",
+        "video_id": "TH9gLyvOmlA",
+        "title": "This Town is Being Buried Alive",
+        "views": 431381,
+        "median": 55770,
+        "multiplier": 7.74
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "7La9bRmhHKc",
         "title": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 6589629,
-        "median": 2357749,
-        "multiplier": 2.79
+        "views": 6903566,
+        "median": 1072468,
+        "multiplier": 6.44
       },
       {
-        "channel": "The Infographics Show",
-        "video_id": "vY6W3wUdN6Y",
-        "title": "If US yields hit eight f***ing percent...",
-        "views": 685289,
-        "median": 254989,
-        "multiplier": 2.69
+        "channel": "Nutshell Animations",
+        "video_id": "Ath6iEFt9EI",
+        "title": "I Love You Dad ❤️ (Animation Meme) Anim: Mansurella #shorts",
+        "views": 4302688,
+        "median": 1072468,
+        "multiplier": 4.01
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "Cqbn3iwI1Jw",
+        "title": "For Best Friend 😂 (Animation Meme) Anim: @LazieLamb  #shorts",
+        "views": 3971831,
+        "median": 1072468,
+        "multiplier": 3.7
       }
     ]
   }
