@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-21T21:26:44Z",
+  "updated_utc": "2026-12-22T21:26:07Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 49.9,
+  "source_short_vpd": 47.9,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore the cascading effects of a total U.S. power outage, using data-driven simulations to reveal which state could sustain itself longest and why, while weaving in historical precedents of societal collapse and resilience. The documentary delves into infrastructure, resource distribution, climate, and community networks to uncover the hidden strengths and fatal flaws of each state.",
-  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no power, no communication, no lifeline. In the next 15 minutes, we’ll reveal which state could survive the darkness and why it matters to us all.",
+  "expanded_angle": "Explore how each state's unique geography, infrastructure, and resource base would influence survival after a total loss of electricity, using data-driven simulations to reveal hidden strengths and fatal flaws over a full year. The documentary dives into the cascading economic, social, and environmental impacts, spotlighting the lone state that ultimately endures and why.",
+  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no power, no internet, no hope. In the next hour, we’ll map every state’s fight for survival, and reveal the one that could outlive the darkness.",
   "titles_abc": [
     "America's Darkest Day: Which State Would Survive?",
     "Power Outage Apocalypse: The Last State Standing",
-    "When the Grid Fails: America's Survival Race"
+    "When the Grid Fails: America's Ultimate Survival Test"
   ],
-  "bridge_comment_for_short": "Curious which state could outlast a nationwide blackout? Watch the full deep‑dive simulation here: {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state would outlast a nationwide blackout? Watch the full deep‑dive simulation now! {LONG_URL}"
 }
