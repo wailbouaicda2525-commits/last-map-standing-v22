@@ -1,26 +1,26 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-12-21T06:31:20Z",
+  "updated_utc": "2026-12-22T06:31:19Z",
   "outliers": [
     {
       "channel": "Johnny Harris",
       "video_id": "i92uBelzEZc",
       "title": "How one tiny island could save our oceans",
-      "views": 1726772,
-      "median": 55976,
-      "multiplier": 30.85
+      "views": 1738409,
+      "median": 56270,
+      "multiplier": 30.89
     },
     {
       "channel": "Johnny Harris",
       "video_id": "TH9gLyvOmlA",
-      "title": "This Town is Being Buried Alive",
-      "views": 821191,
-      "median": 55976,
-      "multiplier": 14.67
+      "title": "This Town is Being Eaten Alive",
+      "views": 990418,
+      "median": 56270,
+      "multiplier": 17.6
     }
   ],
   "top_outlier_patterns": [
-    "(30.85x) How one tiny island could save our oceans",
-    "(14.67x) This Town is Being Buried Alive"
+    "(30.89x) How one tiny island could save our oceans",
+    "(17.6x) This Town is Being Eaten Alive"
   ]
 }
