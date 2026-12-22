@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-21T06:31:28Z",
+  "updated_utc": "2026-12-22T06:31:29Z",
   "trends": {
-    "updated_utc": "2026-12-21T06:31:15Z",
-    "headline_ar": "أفنجرز: دايمسداي يهيمن على الترند اليوم",
+    "updated_utc": "2026-12-22T06:31:14Z",
+    "headline_ar": "أفنجرز: داومسداي يهيمن على الترند اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How a secret Cold War project inspired the plot of Avengers: Doomsday",
-          "Declassified Soviet intel on desert warfare: the real story behind Dune Part Three",
-          "The hidden CIA operation that mirrors the chaos of the ‘Going Postal’ scandal"
+          "The Doomsday Protocol: How a secret 1970s US‑Soviet weapons test inspired the Avengers: Doomsday storyline.",
+          "Declassified: The real ‘Secret Wars’ that pitted CIA black ops against Soviet shadow armies in the 1980s.",
+          "From the Cold War to the MCU: Uncovering the hidden intel files that link the Deaths in 2026 predictions to a classified nuclear fallout simulation."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Ancient empire’s ‘doomsday’ prophecy that echoes today’s Avengers saga",
-          "The forgotten rise of a desert kingdom that inspired Dune’s spice wars",
-          "Medieval postal systems and their violent revolts: the true roots of ‘going postal’"
+          "Dune Part Three and the real desert empire of the Saqqara Oasis: the ancient power structures that inspired Arrakis.",
+          "Avengers: Secret Wars and the forgotten Roman‑Parthian clash that birthed the myth of a world‑spanning battlefield.",
+          "The untold story of the 1996 JonBenét Ramsey case as a modern echo of ancient royal succession murders."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "If the Avengers universe claimed real territory: a map of the Doomsday zones",
-          "Redrawing borders: What if Dune’s Arrakis became a sovereign state in 2026?",
-          "The geopolitical fallout of a global ‘going postal’ uprising – a speculative map"
+          "If the Crimean Bridge finally collapses: a speculative map showing a new Black Sea power balance.",
+          "Israel’s new prime minister’s Gaza peace plan – what the Middle‑East borders would look like if it succeeded.",
+          "2027 PDC World Darts Championship as a geopolitical showdown: which countries would control the ‘dart‑zone’ of influence?"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3D cartoon: Avengers: Doomsday meets a bureaucratic AI that misreads the apocalypse",
-          "Satirical Dune Part Three: AI sandworms run a corporate startup in the desert",
-          "Going Postal 2026: A goofy AI mail bot goes rogue and triggers a worldwide prank war"
+          "Avengers: Doomsday meets AI‑run fast‑food: a 3‑minute cartoon where Iron Man’s suit orders pizza from a robot chef that goes rogue.",
+          "Nick Cannon’s chaotic livestream turned into a wild 3‑D parody of the .xxx internet boom, complete with talking beer cans.",
+          "Bob Gaudio and the Four Seasons band get sucked into a Marvel multiverse mash‑up, battling a giant karaoke‑singing JonBenét ghost."
         ]
       },
-      "top_global_headline_ar": "أفنجرز: دايمسداي يهيمن على الترند اليوم"
+      "top_global_headline_ar": "أفنجرز: داومسداي يهيمن على الترند اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-21T06:31:20Z",
-    "total_outliers": 8,
+    "updated_utc": "2026-12-22T06:31:19Z",
+    "total_outliers": 9,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one tiny island could save our oceans",
-        "views": 1726772,
-        "median": 55976,
-        "multiplier": 30.85
+        "views": 1738409,
+        "median": 56270,
+        "multiplier": 30.89
       },
       {
         "channel": "Johnny Harris",
         "video_id": "TH9gLyvOmlA",
-        "title": "This Town is Being Buried Alive",
-        "views": 821191,
-        "median": 55976,
-        "multiplier": 14.67
-      },
-      {
-        "channel": "Nutshell Animations",
-        "video_id": "Ath6iEFt9EI",
-        "title": "I Love You Dad ❤️ (Animation Meme) Anim: Mansurella #shorts",
-        "views": 4636730,
-        "median": 1036224,
-        "multiplier": 4.47
+        "title": "This Town is Being Eaten Alive",
+        "views": 990418,
+        "median": 56270,
+        "multiplier": 17.6
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 3562203,
-        "median": 1040070,
-        "multiplier": 3.42
+        "views": 3714761,
+        "median": 985802,
+        "multiplier": 3.77
       },
       {
         "channel": "Weird History",
         "video_id": "3i_D7psVb74",
         "title": "How the World’s Most Famous Nightclub Fell Apart | Last Days",
-        "views": 320004,
-        "median": 102341,
-        "multiplier": 3.13
+        "views": 323609,
+        "median": 103899,
+        "multiplier": 3.11
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "Ath6iEFt9EI",
+        "title": "I Love You Dad ❤️ (Animation Meme) Anim: Mansurella #shorts",
+        "views": 4854052,
+        "median": 1644750,
+        "multiplier": 2.95
       }
     ]
   }
