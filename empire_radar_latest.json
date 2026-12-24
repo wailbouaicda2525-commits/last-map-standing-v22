@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-23T06:31:36Z",
+  "updated_utc": "2026-12-24T06:31:33Z",
   "trends": {
-    "updated_utc": "2026-12-23T06:31:22Z",
-    "headline_ar": "أفلام المنتقبين تتصدر البحث العالمي اليوم",
+    "updated_utc": "2026-12-24T06:31:19Z",
+    "headline_ar": "يتصدر بحث كلينت إيستود اليوم على مستوى العالم.",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How a secret Cold War project inspired the Avengers: Doomsday storyline – declassified files reveal the truth.",
-          "The hidden intel behind Tommy DeVito’s rise: Soviet espionage in American football uncovered.",
-          "Dune: Part Three and the real-life Operation Desert Storm – the covert battle that shaped today’s desert geopolitics."
+          "Declassified: How the CIA used Clint Eastwood’s ‘Dirty Harry’ persona to recruit covert operatives during the Cold War.",
+          "Secret files reveal the real‑life inspiration behind the ‘Avengers: Doomsday’ weapon program – a hidden Soviet project.",
+          "The .xxx network’s covert link to Cold‑War era black‑mail operations uncovered in newly released archives."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "Dune’s desert empire mirrors the ancient Akkadian civilization – what Marvel missed.",
-          "The Legend of Zelda film retells a forgotten Mesopotamian hero saga.",
-          "Frankie Valli’s music roots trace back to a lost Roman legion’s marching chants."
+          "From the Wild West to the Roman Empire: Parallels between Clint Eastwood’s frontier films and ancient border wars.",
+          "The forgotten origin of the ‘Avengers’ myth: tracing the Doomsday saga to Sumerian apocalypse legends.",
+          "How the ancient city of Carthage mirrors the rise and fall of the modern ‘XXX’ underground empire."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "If Avengers: Doomsday were a real border conflict – mapping the hypothetical war zones.",
-          "Dune: Part Three’s planetary politics reimagined on Earth’s current Middle East map.",
-          "Deaths in 2026: demographic shockwaves and the reshaping of global power borders."
+          "What if Dune: Part Three’s Arrakis became a sovereign nation? Mapping the geopolitical fallout.",
+          "Avengers: Doomsday reshapes global borders – a speculative map of post‑apocalypse nation‑states.",
+          "Re‑drawing the US‑Mexico line after a fictional Clint Eastwood‑led border conflict – a what‑if scenario."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3D cartoon: Avengers: Doomsday AI glitch turns heroes into meme‑stock traders.",
-          "Satire sketch: .xxx domain becomes the new cryptocurrency – chaos in the digital Wild West.",
-          "XXX: Return of Xander Cage meets a robot bartender who can’t stop quoting Nick Cannon."
+          "3‑D cartoon: Clint Eastwood AI‑coach teaches millennials how to ‘shoot first’ in the gig economy.",
+          "Satire episode: Avengers: Doomsday characters stuck in a Zoom call with a malfunctioning AI overlord.",
+          "Parody of .xxx streaming platform turned into a goofy ‘X‑rated’ robot dating app gone viral."
         ]
       },
-      "top_global_headline_ar": "أفلام المنتقبين تتصدر البحث العالمي اليوم"
+      "top_global_headline_ar": "يتصدر بحث كلينت إيستود اليوم على مستوى العالم."
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-23T06:31:27Z",
+    "updated_utc": "2026-12-24T06:31:24Z",
     "total_outliers": 10,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one Tiny Nation Fights a Rising Ocean",
-        "views": 1748853,
-        "median": 56513,
-        "multiplier": 30.95
+        "views": 1758768,
+        "median": 56713,
+        "multiplier": 31.01
       },
       {
         "channel": "Johnny Harris",
         "video_id": "TH9gLyvOmlA",
         "title": "Why this Ancient City is Being Buried Alive",
-        "views": 1097574,
-        "median": 56513,
-        "multiplier": 19.42
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "PfP4Uen3P9k",
-        "title": "Zillow Warns: Worst Debt CRISIS in 19 Years",
-        "views": 484293,
-        "median": 120288,
-        "multiplier": 4.03
+        "views": 1179260,
+        "median": 56713,
+        "multiplier": 20.79
       },
       {
         "channel": "The Infographics Show",
         "video_id": "OijL3Il1rKw",
         "title": "Why Being Stronger Backfired for Neanderthals",
-        "views": 468673,
-        "median": 120288,
-        "multiplier": 3.9
+        "views": 493845,
+        "median": 127111,
+        "multiplier": 3.89
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 3834218,
-        "median": 1010089,
-        "multiplier": 3.8
+        "views": 3896497,
+        "median": 1053853,
+        "multiplier": 3.7
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "zSMeg4OXuyw",
+        "title": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 4298962,
+        "median": 1308847,
+        "multiplier": 3.28
       }
     ]
   }
