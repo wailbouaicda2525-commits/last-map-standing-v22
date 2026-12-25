@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-24T06:31:33Z",
+  "updated_utc": "2026-12-25T06:31:27Z",
   "trends": {
-    "updated_utc": "2026-12-24T06:31:19Z",
-    "headline_ar": "يتصدر بحث كلينت إيستود اليوم على مستوى العالم.",
+    "updated_utc": "2026-12-25T06:31:14Z",
+    "headline_ar": "يتصدر كلينت إيستوود محركات البحث اليوم.",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Declassified: How the CIA used Clint Eastwood’s ‘Dirty Harry’ persona to recruit covert operatives during the Cold War.",
-          "Secret files reveal the real‑life inspiration behind the ‘Avengers: Doomsday’ weapon program – a hidden Soviet project.",
-          "The .xxx network’s covert link to Cold‑War era black‑mail operations uncovered in newly released archives."
+          "Declassified CIA memos reveal how Clint Eastwood’s 1970s anti‑war films were used to sway Soviet public opinion.",
+          "The secret Cold War project that funded the original Dune saga and now resurfaces in Dune: Part Three.",
+          "Inside the classified NASA‑DoD joint operation that saved the Christmas Eve spacewalk from sabotage."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "From the Wild West to the Roman Empire: Parallels between Clint Eastwood’s frontier films and ancient border wars.",
-          "The forgotten origin of the ‘Avengers’ myth: tracing the Doomsday saga to Sumerian apocalypse legends.",
-          "How the ancient city of Carthage mirrors the rise and fall of the modern ‘XXX’ underground empire."
+          "King (2026) mirrors the rise and fall of the ancient Akkadian empire in a modern cinematic saga.",
+          "Avengers: Doomsday re‑imagined as a mythic Norse Ragnarok, tracing forgotten Viking prophecies.",
+          "The .xxx domain’s hidden lineage traced back to the Roman Empire’s censored “secret” scrolls."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if Dune: Part Three’s Arrakis became a sovereign nation? Mapping the geopolitical fallout.",
-          "Avengers: Doomsday reshapes global borders – a speculative map of post‑apocalypse nation‑states.",
-          "Re‑drawing the US‑Mexico line after a fictional Clint Eastwood‑led border conflict – a what‑if scenario."
+          "What if the 2026 supermoon redrew the Arctic border—visualizing a new US‑Canada maritime line.",
+          "A speculative map showing a United Nations‑mandated exclusion zone around the ISS after the Christmas‑Eve glitch.",
+          "If Clint Eastwood’s fictional “Cliff Booth” territory became a sovereign micro‑state—border dynamics explained."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon: Clint Eastwood AI‑coach teaches millennials how to ‘shoot first’ in the gig economy.",
-          "Satire episode: Avengers: Doomsday characters stuck in a Zoom call with a malfunctioning AI overlord.",
-          "Parody of .xxx streaming platform turned into a goofy ‘X‑rated’ robot dating app gone viral."
+          "3D cartoon of Clint Eastwood as a cyber‑Sheriff who arrests rogue AI bots in a Wild West Metaverse.",
+          "Satirical episode where .xxx becomes a sentient adult‑content AI that tries to run for President.",
+          "Parody of the supermoon: the Moon goes on a reality‑show binge, causing Earth’s influencers to panic."
         ]
       },
-      "top_global_headline_ar": "يتصدر بحث كلينت إيستود اليوم على مستوى العالم."
+      "top_global_headline_ar": "يتصدر كلينت إيستوود محركات البحث اليوم."
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-24T06:31:24Z",
-    "total_outliers": 10,
+    "updated_utc": "2026-12-25T06:31:19Z",
+    "total_outliers": 8,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one Tiny Nation Fights a Rising Ocean",
-        "views": 1758768,
-        "median": 56713,
-        "multiplier": 31.01
+        "views": 1767144,
+        "median": 56941,
+        "multiplier": 31.03
       },
       {
         "channel": "Johnny Harris",
         "video_id": "TH9gLyvOmlA",
         "title": "Why this Ancient City is Being Buried Alive",
-        "views": 1179260,
-        "median": 56713,
-        "multiplier": 20.79
-      },
-      {
-        "channel": "The Infographics Show",
-        "video_id": "OijL3Il1rKw",
-        "title": "Why Being Stronger Backfired for Neanderthals",
-        "views": 493845,
-        "median": 127111,
-        "multiplier": 3.89
+        "views": 1233278,
+        "median": 56941,
+        "multiplier": 21.66
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 3896497,
-        "median": 1053853,
-        "multiplier": 3.7
+        "views": 3992141,
+        "median": 1080623,
+        "multiplier": 3.69
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "zSMeg4OXuyw",
         "title": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 4298962,
-        "median": 1308847,
-        "multiplier": 3.28
+        "views": 4635980,
+        "median": 1364061,
+        "multiplier": 3.4
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "UFOG0Fzlzsc",
+        "title": "For Sister 🥰 (Animation Meme) Anim: RedFlowerCrown #shorts",
+        "views": 4425742,
+        "median": 1364061,
+        "multiplier": 3.24
       }
     ]
   }
