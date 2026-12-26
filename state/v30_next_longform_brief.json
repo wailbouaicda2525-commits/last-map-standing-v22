@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-25T21:26:00Z",
+  "updated_utc": "2026-12-26T21:26:10Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 42.8,
+  "source_short_vpd": 41.4,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore how each state's unique energy mix, infrastructure resilience, and geographic advantages would dictate survival in a total national blackout, using real-world data and simulation models to reveal hidden vulnerabilities and unexpected strengths.",
-  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no power, no internet, no hope. Only one state will stand tall. Which one will survive the darkness?",
+  "expanded_angle": "Explore the cascading socioeconomic, environmental, and geopolitical consequences of a total U.S. power outage, using data-driven simulations to reveal which state could realistically sustain itself and why, while contrasting real-world resilience strategies and historical blackout case studies.",
+  "cold_open_12s_script": "Imagine the lights flicker out across America in an instant—no phones, no hospitals, no food trucks. One state will rise from the darkness, but which? Brace yourself for the ultimate survival showdown.",
   "titles_abc": [
     "America's Darkest Day: Which State Would Survive?",
-    "The One State That Could Outlast a U.S. Blackout",
-    "Powerless USA: The Last State Standing"
+    "Power Outage Apocalypse: The Last State Standing",
+    "When the Grid Fails: The Fight for Survival"
   ],
-  "bridge_comment_for_short": "Curious which state would outlive a nationwide blackout? Dive into the full simulation and find out here: {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state would outlast a nationwide blackout? Dive into the full simulation and find out here: {LONG_URL}"
 }
