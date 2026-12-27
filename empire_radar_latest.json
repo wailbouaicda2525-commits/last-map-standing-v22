@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-26T06:31:24Z",
+  "updated_utc": "2026-12-27T06:31:34Z",
   "trends": {
-    "updated_utc": "2026-12-26T06:31:12Z",
+    "updated_utc": "2026-12-27T06:31:22Z",
     "headline_ar": "الفيلم الجديد 'كينغ' يحقق أعلى نسبة مشاهدة اليوم",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "The secret Soviet blueprint behind the new ‘King’ blockbuster – declassified files reveal Cold‑War propaganda tactics.",
-          "How the Avengers: Doomsday script mirrors CIA covert ops in the 1980s ‘Star Wars’ missile defense program.",
-          "Russia’s post‑Christmas missile strike on Kyiv: leaked intel shows a revived Cold‑War ‘Red Alert’ protocol."
+          "Cold War spies allegedly inspired the secret weapon tech seen in Avengers: Doomsday",
+          "Declassified files reveal Israel’s covert ops echo 1970s Soviet‑era tactics in Beirut",
+          "NASA’s Roman Telescope uncovers hidden Cold War‑era space surveillance footage"
         ]
       },
       "history_unsealed": {
         "angles": [
-          "From ancient monarchs to the 2026 ‘King’ film – tracing the lost lineage of the real ‘King of the World’.",
-          "Harry Potter TV series uncovers a hidden Celtic war‑lord myth that inspired the wizarding world.",
-          "The forgotten empire of Werwulf: linking the medieval wolf‑cult to today’s pop‑culture monsters."
+          "The real king behind the 2026 ‘King’ film: a lost medieval dynasty uncovered",
+          "Harry Potter’s magical curriculum mirrors ancient Babylonian alchemy practices",
+          "Werwulf legends traced to forgotten Norse warrior cults"
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if Finland’s intercepted missile had redrawn the Baltic border? A speculative map showdown.",
-          "Re‑imagining Europe if the ‘King’ film’s fictional kingdom replaced the Czech Republic – geopolitical ripple effects.",
-          "Ukraine’s post‑Christmas front line: a live map analysis of shifting control after the missile barrage."
+          "What if Israel’s strike on Hezbollah reshaped the Lebanon‑Israel border?",
+          "A Serbia‑Russia alliance: redrawing Balkan borders in a post‑Cold War world",
+          "NASA’s supermoon view sparks a territorial race for lunar mining rights"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3D cartoon of AI‑powered astronauts fixing a space station while a supermoon parties in the background.",
-          "Satirical episode where ‘King’ the movie director teams up with Trump to blame Russia for a fake asteroid.",
-          "Parody of the James Webb telescope’s 5‑year gift list – a robot unboxing the universe’s weirdest ‘present’."
+          "3D cartoon of Avengers: Doomsday as a corporate boardroom apocalypse satire",
+          "Harry Potter TV series reboot mocked as AI‑generated wizard school chaos",
+          "Supermoon night turns into a viral ‘moon‑tasting’ party gone wild"
         ]
       },
       "top_global_headline_ar": "الفيلم الجديد 'كينغ' يحقق أعلى نسبة مشاهدة اليوم"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-26T06:31:16Z",
-    "total_outliers": 8,
+    "updated_utc": "2026-12-27T06:31:27Z",
+    "total_outliers": 7,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one Tiny Nation Fights a Rising Ocean",
-        "views": 1774655,
-        "median": 57126,
-        "multiplier": 31.07
+        "views": 1783042,
+        "median": 57317,
+        "multiplier": 31.11
       },
       {
         "channel": "Johnny Harris",
         "video_id": "TH9gLyvOmlA",
         "title": "Why this Ancient City is Being Buried Alive",
-        "views": 1276696,
-        "median": 57126,
-        "multiplier": 22.35
+        "views": 1318444,
+        "median": 57317,
+        "multiplier": 23.0
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 4074299,
-        "median": 1089365,
-        "multiplier": 3.74
-      },
-      {
-        "channel": "Nutshell Animations",
-        "video_id": "zSMeg4OXuyw",
-        "title": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 4874196,
-        "median": 1451077,
-        "multiplier": 3.36
+        "views": 4163714,
+        "median": 1055317,
+        "multiplier": 3.95
       },
       {
         "channel": "Nutshell Animations",
         "video_id": "UFOG0Fzlzsc",
         "title": "For Sister 🥰 (Animation Meme) Anim: RedFlowerCrown #shorts",
-        "views": 4855161,
-        "median": 1451077,
-        "multiplier": 3.35
+        "views": 5204451,
+        "median": 1488215,
+        "multiplier": 3.5
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "zSMeg4OXuyw",
+        "title": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 5053813,
+        "median": 1488215,
+        "multiplier": 3.4
       }
     ]
   }
