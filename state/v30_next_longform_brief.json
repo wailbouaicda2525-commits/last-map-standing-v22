@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-28T21:37:40Z",
+  "updated_utc": "2026-12-29T21:26:04Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 38.7,
+  "source_short_vpd": 37.6,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore the cascading effects of a total nationwide blackout, analyzing which state’s geography, resources, and infrastructure would give it a survivable edge over a year, and why the rest would crumble under economic, social, and environmental pressures.",
-  "cold_open_12s_script": "Imagine sunrise across America—no lights, no phones, no power. In an instant, every state is plunged into darkness, and only one will outlast the chaos. This is the ultimate survival showdown.",
+  "expanded_angle": "Explore how each state's unique geography, resource base, and infrastructure would determine its survival odds in a total nationwide blackout, using real-world data and expert simulation to reveal hidden vulnerabilities and unexpected resilience. The documentary follows a day‑by‑day timeline, from immediate chaos to long‑term adaptation, highlighting the social, economic, and environmental fallout that reshapes America’s future.",
+  "cold_open_12s_script": "Imagine waking up to darkness across all 50 states—no lights, no phones, no power. In the next 365 days, only one state will outlive the rest. This is the ultimate survival simulation, and the stakes have never been higher.",
   "titles_abc": [
-    "America's Darkest Day: Which State Would Survive?",
-    "The Last State Standing After a U.S. Blackout",
-    "Power Outage Apocalypse: Who Wins the Survival Race?"
+    "America's Blackout: Which State Will Survive?",
+    "One State Wins: 365 Days After the U.S. Power Collapse",
+    "The Last State Standing After a Nationwide Power Failure"
   ],
-  "bridge_comment_for_short": "Curious which state would outlive a nationwide blackout? Dive into the full simulation and find out why only ONE survives 👉 {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state would outlast a total U.S. blackout? Dive into the full 15‑minute simulation and find out now! {LONG_URL}"
 }
