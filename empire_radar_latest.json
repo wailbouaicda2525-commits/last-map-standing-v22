@@ -1,83 +1,83 @@
 {
-  "updated_utc": "2026-12-28T06:31:32Z",
+  "updated_utc": "2026-12-29T06:31:35Z",
   "trends": {
-    "updated_utc": "2026-12-28T06:31:17Z",
-    "headline_ar": "ارتفاع البحث عن فيلم .xxx يثير جدلاً عالميًا",
+    "updated_utc": "2026-12-29T06:31:19Z",
+    "headline_ar": "أعلى ترند اليوم هو .xxx",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "How a secret Cold War mind‑control program inspired the plot twists in ‘Avengers: Doomsday’.",
-          "Declassified Soviet files reveal the real story behind the 2026 ‘King’ film’s royal assassination plot.",
-          "The hidden CIA operation that inspired the were‑wolf legend in ‘Werwulf’ – what the archives finally show."
+          "Declassified files reveal a secret U.S. AI program codenamed “Avengers: Doomsday” that mirrors real‑world cyber‑warfare",
+          "Inside the hidden CIA operation behind the 2026 U.S. attack on Cuba – what the world never saw",
+          "How the production of Dune: Part Three was used as a cover for covert mineral extraction missions"
         ]
       },
       "history_unsealed": {
         "angles": [
-          "The ancient empire of Atlantis reimagined in ‘Dune: Part Three’: parallels with lost desert kingdoms.",
-          "From Babylon to Hogwarts: tracing the forgotten mythic roots of the new ‘Harry Potter’ TV series.",
-          "How the medieval legend of the wolf‑king mirrors the modern blockbuster ‘Werwulf’ – a hidden history."
+          "The forgotten saga of the ancient “King” dynasty that inspired the 2026 film’s royal intrigue",
+          "Werwulf: tracing the myth back to Viking‑era wolf cults and lost European tribes",
+          "Cuba’s pre‑revolutionary roots: a hidden Caribbean empire that shaped modern insurgency"
         ]
       },
       "last_map_standing": {
         "angles": [
-          "If the 2026 ‘Deaths’ list reshaped borders: a speculative map of nations losing territory after high‑profile assassinations.",
-          "What if ‘Avengers: Doomsday’ triggered a new global power shift? Mapping the fictional fallout on real‑world geopolitics.",
-          "A what‑if scenario: the ‘King’ film’s fictional kingdom vs. real‑world South Asian borders – redraw the map."
+          "What if the 2026 U.S. strike on Cuba succeeded? A speculative map of a new Caribbean super‑state",
+          "If the fictional kingdom in King (2026) existed, how would borders shift across Europe and Asia?",
+          "Dune’s desert colonization scenario applied to Earth: redrawing borders around the world’s largest sand deserts"
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon of an AI‑generated ‘XXX: State of the Union’ debate where bots argue over adult content policies.",
-          "Satirical episode where ‘Cliff Booth’ gets stuck in a deep‑fake Hollywood loop, poking fun at celebrity AI clones.",
-          "Parody of ‘Dune: Part Three’ where sand‑worms are replaced by data‑mining algorithms that devour internet memes."
+          "3D satire: AI‑generated Avengers: Doomsday trailer hijacks global streaming, causing a meme war",
+          "Cartoon Cuban spy battles a super‑moon party while a rogue asteroid threatens the city skyline",
+          "Harry Potter TV crew gets stuck in a solar eclipse‑powered time loop, turning Hogwarts into a viral TikTok hub"
         ]
       },
-      "top_global_headline_ar": "ارتفاع البحث عن فيلم .xxx يثير جدلاً عالميًا"
+      "top_global_headline_ar": "أعلى ترند اليوم هو .xxx"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-28T06:31:23Z",
-    "total_outliers": 7,
+    "updated_utc": "2026-12-29T06:31:25Z",
+    "total_outliers": 6,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "i92uBelzEZc",
         "title": "How one Tiny Nation Fights a Rising Ocean",
-        "views": 1791135,
-        "median": 57576,
-        "multiplier": 31.11
+        "views": 1799841,
+        "median": 57839,
+        "multiplier": 31.12
       },
       {
         "channel": "Johnny Harris",
         "video_id": "TH9gLyvOmlA",
         "title": "Why this Ancient City is Being Buried Alive",
-        "views": 1358260,
-        "median": 57576,
-        "multiplier": 23.59
+        "views": 1397089,
+        "median": 57839,
+        "multiplier": 24.15
       },
       {
         "channel": "The Infographics Show",
         "video_id": "Gs2yPifD0q4",
         "title": "What If Russia Used a Nuke Against Ukraine - Hour by Hour",
-        "views": 689058,
-        "median": 141740,
-        "multiplier": 4.86
-      },
-      {
-        "channel": "Nutshell Animations",
-        "video_id": "RV6kiOxprIo",
-        "title": "Commas Matter 😩 (Animation Meme) Anim: Mansurella #shorts",
-        "views": 4448902,
-        "median": 1083745,
-        "multiplier": 4.11
+        "views": 893219,
+        "median": 136569,
+        "multiplier": 6.54
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 4213578,
-        "median": 1107240,
-        "multiplier": 3.81
+        "views": 4292550,
+        "median": 1075066,
+        "multiplier": 3.99
+      },
+      {
+        "channel": "Nutshell Animations",
+        "video_id": "RV6kiOxprIo",
+        "title": "Commas Matter 😩 (Animation Meme) Anim: Mansurella #shorts",
+        "views": 4557879,
+        "median": 1312404,
+        "multiplier": 3.47
       }
     ]
   }
