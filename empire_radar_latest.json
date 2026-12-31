@@ -1,74 +1,66 @@
 {
-  "updated_utc": "2026-12-30T06:31:55Z",
+  "updated_utc": "2026-12-31T06:31:46Z",
   "trends": {
-    "updated_utc": "2026-12-30T06:31:41Z",
-    "headline_ar": "الهجوم الأمريكي على كوبا 2026 يثير الجدل عالمياً",
+    "updated_utc": "2026-12-31T06:31:33Z",
+    "headline_ar": "يتصدر .xxx قوائم البحث اليوم.",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "Declassified files reveal US covert ops planning a 2026 strike on Cuba and the hidden Iranian drone threat",
-          "Cold War echoes: How Iraq’s Kataib Hezbollah’s arms pact mirrors Soviet-era proxy wars",
-          "Secret NSA dossiers on the rise of AI-driven propaganda during the Avengers: Doomsday hype"
+          "The secret CIA files linking the 2026 NPCI digital rollout to Cold War cyber‑espionage.",
+          "How Kim Jong Un’s Cuba stunt mirrors a 1960s Soviet proxy war playbook.",
+          "Declassified: The hidden Avengers‑style weapons program that inspired the ‘Doomsday’ film."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "The forgotten link between ancient Caribbean empires and modern Cuba’s revolutionary legacy",
-          "How the mythic King archetype resurfaces in the 2026 ‘King’ film and parallels medieval monarchs",
-          "Tracing the lineage of payment systems from the Indus Valley to India’s National Payments Corporation"
+          "King (2026) and the forgotten 12th‑century Indian empire that inspired its throne drama.",
+          "Dune: Part Three’s desert war compared to the real ancient war of the Sahara’s Tuareg confederacy.",
+          "Fidel Castro’s early 20th‑century Cuban rebellion: the lost chapter that shaped modern Caribbean politics."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if the 2026 US attack on Cuba redrew the Caribbean map? A speculative border analysis",
-          "China’s Scarborough Shoal patrols: potential flashpoint that could reshape Southeast Asian boundaries",
-          "A ‘what‑if’ scenario: If Iraq’s Kataib Hezbollah secured a global arms pact, how would Middle‑East borders shift?"
+          "What if Cuba became a NATO outpost? Redrawing the Atlantic border map after the latest North Korean claim.",
+          "Taiwan’s ‘wait‑and‑see’ strategy visualized: a speculative map of a 2027 China‑Taiwan stalemate.",
+          "Ukraine’s post‑ceasefire frontier: mapping the new front lines after Russia’s massive prisoner swap."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "A 3‑minute cartoon where Pope Leo adopts a Chow Chow that becomes the Vatican’s secret AI security chief",
-          "Satire of Trump’s Cuba strike: a rogue AI drone mistakenly attacks Mar‑a‑Lago, causing viral memes",
-          "The ‘LED breakthrough’ turns into a goofy superhero who lights up the world but trips over a fungus from The Last of Us"
+          "3‑D cartoon of Kim Jong Un and Trump playing chess on a Cuban beach while drones buzz overhead.",
+          "Satirical ‘Ukraine Ceasefire’ episode where missiles turn into pizza delivery drones.",
+          "AI‑generated parody of the ‘Dune Part Three’ trailer starring a clueless NPCI robot accountant."
         ]
       },
-      "top_global_headline_ar": "الهجوم الأمريكي على كوبا 2026 يثير الجدل عالمياً"
+      "top_global_headline_ar": "يتصدر .xxx قوائم البحث اليوم."
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-30T06:31:47Z",
-    "total_outliers": 4,
+    "updated_utc": "2026-12-31T06:31:38Z",
+    "total_outliers": 3,
     "top_outliers": [
-      {
-        "channel": "Johnny Harris",
-        "video_id": "i92uBelzEZc",
-        "title": "How one Tiny Nation Fights a Rising Ocean",
-        "views": 1808234,
-        "median": 58142,
-        "multiplier": 31.1
-      },
       {
         "channel": "Johnny Harris",
         "video_id": "TH9gLyvOmlA",
         "title": "Why this Ancient City is Being Buried Alive",
-        "views": 1429730,
-        "median": 58142,
-        "multiplier": 24.59
+        "views": 1455040,
+        "median": 58366,
+        "multiplier": 24.93
       },
       {
         "channel": "The Infographics Show",
         "video_id": "Gs2yPifD0q4",
         "title": "What If Russia Used a Nuke Against Ukraine - Hour by Hour",
-        "views": 967044,
-        "median": 134439,
-        "multiplier": 7.19
+        "views": 1006825,
+        "median": 139490,
+        "multiplier": 7.22
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 4336366,
-        "median": 1086081,
+        "views": 4374028,
+        "median": 1095573,
         "multiplier": 3.99
       }
     ]
