@@ -1,26 +1,17 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-12-30T06:31:47Z",
+  "updated_utc": "2026-12-31T06:31:38Z",
   "outliers": [
-    {
-      "channel": "Johnny Harris",
-      "video_id": "i92uBelzEZc",
-      "title": "How one Tiny Nation Fights a Rising Ocean",
-      "views": 1808234,
-      "median": 58142,
-      "multiplier": 31.1
-    },
     {
       "channel": "Johnny Harris",
       "video_id": "TH9gLyvOmlA",
       "title": "Why this Ancient City is Being Buried Alive",
-      "views": 1429730,
-      "median": 58142,
-      "multiplier": 24.59
+      "views": 1455040,
+      "median": 58366,
+      "multiplier": 24.93
     }
   ],
   "top_outlier_patterns": [
-    "(31.1x) How one Tiny Nation Fights a Rising Ocean",
-    "(24.59x) Why this Ancient City is Being Buried Alive"
+    "(24.93x) Why this Ancient City is Being Buried Alive"
   ]
 }
