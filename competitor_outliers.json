@@ -1,17 +1,17 @@
 {
   "brand_key": "last_map_standing",
-  "updated_utc": "2026-12-31T06:31:38Z",
+  "updated_utc": "2027-01-01T06:31:21Z",
   "outliers": [
     {
       "channel": "Johnny Harris",
       "video_id": "TH9gLyvOmlA",
       "title": "Why this Ancient City is Being Buried Alive",
-      "views": 1455040,
-      "median": 58366,
-      "multiplier": 24.93
+      "views": 1475996,
+      "median": 58572,
+      "multiplier": 25.2
     }
   ],
   "top_outlier_patterns": [
-    "(24.93x) Why this Ancient City is Being Buried Alive"
+    "(25.2x) Why this Ancient City is Being Buried Alive"
   ]
 }
