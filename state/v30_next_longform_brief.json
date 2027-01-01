@@ -1,18 +1,18 @@
 {
   "brand": "last_map_standing",
-  "updated_utc": "2026-12-31T21:26:07Z",
+  "updated_utc": "2027-01-01T21:26:07Z",
   "source_short_id": "Ea0BYMkyC-s",
   "source_short_title": "If Every U.S. State Lost Electricity Tomorrow — Only 1 Survives #Shorts",
   "source_short_views": 1216,
-  "source_short_vpd": 35.4,
+  "source_short_vpd": 34.4,
   "consumed": false,
   "wiki_or_topic_keyword": "U.S. power grid collapse",
-  "expanded_angle": "Explore the cascading socioeconomic, environmental, and geopolitical impacts of a total U.S. power outage, using data-driven simulations to reveal which state could realistically sustain itself and why, while contrasting it with historical blackout scenarios worldwide.",
-  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no phones, no hospitals, no food trucks. One state will rise from the darkness. Which one will survive the ultimate blackout?",
+  "expanded_angle": "Explore the cascading economic, infrastructural, and human impacts of a total U.S. power outage, using data-driven simulations to reveal which state could realistically sustain itself and why. The documentary delves into energy independence, regional resource maps, and survival strategies, comparing fictional outcomes with real-world resilience plans.",
+  "cold_open_12s_script": "Imagine the lights going out across America in an instant—no power, no communication, no hope. In the next 15 minutes we’ll reveal which state could survive the darkness and why the rest would crumble.",
   "titles_abc": [
-    "America's Darkest Day: Which State Would Survive?",
-    "Power Outage Apocalypse: The Last U.S. State Standing",
-    "When the Grid Fails: The Fight for Survival Across America"
+    "America's Darkest Day: The One State That Could Survive",
+    "Power Outage Apocalypse: Which State Wins?",
+    "When the Grid Fails: The Last State Standing"
   ],
-  "bridge_comment_for_short": "Curious which state would outlast a nationwide blackout? Dive into the full simulation and find out why—watch the full episode here: {LONG_URL}"
+  "bridge_comment_for_short": "Curious which state could outlast a total U.S. blackout? Watch the full deep‑dive analysis here: {LONG_URL}"
 }
