@@ -1,67 +1,67 @@
 {
-  "updated_utc": "2026-12-31T06:31:46Z",
+  "updated_utc": "2027-01-01T06:31:28Z",
   "trends": {
-    "updated_utc": "2026-12-31T06:31:33Z",
-    "headline_ar": "يتصدر .xxx قوائم البحث اليوم.",
+    "updated_utc": "2027-01-01T06:31:16Z",
+    "headline_ar": "أعلى الصيحات اليوم هو فيلم Avengers: Doomsday",
     "by_brand": {
       "behind_the_curtain": {
         "angles": [
-          "The secret CIA files linking the 2026 NPCI digital rollout to Cold War cyber‑espionage.",
-          "How Kim Jong Un’s Cuba stunt mirrors a 1960s Soviet proxy war playbook.",
-          "Declassified: The hidden Avengers‑style weapons program that inspired the ‘Doomsday’ film."
+          "How a secret Cold War project inspired the plot of 'Avengers: Doomsday' and what the declassified files reveal.",
+          "The hidden Soviet agenda behind the 2026 film 'King' – a royal power play that mirrors real espionage.",
+          "Werwulf myth decoded: CIA’s 1970s mind‑control experiments that birthed the modern were‑wolf legend."
         ]
       },
       "history_unsealed": {
         "angles": [
-          "King (2026) and the forgotten 12th‑century Indian empire that inspired its throne drama.",
-          "Dune: Part Three’s desert war compared to the real ancient war of the Sahara’s Tuareg confederacy.",
-          "Fidel Castro’s early 20th‑century Cuban rebellion: the lost chapter that shaped modern Caribbean politics."
+          "The forgotten empire behind the name 'King' – tracing a lost 12th‑century dynasty that inspired the new blockbuster.",
+          "Ancient were‑wolf cults: how pre‑Roman Germanic rites echo today’s Werwulf craze.",
+          "Ansel Adams’ secret wartime photographs that documented a hidden battle for the American West."
         ]
       },
       "last_map_standing": {
         "angles": [
-          "What if Cuba became a NATO outpost? Redrawing the Atlantic border map after the latest North Korean claim.",
-          "Taiwan’s ‘wait‑and‑see’ strategy visualized: a speculative map of a 2027 China‑Taiwan stalemate.",
-          "Ukraine’s post‑ceasefire frontier: mapping the new front lines after Russia’s massive prisoner swap."
+          "What if the Kashmir avalanche erased the border? A speculative map of South Asia after a frozen disaster.",
+          "Russia‑Ukraine New Year truce: a ‘what‑if’ scenario where the ceasefire becomes permanent and redraws Eastern Europe.",
+          "National Payments Corporation of India’s digital currency push: how a new monetary zone could reshape South Asian borders."
         ]
       },
       "watch_block_ville": {
         "angles": [
-          "3‑D cartoon of Kim Jong Un and Trump playing chess on a Cuban beach while drones buzz overhead.",
-          "Satirical ‘Ukraine Ceasefire’ episode where missiles turn into pizza delivery drones.",
-          "AI‑generated parody of the ‘Dune Part Three’ trailer starring a clueless NPCI robot accountant."
+          "3‑D cartoon of Trump’s AI‑generated New Year’s Eve party where drones crash into Mar‑a‑Lago.",
+          "Satirical episode where a drug trafficker escapes prison thanks to a glitch in a blockchain‑based parole system.",
+          "Parody of the ‘new fundamental force’ discovery: scientists accidentally create a superhero who can’t stop dancing."
         ]
       },
-      "top_global_headline_ar": "يتصدر .xxx قوائم البحث اليوم."
+      "top_global_headline_ar": "أعلى الصيحات اليوم هو فيلم Avengers: Doomsday"
     }
   },
   "outliers": {
-    "updated_utc": "2026-12-31T06:31:38Z",
+    "updated_utc": "2027-01-01T06:31:21Z",
     "total_outliers": 3,
     "top_outliers": [
       {
         "channel": "Johnny Harris",
         "video_id": "TH9gLyvOmlA",
         "title": "Why this Ancient City is Being Buried Alive",
-        "views": 1455040,
-        "median": 58366,
-        "multiplier": 24.93
+        "views": 1475996,
+        "median": 58572,
+        "multiplier": 25.2
       },
       {
         "channel": "The Infographics Show",
         "video_id": "Gs2yPifD0q4",
         "title": "What If Russia Used a Nuke Against Ukraine - Hour by Hour",
-        "views": 1006825,
-        "median": 139490,
-        "multiplier": 7.22
+        "views": 1033479,
+        "median": 149147,
+        "multiplier": 6.93
       },
       {
         "channel": "The Land Of Boggs",
         "video_id": "R30eEFRoqMU",
         "title": "Too Old For The Kids Table",
-        "views": 4374028,
-        "median": 1095573,
-        "multiplier": 3.99
+        "views": 4424622,
+        "median": 1123532,
+        "multiplier": 3.94
       }
     ]
   }
